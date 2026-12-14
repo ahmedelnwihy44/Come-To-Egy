@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- bg/brand (turquoise/600): matches the first frame of the Flutter splash -->
+    <color name="splash_teal">#0E7C86</color>
+</resources>

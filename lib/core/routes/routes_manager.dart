@@ -1,0 +1,260 @@
+import 'package:flutter/material.dart';
+
+import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/splash/splash_screen.dart';
+
+/// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
+///
+/// Bottom sheets and dialogs (Filters, Replace place, Edit amount, Move place,
+/// Lower budget, Choose where to save, Delete account, Log out, Midnight prompt)
+/// are not routes; they are shown with showModalBottomSheet / showDialog.
+/// Error and empty states (e.g. GPS off, No internet) are states of a screen,
+/// not separate routes.
+class RoutesManager {
+  RoutesManager._();
+
+  // 6.1 Splash
+  static const String splash = '/';
+
+  // 6.2 Onboarding
+  static const String onboarding = '/onboarding';
+  static const String pickInterests = '/pick-interests';
+
+  // 6.3 Auth
+  static const String login = '/login';
+  static const String signUp = '/sign-up';
+  static const String verifyOtp = '/verify-otp';
+  static const String forgotPassword = '/forgot-password';
+  static const String setNewPassword = '/set-new-password';
+
+  // Main shell (bottom nav: Home, Smart Trip, Scan, Hotels, Profile)
+  static const String main = '/main';
+
+  // 6.4 Home
+  static const String home = '/home';
+  static const String searchResults = '/search-results';
+  static const String allCategories = '/all-categories';
+  static const String notifications = '/notifications';
+
+  // 6.5 Category details (one template for all categories)
+  static const String categoryDetails = '/category-details';
+
+  // 6.6 Place details
+  static const String placeDetails = '/place-details';
+
+  // 6.7 Smart Trip
+  static const String myTrips = '/my-trips';
+  static const String createTripDetails = '/create-trip/details';
+  static const String createTripInterests = '/create-trip/interests';
+  static const String createTripBudget = '/create-trip/budget';
+  static const String generatingPlan = '/generating-plan';
+  static const String planReview = '/plan-review';
+  static const String activeTrip = '/active-trip';
+  static const String editTrip = '/edit-trip';
+  static const String memories = '/memories';
+  static const String tripFolder = '/trip-folder';
+
+  // 6.7 Get directions
+  static const String getDirections = '/directions';
+  static const String chooseStartPoint = '/directions/start-point';
+  static const String chooseDestination = '/directions/destination';
+  static const String routeMetro = '/directions/metro';
+  static const String routeUberCareem = '/directions/uber-careem';
+  static const String routeTaxi = '/directions/taxi';
+  static const String routeFlight = '/directions/flight';
+  static const String routeTrain = '/directions/train';
+  static const String routeSleeperTrain = '/directions/sleeper-train';
+
+  // 6.8 Scan / Camera recognition
+  static const String camera = '/camera';
+  static const String identifying = '/identifying';
+  static const String notRecognized = '/not-recognized';
+  static const String scanResult = '/scan-result';
+  static const String recentScans = '/recent-scans';
+
+  // 6.9 Hotels
+  static const String hotels = '/hotels';
+  static const String hotelSearch = '/hotel-search';
+  static const String hotelDetails = '/hotel-details';
+  static const String writeReview = '/write-review';
+  static const String reviewPosted = '/review-posted';
+
+  // 6.10 Profile
+  static const String profile = '/profile';
+  static const String editProfile = '/edit-profile';
+  static const String saved = '/saved';
+  static const String myReviews = '/my-reviews';
+  static const String myInterests = '/my-interests';
+  static const String myDiscoveries = '/my-discoveries';
+  static const String notificationSettings = '/notification-settings';
+  static const String changePassword = '/change-password';
+  static const String privacy = '/privacy';
+  static const String helpCenter = '/help-center';
+  static const String aboutApp = '/about'; // in Profile menu, no Figma frame yet
+  static const String termsAndPolicies = '/terms'; // in Profile menu, no Figma frame yet
+
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      // Splash & Onboarding
+      case splash:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const SplashScreen(),
+        );
+      case onboarding:
+        return _fade(settings, const OnboardingScreen());
+      case pickInterests:
+        return _placeholder(settings, 'Pick interests');
+
+      // Auth
+      case login:
+        return _placeholder(settings, 'Log In');
+      case signUp:
+        return _placeholder(settings, 'Sign Up');
+      case verifyOtp:
+        return _placeholder(settings, 'Verify OTP');
+      case forgotPassword:
+        return _placeholder(settings, 'Forgot password');
+      case setNewPassword:
+        return _placeholder(settings, 'Set new password');
+
+      // Main shell
+      case main:
+        return _placeholder(settings, 'Main');
+
+      // Home
+      case home:
+        return _placeholder(settings, 'Home');
+      case searchResults:
+        return _placeholder(settings, 'Search results');
+      case allCategories:
+        return _placeholder(settings, 'All categories');
+      case notifications:
+        return _placeholder(settings, 'Notifications');
+      case categoryDetails:
+        return _placeholder(settings, 'Category details');
+      case placeDetails:
+        return _placeholder(settings, 'Place details');
+
+      // Smart Trip
+      case myTrips:
+        return _placeholder(settings, 'My trips');
+      case createTripDetails:
+        return _placeholder(settings, 'Create trip · Details');
+      case createTripInterests:
+        return _placeholder(settings, 'Create trip · Interests');
+      case createTripBudget:
+        return _placeholder(settings, 'Create trip · Budget');
+      case generatingPlan:
+        return _placeholder(settings, 'Generating plan');
+      case planReview:
+        return _placeholder(settings, 'Plan review');
+      case activeTrip:
+        return _placeholder(settings, 'Active trip');
+      case editTrip:
+        return _placeholder(settings, 'Edit trip');
+      case memories:
+        return _placeholder(settings, 'Memories');
+      case tripFolder:
+        return _placeholder(settings, 'Trip folder');
+
+      // Directions
+      case getDirections:
+        return _placeholder(settings, 'Get directions');
+      case chooseStartPoint:
+        return _placeholder(settings, 'Choose start point');
+      case chooseDestination:
+        return _placeholder(settings, 'Choose destination');
+      case routeMetro:
+        return _placeholder(settings, 'Metro route');
+      case routeUberCareem:
+        return _placeholder(settings, 'Uber / Careem');
+      case routeTaxi:
+        return _placeholder(settings, 'Taxi');
+      case routeFlight:
+        return _placeholder(settings, 'Flight');
+      case routeTrain:
+        return _placeholder(settings, 'Train');
+      case routeSleeperTrain:
+        return _placeholder(settings, 'Sleeper train');
+
+      // Scan
+      case camera:
+        return _placeholder(settings, 'Camera');
+      case identifying:
+        return _placeholder(settings, 'Identifying');
+      case notRecognized:
+        return _placeholder(settings, 'Not recognized');
+      case scanResult:
+        return _placeholder(settings, 'Scan result');
+      case recentScans:
+        return _placeholder(settings, 'Recent scans');
+
+      // Hotels
+      case hotels:
+        return _placeholder(settings, 'Hotels');
+      case hotelSearch:
+        return _placeholder(settings, 'Hotel search');
+      case hotelDetails:
+        return _placeholder(settings, 'Hotel details');
+      case writeReview:
+        return _placeholder(settings, 'Write a review');
+      case reviewPosted:
+        return _placeholder(settings, 'Review posted');
+
+      // Profile
+      case profile:
+        return _placeholder(settings, 'Profile');
+      case editProfile:
+        return _placeholder(settings, 'Edit profile');
+      case saved:
+        return _placeholder(settings, 'Saved');
+      case myReviews:
+        return _placeholder(settings, 'My reviews');
+      case myInterests:
+        return _placeholder(settings, 'My interests');
+      case myDiscoveries:
+        return _placeholder(settings, 'My Discoveries');
+      case notificationSettings:
+        return _placeholder(settings, 'Notification settings');
+      case changePassword:
+        return _placeholder(settings, 'Change password');
+      case privacy:
+        return _placeholder(settings, 'Privacy');
+      case helpCenter:
+        return _placeholder(settings, 'Help center');
+      case aboutApp:
+        return _placeholder(settings, 'About ComeToEgy');
+      case termsAndPolicies:
+        return _placeholder(settings, 'Terms & Policies');
+
+      default:
+        return _placeholder(settings, 'Route not found');
+    }
+  }
+
+  /// Cross-fade transition (used from Splash into Onboarding).
+  static PageRouteBuilder<dynamic> _fade(RouteSettings settings, Widget page) {
+    return PageRouteBuilder(
+      settings: settings,
+      transitionDuration: const Duration(milliseconds: 500),
+      pageBuilder: (_, _, _) => page,
+      transitionsBuilder: (_, animation, _, child) =>
+          FadeTransition(opacity: animation, child: child),
+    );
+  }
+
+  /// Temporary screen used until the real screen is built.
+  static MaterialPageRoute<dynamic> _placeholder(
+    RouteSettings settings,
+    String title,
+  ) {
+    return MaterialPageRoute(
+      settings: settings,
+      builder: (_) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: Center(child: Text(settings.name ?? '')),
+      ),
+    );
+  }
+}

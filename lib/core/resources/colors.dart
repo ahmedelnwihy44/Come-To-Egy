@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+
+/// All colors from CLAUDE.md §3.
+///
+/// Primitive palette: raw scales (turquoise, sand, neutral, green, red, yellow).
+/// Semantic tokens: what screens should use, in `light*` and `dark*` pairs.
+/// Never use primitives directly in screens: use the semantic tokens.
+class AppColors {
+  AppColors._();
+
+  // ---------------------------------------------------------------------------
+  // Primitive palette
+  // ---------------------------------------------------------------------------
+
+  // Base
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
+
+  // Turquoise (brand)
+  static const Color turquoise50 = Color(0xFFEEF8F8);
+  static const Color turquoise100 = Color(0xFFD3EEEF);
+  static const Color turquoise200 = Color(0xFFA8DCDF);
+  static const Color turquoise300 = Color(0xFF74C4C9);
+  static const Color turquoise400 = Color(0xFF3FA6AE);
+  static const Color turquoise500 = Color(0xFF1A8F99);
+  static const Color turquoise600 = Color(0xFF0E7C86);
+  static const Color turquoise700 = Color(0xFF0B646C);
+  static const Color turquoise800 = Color(0xFF094C52);
+  static const Color turquoise900 = Color(0xFF063337);
+
+  // Sand (accent / gold)
+  static const Color sand50 = Color(0xFFFBF6EC);
+  static const Color sand100 = Color(0xFFF5E9D0);
+  static const Color sand200 = Color(0xFFEDD6A8);
+  static const Color sand300 = Color(0xFFE4C07E);
+  static const Color sand400 = Color(0xFFDBAE60);
+  static const Color sand500 = Color(0xFFD4A24C);
+  static const Color sand600 = Color(0xFFB5863A);
+  static const Color sand700 = Color(0xFF8D6522);
+  static const Color sand800 = Color(0xFF5F4517);
+  static const Color sand900 = Color(0xFF31240C);
+
+  // Neutral (warm grey)
+  static const Color neutral50 = Color(0xFFFAF8F5);
+  static const Color neutral100 = Color(0xFFF2EFEA);
+  static const Color neutral200 = Color(0xFFE4E0D9);
+  static const Color neutral300 = Color(0xFFCEC8BF);
+  static const Color neutral400 = Color(0xFFA8A196);
+  static const Color neutral500 = Color(0xFF736C63);
+  static const Color neutral600 = Color(0xFF5F5950);
+  static const Color neutral700 = Color(0xFF47423B);
+  static const Color neutral800 = Color(0xFF2E2A25);
+  static const Color neutral900 = Color(0xFF1C1916);
+
+  // Green (success)
+  static const Color green50 = Color(0xFFEDF7F1);
+  static const Color green100 = Color(0xFFD2EDDC);
+  static const Color green200 = Color(0xFFA6DAB9);
+  static const Color green300 = Color(0xFF73C293);
+  static const Color green400 = Color(0xFF43A56F);
+  static const Color green500 = Color(0xFF24995A);
+  static const Color green600 = Color(0xFF1B7F46);
+  static const Color green700 = Color(0xFF166638);
+  static const Color green800 = Color(0xFF11512D);
+  static const Color green900 = Color(0xFF0B331C);
+
+  // Red (error)
+  static const Color red50 = Color(0xFFFCEFEE);
+  static const Color red100 = Color(0xFFF8D8D5);
+  static const Color red200 = Color(0xFFF0B0AB);
+  static const Color red300 = Color(0xFFE5837C);
+  static const Color red400 = Color(0xFFDB5B52);
+  static const Color red500 = Color(0xFFD13B32);
+  static const Color red600 = Color(0xFFB3302A);
+  static const Color red700 = Color(0xFF8E2520);
+  static const Color red800 = Color(0xFF681C17);
+  static const Color red900 = Color(0xFF3B0F0C);
+
+  // Yellow (warning)
+  static const Color yellow50 = Color(0xFFFEF8E7);
+  static const Color yellow100 = Color(0xFFFCEDC2);
+  static const Color yellow200 = Color(0xFFF8DB8A);
+  static const Color yellow300 = Color(0xFFF2C552);
+  static const Color yellow400 = Color(0xFFEBB02A);
+  static const Color yellow500 = Color(0xFFE3A008);
+  static const Color yellow600 = Color(0xFFB98207);
+  static const Color yellow700 = Color(0xFF8F6505);
+  static const Color yellow800 = Color(0xFF654704);
+  static const Color yellow900 = Color(0xFF3B2A02);
+
+  // ---------------------------------------------------------------------------
+  // Semantic tokens: LIGHT
+  // ---------------------------------------------------------------------------
+
+  // Backgrounds
+  static const Color lightBgCanvas = neutral50;
+  static const Color lightBgSurface = white;
+  static const Color lightBgSubtle = neutral100;
+  static const Color lightBgBrand = turquoise600;
+  static const Color lightBgBrandPressed = turquoise700;
+  static const Color lightBgBrandSubtle = turquoise50;
+  static const Color lightBgAccent = sand500;
+  static const Color lightBgAccentPressed = sand600;
+  static const Color lightBgAccentSubtle = sand50;
+  static const Color lightBgSuccessSubtle = green50;
+  static const Color lightBgErrorSubtle = red50;
+  static const Color lightBgWarningSubtle = yellow50;
+  static const Color lightBgDisabled = neutral200;
+  static const Color lightBgInverse = neutral900;
+
+  // Text
+  static const Color lightTextPrimary = neutral900;
+  static const Color lightTextSecondary = neutral600;
+  static const Color lightTextTertiary = neutral500;
+  static const Color lightTextDisabled = neutral400;
+  static const Color lightTextBrand = turquoise600;
+  static const Color lightTextAccent = sand700;
+  static const Color lightTextOnBrand = white;
+  static const Color lightTextOnAccent = neutral900;
+  static const Color lightTextInverse = white;
+  static const Color lightTextSuccess = green600;
+  static const Color lightTextError = red600;
+  static const Color lightTextWarning = yellow700;
+
+  // Borders
+  static const Color lightBorderDefault = neutral200;
+  static const Color lightBorderStrong = neutral300;
+  static const Color lightBorderFocus = turquoise600;
+  static const Color lightBorderError = red600;
+
+  // Icons
+  static const Color lightIconPrimary = neutral900;
+  static const Color lightIconSecondary = neutral600;
+  static const Color lightIconBrand = turquoise600;
+  static const Color lightIconOnBrand = white;
+  static const Color lightIconRating = sand500;
+  static const Color lightIconSuccess = green600;
+  static const Color lightIconError = red600;
+  static const Color lightIconWarning = yellow500;
+
+  // ---------------------------------------------------------------------------
+  // Semantic tokens: DARK
+  // ---------------------------------------------------------------------------
+
+  // Backgrounds
+  static const Color darkBgCanvas = neutral900;
+  static const Color darkBgSurface = neutral800;
+  static const Color darkBgSubtle = neutral700;
+  static const Color darkBgBrand = turquoise300;
+  static const Color darkBgBrandPressed = turquoise200;
+  static const Color darkBgBrandSubtle = turquoise900;
+  static const Color darkBgAccent = sand400;
+  static const Color darkBgAccentPressed = sand300;
+  static const Color darkBgAccentSubtle = sand900;
+  static const Color darkBgSuccessSubtle = green900;
+  static const Color darkBgErrorSubtle = red900;
+  static const Color darkBgWarningSubtle = yellow900;
+  static const Color darkBgDisabled = neutral700;
+  static const Color darkBgInverse = neutral50;
+
+  // Text
+  static const Color darkTextPrimary = neutral50;
+  static const Color darkTextSecondary = neutral300;
+  static const Color darkTextTertiary = neutral400;
+  static const Color darkTextDisabled = neutral500;
+  static const Color darkTextBrand = turquoise300;
+  static const Color darkTextAccent = sand300;
+  static const Color darkTextOnBrand = neutral900;
+  static const Color darkTextOnAccent = neutral900;
+  static const Color darkTextInverse = neutral900;
+  static const Color darkTextSuccess = green300;
+  static const Color darkTextError = red300;
+  static const Color darkTextWarning = yellow300;
+
+  // Borders
+  static const Color darkBorderDefault = neutral700;
+  static const Color darkBorderStrong = neutral600;
+  static const Color darkBorderFocus = turquoise300;
+  static const Color darkBorderError = red300;
+
+  // Icons
+  static const Color darkIconPrimary = neutral50;
+  static const Color darkIconSecondary = neutral300;
+  static const Color darkIconBrand = turquoise300;
+  static const Color darkIconOnBrand = neutral900;
+  static const Color darkIconRating = sand400;
+  static const Color darkIconSuccess = green300;
+  static const Color darkIconError = red300;
+  static const Color darkIconWarning = yellow400;
+}

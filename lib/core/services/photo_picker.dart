@@ -24,6 +24,9 @@ class PickedPhoto {
 abstract class PhotoPicker {
   /// The picked photos; empty when the user cancels.
   Future<List<PickedPhoto>> pickPhotos();
+
+  /// One photo (Scan → Gallery); null when the user cancels.
+  Future<PickedPhoto?> pickPhoto();
 }
 
 /// [PhotoPicker] backed by the image_picker package (Android photo picker,
@@ -47,5 +50,17 @@ class GalleryPhotoPicker implements PhotoPicker {
       for (final file in files)
         PickedPhoto(bytes: await file.readAsBytes(), name: file.name),
     ];
+  }
+
+  @override
+  Future<PickedPhoto?> pickPhoto() async {
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: _maxSide,
+      maxHeight: _maxSide,
+      imageQuality: _quality,
+    );
+    if (file == null) return null;
+    return PickedPhoto(bytes: await file.readAsBytes(), name: file.name);
   }
 }

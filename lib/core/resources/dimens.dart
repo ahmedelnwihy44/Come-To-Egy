@@ -214,6 +214,29 @@ class AppSizes {
   static const double caretHeight = 20;
   static const double fieldRow = 48;
 
+  // Scan (section 11)
+  static const double minTouchTarget = 48;
+  static const double viewfinderWidth = 281;
+  static const double viewfinderHeight = 330;
+  static const double viewfinderTop = 152;
+  static const double viewfinderCorner = 28;
+  static const double viewfinderStroke = 3;
+  static const double shutter = 80;
+  static const double shutterCore = 62;
+  static const double shutterRing = 4;
+  static const double iconShutter = 26;
+  static const double scanSideButton = 52;
+  static const double iconRecent = 22;
+  static const double scanThumb = 56;
+  static const double identifySpinner = 44;
+  static const double identifyProgress = 6;
+  static const double noMatchIcon = 56;
+  static const double iconNoMatch = 28;
+  static const double scanPreview = 180;
+  static const double saveOptionIcon = 40;
+  static const double scanBlur = 6;
+  static const double sheetShadowBlur = 24;
+
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;
   static const double skeletonTextLong = 200;

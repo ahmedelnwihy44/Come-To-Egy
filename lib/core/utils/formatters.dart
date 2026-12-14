@@ -88,6 +88,9 @@ class Formatters {
     return '${start.day} ${_months[start.month - 1]} – $endText';
   }
 
+  /// "28 Nov".
+  static String dayMonth(DateTime d) => '${d.day} ${_months[d.month - 1]}';
+
   /// "9:00 AM".
   static String time12h(DateTime d) {
     final hour = d.hour % 12 == 0 ? 12 : d.hour % 12;

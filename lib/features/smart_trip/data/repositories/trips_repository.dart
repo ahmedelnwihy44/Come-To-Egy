@@ -77,10 +77,12 @@ abstract class TripsRepository {
   Future<TripMemories> getTripMemories(String tripId);
 
   /// Uploads [photos] to the memories of a visited place ([placeId] is the
-  /// stop id) and returns the updated folder.
+  /// stop id) and returns the updated folder. A Scan photo ([fromScan]) can
+  /// go to any place of the trip: the user is standing there.
   Future<TripMemories> addMemoryPhotos(
     String tripId,
     String placeId,
-    List<PickedPhoto> photos,
-  );
+    List<PickedPhoto> photos, {
+    bool fromScan = false,
+  });
 }

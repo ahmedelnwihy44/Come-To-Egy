@@ -231,6 +231,29 @@ class AppColors {
   /// Fund Tracker progress track on bg/brand (45:3042): white 25%.
   static const Color overlayWhite25 = Color(0x40FFFFFF);
 
+  /// Scan camera (66:5496): screen behind the feed, top / bottom shades,
+  /// frosted buttons (black 38%, white 18% border), hint pill (black 45%),
+  /// frozen photo (black 20%) and not-recognized dim (black 50%).
+  static const Color scanBackground = Color(0xFF0A0A0A);
+  static const Color scanShadeTop = Color(0x99000000);
+  static const Color scanShadeBottom = Color(0xCC000000);
+  static const Color scanGlass = Color(0x61000000);
+  static const Color scanGlassBorder = Color(0x2EFFFFFF);
+  static const Color scanHint = Color(0x73000000);
+  static const Color scanFreeze = Color(0x33000000);
+  static const Color scanDim = Color(0x80000000);
+
+  /// Identifying beam (turquoise/300) and its trail.
+  static const Color scanBeam = turquoise300;
+  static const Color scanBeamTrail = Color(0x4074C4C9);
+
+  /// Sheet shadow over the camera (y −4, blur 24, black 18%).
+  static const Color scanSheetShadow = Color(0x2E000000);
+
+  /// Toast (68:6444): bg/inverse with a turquoise/300 "View" link.
+  static const Color toastBackground = neutral900;
+  static const Color toastLink = turquoise300;
+
   /// Gold star on the banner tag and rating (#FACC73, Figma).
   static const Color overlayStarGold = Color(0xFFFACC73);
 

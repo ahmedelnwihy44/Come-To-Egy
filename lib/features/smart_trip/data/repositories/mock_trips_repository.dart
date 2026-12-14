@@ -251,12 +251,13 @@ class MockTripsRepository implements TripsRepository {
   Future<TripMemories> addMemoryPhotos(
     String tripId,
     String placeId,
-    List<PickedPhoto> photos,
-  ) async {
+    List<PickedPhoto> photos, {
+    bool fromScan = false,
+  }) async {
     await _request(delay);
     final place = _track(tripId).placeOf(placeId);
-    // Photos go only to places the user marked as visited.
-    if (place == null || !place.isVisited) {
+    // Gallery photos go only to places the user marked as visited.
+    if (place == null || (!place.isVisited && !fromScan)) {
       throw const TripsException(TripsErrorKind.server);
     }
     final byPlace = _photosOf(tripId);
@@ -270,6 +271,7 @@ class MockTripsRepository implements TripsRepository {
             photo.bytes,
             mimeType: photo.mimeType,
           ).toString(),
+          fromScan: fromScan,
         ),
     ];
     return TripMemories.fromJson(_memories(tripId).toJson());

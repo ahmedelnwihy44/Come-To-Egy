@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import 'config/theme_manager.dart';
 import 'core/routes/routes_manager.dart';
+import 'core/services/camera_source.dart';
+import 'core/services/landmark_recognizer.dart';
 import 'core/services/location_service.dart';
 import 'core/services/photo_picker.dart';
 import 'features/directions/data/repositories/directions_repository.dart';
@@ -11,6 +13,8 @@ import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/home/data/repositories/mock_places_repository.dart';
 import 'features/home/data/repositories/places_repository.dart';
 import 'features/interests/data/repositories/mock_interests_repository.dart';
+import 'features/scan/data/repositories/mock_scan_repository.dart';
+import 'features/scan/data/repositories/scan_repository.dart';
 import 'features/smart_trip/data/repositories/mock_trips_repository.dart';
 import 'features/smart_trip/data/repositories/trips_repository.dart';
 import 'providers/auth_provider.dart';
@@ -65,6 +69,21 @@ class ComeToEgyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (c) => MyTripsProvider(c.read<TripsRepository>()),
+        ),
+        // Scan: the camera and Gemini landmark recognition. Without
+        // --dart-define=GEMINI_API_KEY=… a mock recognizer is used.
+        Provider<CameraSource>(create: (_) => DeviceCameraSource()),
+        Provider<LandmarkRecognizer>(
+          create: (_) => GeminiLandmarkRecognizer.apiKeyFromEnv.isEmpty
+              ? MockLandmarkRecognizer()
+              : GeminiLandmarkRecognizer(
+                  apiKey: GeminiLandmarkRecognizer.apiKeyFromEnv,
+                  model: GeminiLandmarkRecognizer.modelFromEnv,
+                ),
+        ),
+        Provider<ScanRepository>(
+          create: (c) =>
+              MockScanRepository(recognizer: c.read<LandmarkRecognizer>()),
         ),
       ],
       child: MaterialApp(

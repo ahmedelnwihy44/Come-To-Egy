@@ -41,6 +41,13 @@ import '../../providers/plan_review_provider.dart';
 import '../../providers/search_provider.dart';
 import '../../providers/directions_provider.dart';
 import '../services/location_service.dart';
+import '../services/camera_source.dart';
+import '../../providers/scan_provider.dart';
+import '../../features/scan/data/repositories/scan_repository.dart';
+import '../../features/scan/presentation/scan_navigation.dart';
+import '../../features/scan/presentation/screens/camera_screen.dart';
+import '../../features/scan/presentation/screens/recent_scans_screen.dart';
+import '../../features/scan/presentation/screens/scan_result_screen.dart';
 import '../../features/directions/data/repositories/directions_repository.dart';
 import '../../features/directions/presentation/directions_navigation.dart';
 import '../../features/directions/presentation/screens/choose_point_screen.dart';
@@ -110,8 +117,6 @@ class RoutesManager {
 
   // 6.8 Scan / Camera recognition
   static const String camera = '/camera';
-  static const String identifying = '/identifying';
-  static const String notRecognized = '/not-recognized';
   static const String scanResult = '/scan-result';
   static const String recentScans = '/recent-scans';
 
@@ -340,16 +345,42 @@ class RoutesManager {
         );
 
       // Scan
+      // Identifying and Not recognized are states of the camera screen.
       case camera:
-        return _placeholder(settings, 'Camera');
-      case identifying:
-        return _placeholder(settings, 'Identifying');
-      case notRecognized:
-        return _placeholder(settings, 'Not recognized');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => ScanProvider(
+              context.read<ScanRepository>(),
+              context.read<CameraSource>(),
+              context.read<PhotoPicker>(),
+            )..load(),
+            child: const CameraScreen(),
+          ),
+        );
       case scanResult:
-        return _placeholder(settings, 'Scan result');
+        final args = settings.arguments as ScanResultArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => ScanResultProvider(
+              context.read<ScanRepository>(),
+              context.read<TripsRepository>(),
+              scan: args.scan,
+              photo: args.photo,
+            )..load(),
+            child: const ScanResultScreen(),
+          ),
+        );
       case recentScans:
-        return _placeholder(settings, 'Recent scans');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                RecentScansProvider(context.read<ScanRepository>())..load(),
+            child: const RecentScansScreen(),
+          ),
+        );
 
       // Hotels
       case hotels:

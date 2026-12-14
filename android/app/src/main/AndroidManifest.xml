@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Landmark recognition (Gemini) and other API calls. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="come_to_egy"
         android:name="${applicationName}"

@@ -104,6 +104,9 @@ class QuickFacts extends StatelessWidget {
     FactIcon.landmark => AppIcons.landmark,
     FactIcon.pyramids => AppIcons.pyramids,
     FactIcon.footprints => AppIcons.footprints,
+    FactIcon.hourglass => AppIcons.hourglass,
+    FactIcon.weight => AppIcons.weight,
+    FactIcon.ruler => AppIcons.ruler,
   };
 
   @override
@@ -340,10 +343,18 @@ class _TimelineRow extends StatelessWidget {
 /// Sticky bottom bar: full-width "Book tickets", or the disabled
 /// "Tickets unavailable" button with the egymonuments.com note (126:10063).
 class TicketsBar extends StatelessWidget {
-  const TicketsBar({super.key, required this.hasTickets, required this.onBook});
+  const TicketsBar({
+    super.key,
+    required this.hasTickets,
+    required this.onBook,
+    this.leading,
+  });
 
   final bool hasTickets;
   final VoidCallback onBook;
+
+  /// Before the button, e.g. Scan again on the scan result (67:5793).
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -386,12 +397,20 @@ class TicketsBar extends StatelessWidget {
                 ),
               ],
             ),
-          AppButton(
-            label: hasTickets
-                ? AppStrings.bookTickets
-                : AppStrings.ticketsUnavailable,
-            leadingIcon: AppIcons.ticket,
-            onPressed: hasTickets ? onBook : null,
+          Row(
+            spacing: AppSpacing.s12,
+            children: [
+              ?leading,
+              Expanded(
+                child: AppButton(
+                  label: hasTickets
+                      ? AppStrings.bookTickets
+                      : AppStrings.ticketsUnavailable,
+                  leadingIcon: AppIcons.ticket,
+                  onPressed: hasTickets ? onBook : null,
+                ),
+              ),
+            ],
           ),
         ],
       ),

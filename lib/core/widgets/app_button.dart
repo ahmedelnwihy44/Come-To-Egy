@@ -5,13 +5,14 @@ import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
 
-enum AppButtonType { primary, secondary, ghost }
+enum AppButtonType { primary, secondary, ghost, accent }
 
 /// Large: 52 dp, Body/16 (main CTAs). Small: 40 dp, Body/14 (inline, e.g. "Open trip").
 enum AppButtonSize { large, small }
 
 /// Button component (Figma 4:171), Large: 52 dp tall, radius md, full width.
-/// Primary (filled brand), Secondary (outline brand), Ghost (text only).
+/// Primary (filled brand), Secondary (outline brand), Ghost (text only),
+/// Accent (sand gold, dark text: "Save to My Discoveries", 68:5644).
 /// [isLoading] shows a spinner and blocks taps; [onPressed] null = Disabled.
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -38,6 +39,7 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isPrimary = type == AppButtonType.primary;
     final isSecondary = type == AppButtonType.secondary;
+    final isAccent = type == AppButtonType.accent;
     final isSmall = size == AppButtonSize.small;
 
     final style = ButtonStyle(
@@ -69,6 +71,14 @@ class AppButton extends StatelessWidget {
               ? AppColors.lightBgBrandPressed
               : AppColors.lightBgBrand;
         }
+        if (isAccent) {
+          if (states.contains(WidgetState.disabled) && !isLoading) {
+            return AppColors.lightBgDisabled;
+          }
+          return pressed
+              ? AppColors.lightBgAccentPressed
+              : AppColors.lightBgAccent;
+        }
         if (isSecondary) {
           return pressed
               ? AppColors.lightBgBrandSubtle
@@ -82,6 +92,8 @@ class AppButton extends StatelessWidget {
         }
         return isPrimary
             ? AppColors.lightTextOnBrand
+            : isAccent
+            ? AppColors.lightTextOnAccent
             : AppColors.lightTextBrand;
       }),
       side: isSecondary
@@ -98,6 +110,8 @@ class AppButton extends StatelessWidget {
 
     final foreground = isPrimary
         ? AppColors.lightTextOnBrand
+        : isAccent
+        ? AppColors.lightTextOnAccent
         : AppColors.lightTextBrand;
     final child = isLoading
         ? SizedBox.square(
@@ -129,7 +143,7 @@ class AppButton extends StatelessWidget {
     return Semantics(
       label: isLoading ? label : null,
       child: switch (type) {
-        AppButtonType.primary => FilledButton(
+        AppButtonType.primary || AppButtonType.accent => FilledButton(
           onPressed: callback,
           style: style,
           child: child,

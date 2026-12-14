@@ -1,7 +1,15 @@
 import 'place_model.dart';
 
 /// Icon shown in a quick fact card.
-enum FactIcon { clock, landmark, pyramids, footprints }
+enum FactIcon {
+  clock,
+  landmark,
+  pyramids,
+  footprints,
+  hourglass,
+  weight,
+  ruler,
+}
 
 /// Quick fact card, e.g. "c. 2560 BC" / "Built".
 class PlaceFact {

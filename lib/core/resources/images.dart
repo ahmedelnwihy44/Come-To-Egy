@@ -43,6 +43,7 @@ class AppImages {
   static const String placeNileCruise = '$_places/nile.jpg';
   static const String placeRasMohammed = '$_places/sea.jpg';
   static const String placeWhiteDesert = '$_places/desert.jpg';
+  static const String placeGoldenMask = '$_places/golden_mask.jpg';
   static const String placeKomElDikka = '$_places/greco.jpg';
 }
 
@@ -122,6 +123,17 @@ class AppIcons {
   static const String languages = 'assets/svg/icons/languages.svg';
   static const String searchX = 'assets/svg/icons/search_x.svg';
   static const String cloudOff = 'assets/svg/icons/cloud_off.svg';
+
+  // Scan (section 11)
+  static const String scan = 'assets/svg/icons/scan.svg';
+  static const String zap = 'assets/svg/icons/zap.svg';
+  static const String zapOff = 'assets/svg/icons/zap_off.svg';
+  static const String history = 'assets/svg/icons/history.svg';
+  static const String lightbulb = 'assets/svg/icons/lightbulb.svg';
+  static const String hourglass = 'assets/svg/icons/hourglass.svg';
+  static const String weight = 'assets/svg/icons/weight.svg';
+  static const String ruler = 'assets/svg/icons/ruler.svg';
+  static const String folderPlus = 'assets/svg/icons/folder_plus.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

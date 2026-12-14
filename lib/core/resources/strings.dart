@@ -795,4 +795,101 @@ class AppStrings {
       'Bring your passport. You need it to buy a ticket.';
   static const String sleeperNote =
       'Book a few days early. Cabins sell out in the high season.';
+
+  // Scan (section 11)
+  static const String scanTitle = 'Scan a landmark';
+  static const String scanning = 'Scanning…';
+  static const String scanHint = 'Point at a landmark, statue or artifact';
+  static const String galleryLabel = 'Gallery';
+  static const String recentLabel = 'Recent';
+  static const String tapToScan = 'Tap to scan';
+  static const String closeScan = 'Close scan';
+  static const String flashOn = 'Turn on the flash';
+  static const String flashOff = 'Turn off the flash';
+  static const String identifyingTitle = 'Identifying landmark…';
+  static const String identifyingBody =
+      'Matching your photo with thousands of Egyptian landmarks and artifacts';
+  static const String notRecognizedTitle = 'We couldn’t recognize this';
+  static const String notRecognizedBody =
+      'No landmark matched this photo. Try again with these tips:';
+  static const String scanTip1 =
+      'Fit the whole landmark or statue inside the frame';
+  static const String scanTip2 = 'Move closer and avoid glare from glass cases';
+  static const String scanTip3 = 'Use daylight, or turn on the flash indoors';
+  static const String searchByName = 'Search by name';
+  static const String cameraUnavailableTitle = 'Camera not available';
+  static const String cameraUnavailableBody =
+      'You can still pick a photo of a landmark from your gallery.';
+  static const String cameraDeniedTitle = 'Allow camera access';
+  static const String cameraDeniedBody =
+      'Turn on camera access for ComeToEgy in your phone settings, or pick a photo from your gallery.';
+  static const String identifyOffline =
+      'You’re offline. Connect to the internet and try again.';
+  static const String identifyFailed =
+      'Couldn’t identify this photo. Please try again.';
+  static String recognizedMatch(int percent) => 'Recognized · $percent% match';
+  static const String inActiveTrip = 'In your active trip';
+  static const String inUpcomingTrip = 'In your upcoming trip';
+  static const String inPastTrip = 'In a trip you went on';
+  static String tripStopLine(int day, String date, String stop) =>
+      'Day $day · $date · $stop';
+  static const String keepWithTrip =
+      'Keep the photo you just scanned with this trip’s memories.';
+  static const String addToTripMemories = 'Add to trip memories';
+  static const String saveToDiscoveriesInstead =
+      'Save to My Discoveries instead';
+  static const String notInTrips = 'Not in any of your trips';
+  static const String saveItToDiscoveries = 'Save it to My Discoveries';
+  static const String personalCollection =
+      'Your personal collection in Profile';
+  static const String notInTripBody =
+      'This place isn’t in a trip you’re on, went on or planned, so the photo can go to My Discoveries.';
+  static const String saveToDiscoveries = 'Save to My Discoveries';
+  static const String planTripWithPlace = 'Plan a trip with this place';
+  static String savedToDayMemories(int day) => 'Saved to Day $day memories';
+  static const String savedToDiscoveries = 'Saved to My Discoveries';
+  static String photoAddedToTrip(String trip) => 'Photo added to $trip';
+  static const String photoSavedToDiscoveries = 'Photo saved to My Discoveries';
+  static const String addToTripSheetBody =
+      'This landmark is part of a trip you’re on, went on or planned. Where should we save the photo?';
+  static String recognizedName(String name) => 'Recognized · $name';
+  static String tripOptionLine(String status, String stop, int day) =>
+      '$status · $stop, Day $day';
+  static const String activeTripLabel = 'Active trip';
+  static const String upcomingTripLabel = 'Upcoming trip';
+  static const String pastTripLabel = 'Past trip';
+  static const String discoveriesOptionLine =
+      'For photos that aren’t part of a trip';
+  static const String saveToTripMemories = 'Save to trip memories';
+  static String discoveriesSheetBody(String name) =>
+      '$name isn’t part of any of your trips. We’ll keep this photo in My Discoveries in your Profile.';
+  static const String planTripOption = 'Plan a new trip with this place';
+  static const String planNewTripLine =
+      'Start a Smart Trip and save the photo there';
+  static const String saveScanFailed =
+      'Couldn’t save your photo. Please try again.';
+  static const String scanAgain = 'Scan again';
+  static const String recentScans = 'Recent scans';
+  static const String filterSavedToTrips = 'Saved to trips';
+  static const String filterDiscoveries = 'Discoveries';
+  static const String filterNotSaved = 'Not saved';
+  static const String badgeSavedToTrip = 'Saved to trip';
+  static const String badgeInDiscoveries = 'In Discoveries';
+  static const String badgeNotSaved = 'Not saved';
+  static const String recentScansNote =
+      'Scans stay here for 30 days. Photos you saved stay in your trip Memories or My Discoveries.';
+  static const String clearRecentScans = 'Clear recent scans';
+  static const String clearRecentTitle = 'Clear recent scans?';
+  static const String clearRecentBody =
+      'Your scans will be removed from this list. Photos you saved stay in your trip Memories or My Discoveries.';
+  static const String clear = 'Clear';
+  static const String clearRecentFailed =
+      'Couldn’t clear your scans. Please try again.';
+  static const String noScansTitle = 'No scans yet';
+  static const String noScansBody =
+      'Point your camera at a landmark, statue or artifact to learn about it.';
+  static const String noScansInFilter = 'No scans here';
+  static const String noScansInFilterBody = 'Try another filter.';
+  static String scanRowLine(String location, String when) =>
+      '$location · $when';
 }

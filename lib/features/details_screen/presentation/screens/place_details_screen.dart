@@ -47,7 +47,7 @@ class PlaceDetailsScreen extends StatelessWidget {
     );
 
     final Widget body = switch (provider.state) {
-      LoadState.loaded when details != null => _Content(
+      LoadState.loaded when details != null => PlaceDetailsContent(
         details: details,
         overviewExpanded: provider.overviewExpanded,
         onToggleOverview: provider.toggleOverview,
@@ -71,7 +71,7 @@ class PlaceDetailsScreen extends StatelessWidget {
                 ),
         ),
       ),
-      _ => const _Skeleton(),
+      _ => const PlaceDetailsSkeleton(),
     };
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -109,18 +109,34 @@ class PlaceDetailsScreen extends StatelessWidget {
   }
 }
 
-class _Content extends StatelessWidget {
-  const _Content({
+/// The scrolling page under the over-image top bar. Scan Result (67:5495)
+/// reuses it with the user's photo, the "Recognized" pill and the save
+/// card after the quick facts.
+class PlaceDetailsContent extends StatelessWidget {
+  const PlaceDetailsContent({
+    super.key,
     required this.details,
     required this.overviewExpanded,
     required this.onToggleOverview,
     required this.onLocationTap,
+    this.heroImageUrl,
+    this.heroBadge,
+    this.afterFacts,
   });
 
   final PlaceDetailsModel details;
   final bool overviewExpanded;
   final VoidCallback onToggleOverview;
   final VoidCallback onLocationTap;
+
+  /// Replaces the place photo (the scanned photo).
+  final String? heroImageUrl;
+
+  /// Bottom-start of the hero, above the sheet.
+  final Widget? heroBadge;
+
+  /// A card between the quick facts and the overview.
+  final Widget? afterFacts;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +155,7 @@ class _Content extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                PlaceImage(details.place.imageUrl),
+                PlaceImage(heroImageUrl ?? details.place.imageUrl),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -155,6 +171,12 @@ class _Content extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (heroBadge != null)
+                  PositionedDirectional(
+                    start: AppSpacing.s16,
+                    bottom: AppSizes.heroSheetOverlap + AppSpacing.s16,
+                    child: heroBadge!,
+                  ),
               ],
             ),
           ),
@@ -186,6 +208,8 @@ class _Content extends StatelessWidget {
                     padding: side,
                     child: QuickFacts(facts: details.facts),
                   ),
+                if (afterFacts != null)
+                  Padding(padding: side, child: afterFacts),
                 if (overview != null && overview.isNotEmpty)
                   Padding(
                     padding: side,
@@ -259,8 +283,8 @@ class _Content extends StatelessWidget {
   }
 }
 
-class _Skeleton extends StatelessWidget {
-  const _Skeleton();
+class PlaceDetailsSkeleton extends StatelessWidget {
+  const PlaceDetailsSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {

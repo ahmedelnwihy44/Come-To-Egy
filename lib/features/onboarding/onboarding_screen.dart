@@ -11,6 +11,7 @@ import '../../core/resources/text_styles.dart';
 import '../../core/routes/routes_manager.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/page_dots.dart';
+import '../../core/widgets/photo_overlays.dart';
 
 class _OnboardingItem {
   const _OnboardingItem(this.image, this.title, this.body);
@@ -81,7 +82,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _finish() {
     _log('Finish (Skip / last Next)');
-    Navigator.of(context).pushReplacementNamed(RoutesManager.pickInterests);
+    Navigator.of(context).pushNamed(RoutesManager.pickInterests);
   }
 
   @override
@@ -113,7 +114,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             PositionedDirectional(
               top: topInset + 8,
               end: 16,
-              child: _SkipButton(onTap: _finish),
+              child: SkipButton(onTap: _finish),
             ),
           ],
         ),
@@ -125,30 +126,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 /// Bottom padding: 42 dp in Figma (includes the home indicator area).
 double _bottomPadding(BuildContext context) =>
     math.max(42, MediaQuery.paddingOf(context).bottom + 16);
-
-/// Dark gradient behind the status bar and Skip button (140 dp).
-class _TopScrim extends StatelessWidget {
-  const _TopScrim();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Positioned(
-      top: 0,
-      left: 0,
-      right: 0,
-      height: 140,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0x8C051A1C), Color(0x00051A1C)],
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 /// Slide 1 (20:426): full-screen photo, white bottom fade, content on top.
 class _HeroSlide extends StatelessWidget {
@@ -165,7 +142,7 @@ class _HeroSlide extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         Image.asset(item.image, fit: BoxFit.cover),
-        const _TopScrim(),
+        const TopScrim(),
         // Bottom fade: 500 of 812 dp, transparent → white 94% at 42% → white.
         Positioned(
           left: 0,
@@ -242,7 +219,7 @@ class _CardSlide extends StatelessWidget {
           height: height * 600 / 812,
           child: Image.asset(item.image, fit: BoxFit.cover),
         ),
-        const _TopScrim(),
+        const TopScrim(),
         Positioned(
           left: 0,
           right: 0,
@@ -297,36 +274,6 @@ class _CardSlide extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Skip pill: black 30%, 1 dp white border, Body/14 SemiBold.
-class _SkipButton extends StatelessWidget {
-  const _SkipButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: const Color(0x4D000000),
-      shape: const StadiumBorder(
-        side: BorderSide(color: AppColors.lightIconOnBrand),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Text(
-            AppStrings.skip,
-            style: AppTextStyles.body14SemiBold.copyWith(
-              color: AppColors.lightTextOnBrand,
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../features/auth/presentation/screens/auth_screen.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/otp_screen.dart';
+import '../../features/auth/presentation/screens/set_new_password_screen.dart';
+import '../../features/interests/presentation/screens/interests_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../resources/strings.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
 ///
@@ -104,23 +110,23 @@ class RoutesManager {
       case onboarding:
         return _fade(settings, const OnboardingScreen());
       case pickInterests:
-        return _placeholder(settings, 'Pick interests');
+        return _page(settings, const InterestsScreen());
 
       // Auth
       case login:
-        return _placeholder(settings, 'Log In');
+        return _page(settings, const AuthScreen());
       case signUp:
-        return _placeholder(settings, 'Sign Up');
+        return _page(settings, const AuthScreen(initialTab: AuthTab.signUp));
       case verifyOtp:
-        return _placeholder(settings, 'Verify OTP');
+        return _page(settings, const OtpScreen());
       case forgotPassword:
-        return _placeholder(settings, 'Forgot password');
+        return _page(settings, const ForgotPasswordScreen());
       case setNewPassword:
-        return _placeholder(settings, 'Set new password');
+        return _page(settings, const SetNewPasswordScreen());
 
-      // Main shell
+      // Main shell (placeholder until Home + bottom nav are built)
       case main:
-        return _placeholder(settings, 'Main');
+        return _placeholder(settings, AppStrings.mainPlaceholder);
 
       // Home
       case home:
@@ -232,6 +238,9 @@ class RoutesManager {
         return _placeholder(settings, 'Route not found');
     }
   }
+
+  static MaterialPageRoute<dynamic> _page(RouteSettings settings, Widget page) =>
+      MaterialPageRoute(settings: settings, builder: (_) => page);
 
   /// Cross-fade transition (used from Splash into Onboarding).
   static PageRouteBuilder<dynamic> _fade(RouteSettings settings, Widget page) {

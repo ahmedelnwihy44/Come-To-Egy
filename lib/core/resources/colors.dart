@@ -187,4 +187,30 @@ class AppColors {
   static const Color darkIconSuccess = green300;
   static const Color darkIconError = red300;
   static const Color darkIconWarning = yellow400;
+
+  // ---------------------------------------------------------------------------
+  // Overlays (used over photos; same in light and dark). Values from Figma.
+  // ---------------------------------------------------------------------------
+
+  /// Top scrim behind status bar / Skip on photo headers (#051A1C, 55% → 0%).
+  static const Color overlayTopScrimStart = Color(0x8C051A1C);
+  static const Color overlayTopScrimEnd = Color(0x00051A1C);
+
+  /// Image tile scrim (transparent → #080D0D 78%) behind tile labels.
+  static const Color overlayImageScrimStart = Color(0x00000000);
+  static const Color overlayImageScrimEnd = Color(0xC7080D0D);
+
+  /// Skip pill background (black 30%).
+  static const Color overlaySkip = Color(0x4D000000);
+
+  /// Unselected check circle on image tiles (black 25%).
+  static const Color overlayCheck = Color(0x40000000);
+
+  /// Selected interest tile brand tint (turquoise/600 at 30%).
+  static const Color overlayBrandTint = Color(0x4D0E7C86);
+
+  /// Shadow colour (#1C1A16) at the opacities used by Shadow/sm and Shadow/lg.
+  static const Color shadow6 = Color(0x0F1C1A16);
+  static const Color shadow8 = Color(0x141C1A16);
+  static const Color shadow12 = Color(0x1F1C1A16);
 }

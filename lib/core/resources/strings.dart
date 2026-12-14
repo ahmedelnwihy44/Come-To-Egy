@@ -556,4 +556,88 @@ class AppStrings {
   static const String dayBudget = 'Day budget';
   static String totalStays(String budget) => 'Your total budget stays $budget.';
   static String moveToDay(int day) => 'Move to Day $day';
+
+  // Edit trip (50:5124, 50:5240)
+  static String editNoteDays(int from, int to) =>
+      'Changes only affect days that haven’t happened yet. The AI will '
+      'update ${from == to ? 'Day $from' : 'Days $from–$to'} and keep what '
+      'you already visited.';
+  static const String editNoteNotStarted =
+      'Your trip hasn’t started yet, so you can change anything. The AI will '
+      'update the plan to match.';
+  static const String editNoteNoDaysLeft =
+      'Changes only affect days that haven’t happened yet. Add a day and the '
+      'AI will plan it.';
+  static const String editNoteFinished =
+      'This trip is over, so only its name can change.';
+  static const String startDateLocked =
+      'Can’t be changed after the trip starts';
+  static String budgetWas(String amount) => 'Was $amount';
+  static String budgetWasConverted(String amount, String egp) =>
+      'Was $amount ($egp)';
+  static const String budgetWasOpen = 'Was an open budget';
+  static const String budgetOpenHint = 'Open budget';
+  static String budgetRaiseNote(String change) =>
+      '$change will be added to your fund, ready for any day.';
+  static String budgetLowerNote(String change) =>
+      '$change. Choose which day to reduce.';
+  static String budgetLowerFromFund(String change) =>
+      '$change comes out of the extra budget in your fund.';
+  static String budgetBelowSpent(String spent) =>
+      'The budget can’t go below what you’ve spent so far ($spent).';
+  static String budgetCutTooBig(String max) =>
+      'That’s more than an upcoming day costs. You can lower the budget by '
+      'up to $max.';
+  static const String budgetOpenedNote =
+      'With an open budget the AI plans without a limit. Your fund still '
+      'tracks what you saved.';
+  static String budgetSetNote(String egp) =>
+      'The AI will keep the days it updates within $egp in total.';
+  static String aboutEgp(String change, String egp) => '$change (about $egp)';
+  static const String interests = 'Interests';
+  static const String change = 'Change';
+  static const String interestsSheetBody =
+      'The AI uses them for the days it updates.';
+  static const String done = 'Done';
+  static const String saveChanges = 'Save changes';
+  static const String tripUpdated = 'Trip updated';
+  static const String whichDayToReduce = 'Which day should we reduce?';
+  static String whichDayToReduceBody(String cut) =>
+      'You lowered the budget by $cut. Pick an upcoming day and the AI will '
+      're-plan it to fit.';
+  static String budgetFloorNote(String spent) =>
+      'You’ve spent $spent so far, so the budget can’t go below that.';
+  static String reduceDay(int day) => 'Reduce Day $day';
+
+  // Memories (50:5396, 50:5510)
+  static const String myDiscoveries = 'My Discoveries';
+  static String myDiscoveriesBody(int count) =>
+      'Photos you took with Scan that aren’t part of a trip · '
+      '${photosCount(count)}';
+  static String photosCount(int count) =>
+      count == 1 ? '1 photo' : '$count photos';
+  static String folderCount(int photos, int places) =>
+      '${photosCount(photos)} · ${placesCount(places)}';
+  static const String noPhotosYet = 'No photos yet';
+  static String noPhotosYetStatus(String status) => 'No photos yet · $status';
+  static const String tripMemories = 'Trip memories';
+  static const String activeBadge = 'Active';
+  static const String memoriesNote =
+      'After you mark a place as visited, you can add photos or a souvenir '
+      'picture to that trip’s memories.';
+  static const String allDays = 'All days';
+  static const String add = 'Add';
+  static const String addPhotos = 'Add photos';
+  static const String scanTag = 'Scan';
+  static const String addPhotosTo = 'Add photos to…';
+  static const String addPhotosToBody = 'Pick the place these photos are from.';
+  static const String choosePhotos = 'Choose photos';
+  static String photosAdded(int count, int day) =>
+      '${count == 1 ? 'Photo' : '$count photos'} added to Day $day memories';
+  static const String view = 'View';
+  static const String addPhotosError =
+      'Couldn’t add your photos. Check your connection and try again.';
+  static String photoXofY(int index, int total) => 'Photo $index of $total';
+  static String memoryPhotoLabel(String place, int index) =>
+      '$place, photo $index';
 }

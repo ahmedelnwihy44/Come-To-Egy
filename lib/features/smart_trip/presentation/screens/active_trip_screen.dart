@@ -13,6 +13,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/error_state_view.dart';
 import '../../../../providers/active_trip_provider.dart';
+import '../../../../providers/memories_provider.dart';
 import '../../data/models/active_trip.dart';
 import '../smart_trip_navigation.dart';
 import '../widgets/active_trip_widgets.dart';
@@ -69,6 +70,7 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
         onSelectDay: provider.selectDay,
         onPaid: _markVisited,
         onEdit: _editAmount,
+        onMemory: _addMemory,
       ),
     };
 
@@ -86,10 +88,7 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
                 action: AppIconButton(
                   icon: AppIcons.pencil,
                   semanticLabel: AppStrings.editTrip,
-                  onPressed: () => Navigator.of(context).pushNamed(
-                    RoutesManager.editTrip,
-                    arguments: TripArgs(provider.tripId),
-                  ),
+                  onPressed: trip == null ? null : _editTrip,
                 ),
               ),
             ),
@@ -98,6 +97,38 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
         ],
       ),
     );
+  }
+
+  /// Edit trip (50:5124); reloads the plan once saved.
+  Future<void> _editTrip() async {
+    final provider = context.read<ActiveTripProvider>();
+    final saved = await openEditTrip(context, provider.tripId);
+    if (!saved || !mounted) return;
+    await provider.reloadAfterEdit();
+    if (mounted) showAppSnackBar(context, AppStrings.tripUpdated);
+  }
+
+  /// "Add a memory photo": pick photos for a visited place, then offer to
+  /// view the trip folder.
+  Future<void> _addMemory(TrackPlace place) async {
+    final provider = context.read<ActiveTripProvider>();
+    final result = await provider.addMemoryPhotosTo(place.id);
+    if (!mounted) return;
+    switch (result.outcome) {
+      case AddPhotosOutcome.added:
+        final trip = provider.trip!;
+        final day = trip.days[trip.dayIndexOf(place.id)].dayNumber;
+        showAppSnackBar(
+          context,
+          AppStrings.photosAdded(result.count, day),
+          actionLabel: AppStrings.view,
+          onAction: () => openTripFolder(context, provider.tripId),
+        );
+      case AddPhotosOutcome.failed:
+        showAppSnackBar(context, AppStrings.addPhotosError);
+      case AddPhotosOutcome.cancelled:
+        break;
+    }
   }
 
   Future<void> _markVisited(TrackPlace place, int paidEgp) async {
@@ -182,6 +213,7 @@ class _TripContent extends StatelessWidget {
     required this.onSelectDay,
     required this.onPaid,
     required this.onEdit,
+    required this.onMemory,
   });
 
   final ActiveTrip trip;
@@ -189,6 +221,7 @@ class _TripContent extends StatelessWidget {
   final ValueChanged<int> onSelectDay;
   final void Function(TrackPlace place, int paidEgp) onPaid;
   final ValueChanged<TrackPlace> onEdit;
+  final ValueChanged<TrackPlace> onMemory;
 
   @override
   Widget build(BuildContext context) {
@@ -265,10 +298,7 @@ class _TripContent extends StatelessWidget {
                         RoutesManager.getDirections,
                         arguments: TripArgs(trip.id),
                       ),
-                      onMemory: () => Navigator.of(context).pushNamed(
-                        RoutesManager.tripFolder,
-                        arguments: TripArgs(trip.id),
-                      ),
+                      onMemory: () => onMemory(place),
                     ),
                 ],
               ),

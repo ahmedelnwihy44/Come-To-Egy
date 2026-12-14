@@ -104,18 +104,10 @@ class _AmountRowState extends State<_AmountRow> {
 
   Future<void> _pickCurrency() async {
     final provider = context.read<CreateTripProvider>();
-    final code = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.lightBgSurface,
-      barrierColor: AppColors.overlayScrim,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
-      ),
-      builder: (context) => _CurrencySheet(
-        currencies: provider.currencies,
-        selected: provider.currency,
-      ),
+    final code = await showCurrencySheet(
+      context,
+      currencies: provider.currencies,
+      selected: provider.currency,
     );
     if (code != null) provider.setCurrency(code);
   }
@@ -128,44 +120,7 @@ class _AmountRowState extends State<_AmountRow> {
     return Row(
       spacing: AppSpacing.s8,
       children: [
-        Semantics(
-          button: true,
-          label: AppStrings.currency,
-          child: Material(
-            color: AppColors.lightBgSurface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              side: const BorderSide(color: AppColors.lightBorderStrong),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: _pickCurrency,
-              child: Container(
-                width: AppSizes.currencyField,
-                height: AppSizes.field,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
-                child: Row(
-                  spacing: AppSpacing.s6,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        provider.currency,
-                        style: AppTextStyles.body16SemiBold.copyWith(
-                          color: AppColors.lightTextPrimary,
-                        ),
-                      ),
-                    ),
-                    const AppIcon(
-                      AppIcons.chevronDown,
-                      size: AppSizes.iconSave,
-                      color: AppColors.lightIconPrimary,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+        CurrencyButton(currency: provider.currency, onTap: _pickCurrency),
         Expanded(
           child: AnimatedContainer(
             duration: AppDurations.fast,
@@ -187,7 +142,7 @@ class _AmountRowState extends State<_AmountRow> {
               focusNode: _focus,
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.done,
-              inputFormatters: [_ThousandsFormatter()],
+              inputFormatters: [ThousandsFormatter()],
               cursorColor: AppColors.lightBorderFocus,
               style: AppTextStyles.heading20SemiBold.copyWith(
                 color: AppColors.lightTextPrimary,
@@ -346,6 +301,79 @@ class _Conversion extends StatelessWidget {
   }
 }
 
+/// Currency picker button (104 dp, 46:3535): code + chevron.
+class CurrencyButton extends StatelessWidget {
+  const CurrencyButton({
+    super.key,
+    required this.currency,
+    required this.onTap,
+  });
+
+  final String currency;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: AppStrings.currency,
+      value: currency,
+      child: Material(
+        color: AppColors.lightBgSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          side: const BorderSide(color: AppColors.lightBorderStrong),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            width: AppSizes.currencyField,
+            height: AppSizes.field,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+            child: Row(
+              spacing: AppSpacing.s6,
+              children: [
+                Expanded(
+                  child: Text(
+                    currency,
+                    style: AppTextStyles.body16SemiBold.copyWith(
+                      color: AppColors.lightTextPrimary,
+                    ),
+                  ),
+                ),
+                const AppIcon(
+                  AppIcons.chevronDown,
+                  size: AppSizes.iconSave,
+                  color: AppColors.lightIconPrimary,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom sheet listing [currencies]; returns the picked code.
+Future<String?> showCurrencySheet(
+  BuildContext context, {
+  required List<String> currencies,
+  required String selected,
+}) => showModalBottomSheet<String>(
+  context: context,
+  useRootNavigator: true,
+  backgroundColor: AppColors.lightBgSurface,
+  barrierColor: AppColors.overlayScrim,
+  showDragHandle: true,
+  shape: const RoundedRectangleBorder(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+  ),
+  builder: (context) =>
+      _CurrencySheet(currencies: currencies, selected: selected),
+);
+
 class _CurrencySheet extends StatelessWidget {
   const _CurrencySheet({required this.currencies, required this.selected});
 
@@ -410,7 +438,7 @@ class _CurrencySheet extends StatelessWidget {
 }
 
 /// Keeps digits only (max 9) and adds thousands separators: "50,000".
-class _ThousandsFormatter extends TextInputFormatter {
+class ThousandsFormatter extends TextInputFormatter {
   static const int _maxDigits = 9;
 
   @override

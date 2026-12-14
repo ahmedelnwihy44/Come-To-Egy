@@ -1,95 +1,84 @@
-# Handoff: Smart Trip, sections 7 to 9
+# Handoff: Smart Trip, sections 7 to 10
 
 ## Current task
-Section 9, **Active trip & budget tracker**:
-- paid less `49:3879`;
-- paid more / over budget `49:4123`;
-- edit or undo an amount (sheet) `49:4368`;
-- future day locked `49:4499`;
-- places still pending `49:4706`;
-- midnight prompt `49:4918`;
-- move a place to another day (sheet) `49:5046`.
+Section 10, **Edit trip & memories**:
+- Edit trip / raise budget `50:5124`;
+- lower budget → "Which day should we reduce?" sheet `50:5240`;
+- Memories / all folders `50:5396`;
+- Trip folder `50:5510`.
 
-Earlier sections are committed:
+Earlier sections are committed on `smart_trip` (nothing pushed):
 - Section 7 (My trips + Create trip) in `9ac70ee`.
 - Section 8 (Plan review) in `c0a9f57`.
 - Budget fit of the mock planner in `4fd5ea5`.
+- Section 9 (Active trip & budget tracker), the `CLAUDE.md` ML-model edit and the first version of this file in `786c66c`.
 
-## Status: section 9 done, not committed
-- All 7 frames are built with mock data, on branch `smart_trip`.
-- `flutter analyze` is clean. All 63 tests pass.
-  - 9 of them are new, in `test/active_trip_test.dart`: model, provider and three screen tests.
-  - The screen tests cover today, past and locked days; edit, over budget and undo; and the midnight prompt with skip and move.
-- I compared the screens with Figma in a web preview at 375x812. Checked: the Day 2 pending state, the locked Day 3, the paid Day 1, the edit sheet, over budget, the midnight prompt and the Move sheet.
-- Not tested on an Android device or emulator.
-- `CLAUDE.md` also has an uncommitted edit: the plan comes from the team's ML model, not Gemini.
+## Status: section 10 done, not committed
+- All 4 frames are built with mock data.
+- `flutter analyze` is clean. All 81 tests pass; 18 are new in `test/edit_trip_memories_test.dart`:
+  - the mock backend rules (raise, lower, below spent, days, start date, finished trip);
+  - `EditTripProvider` and `TripFolderProvider`;
+  - screen tests: raise from Active trip, lower with the day sheet, below spent, Memories → folder → add photos → viewer, an empty folder, and "Add a memory photo" from Active trip.
+- Checked in a web preview at 375x812 against Figma: Edit trip, Memories, Trip folder and the photo viewer.
+- Not tested on an Android device or emulator. The real gallery picker (`image_picker`) has only been exercised through a fake in tests.
 
 ## Flow
-My trips → **Open trip** (or a trip row) → **Active trip**.
-- It opens inside the Smart Trip tab, so the bottom nav stays visible.
-- Back refreshes My trips, so its counts and fund match what was entered.
-- The pencil in the top bar opens Edit trip (section 10, still a placeholder).
-- **Get directions** and **Add a memory photo** open the placeholders for sections 14 and 10.
+- Active trip → pencil → **Edit trip** (root navigator, no bottom nav). Save pops back, the trip reloads and a "Trip updated" snackbar shows.
+- Active trip → **Add a memory photo** (visited place) → gallery → snackbar "Photos added to Day N memories · View" → Trip folder.
+- My trips → Memories → **Memories** (bottom nav visible) → a folder → **Trip folder** (root navigator, "Add photos" bar). Back refreshes the folder counts.
+- My Discoveries opens `RoutesManager.myDiscoveries`, still a placeholder (section 13).
 
-## Decisions (section 9)
-- **The tracker comes from the repository.** New `TripsRepository` methods:
-  - `getActiveTrip`
-  - `markVisited`
-  - `undoVisit`
-  - `skipPlace`
-  - `movePlace`
-  - The mock keeps one tracker per trip. My trips cards are built from it, so both screens always agree.
-- **Mock data:** Cairo & Luxor Highlights. Day 1 is yesterday (in tests, Thu 12 Mar 2026), 5 days, budget EGP 50,000.
-  - It matches the pending frame `49:4706`: 4 of 14 places visited, spent EGP 9,600, fund +EGP 550.
-  - My trips now shows these numbers too, instead of 5 of 12 and +EGP 500.
-- **Money rules** (model `active_trip.dart`), per place:
-  - The fund is expected − paid.
-  - Spent is the sum of paid amounts.
-  - Left is the budget − spent.
-  - **Over budget** means the total fund is below 0.
-- **Days:**
-  - Places can be marked only today and on past days.
-  - Future days are locked ("Locked until Sat 14 Mar").
-  - The screen opens on today.
-- **Saving is optimistic:** the change shows at once. If the backend fails, it is undone and a snackbar says so.
-- **Midnight prompt:** shown once when the trip opens, if a past day still has pending places. It goes through them one by one ("Place 1 of 2").
-  - **Skip:** the place is hidden. The fund goes up by its expected price, and the budget goes down by the same amount (Figma's text, taken literally).
-  - **Move:** opens the Move sheet with today and future days. Each day shows its budget before → after. Closing the sheet brings the prompt back.
-- **Amount sheet:** shows a green note when the user paid less than expected, a red one when they paid more, and a neutral one when they paid exactly the expected price. Figma shows only the "paid less" text; the other two follow its pattern.
-- **Narrow screens / large text:** the fund pill (max 120 wide) and the footer links shrink with an ellipsis instead of overflowing.
+## Decisions (section 10)
+- **New repository methods:** `updateTrip(tripId, TripChanges)`, `getMemories`, `getTripMemories`, `addMemoryPhotos(tripId, placeId, photos)`.
+- **What can change:**
+  - Before the trip starts: everything, including the start date.
+  - During the trip: only days after today ("The AI will update Days 3–5"); the start date is locked; days can't go below today.
+  - After the trip: only the name.
+- **Raise budget:** the extra goes to the Fund (`extraFundEgp`), "ready for any day".
+- **Lower budget:** taken from that extra fund first; the rest is cut from one upcoming day the user picks in the sheet (only days that can afford the cut are listed). The mock re-plans that day by swapping its priciest pending place for a cheaper one nearby, or dropping it.
+- **Refused:** a budget below what was already spent, or a cut bigger than the extra fund plus the most expensive upcoming day. Save stays disabled and a red note explains why.
+- **Added days:** the mock adds up to 2 priced places from the last day's region. The real ML model replaces this.
+- **Budget currency:** the trip keeps the amount and currency the user typed ("Was 1,000 USD (EGP 50,000)"); conversion uses the daily rate.
+- **Memories:**
+  - One folder per trip: active, then completed, then upcoming. The cover is the first photo.
+  - Photos can only be added to visited places. Scan photos carry a "Scan" tag.
+  - "Add photos" goes straight to the picker when one place is shown, otherwise it asks which place.
+  - Tapping a photo opens a full-screen viewer (swipe, pinch to zoom).
+  - The folder's share button shows "Coming soon", like the other share buttons.
+- **Photos** go through a `PhotoPicker` service (`lib/core/services/photo_picker.dart`), registered in `main.dart`, so tests use a fake. New dependency: `image_picker`.
 
-## Files changed (section 9)
+## Files changed (section 10)
 **New**
-- `lib/features/smart_trip/data/models/active_trip.dart`: `ActiveTrip`, `TrackDay`, `TrackPlace`, `TrackStatus` and `DayTiming`.
-- `lib/features/smart_trip/data/repositories/mock_active_trip_data.dart`: the three sample trips and `trackFromPlan`.
-- `lib/providers/active_trip_provider.dart`.
-- `lib/features/smart_trip/presentation/screens/active_trip_screen.dart`.
-- `lib/features/smart_trip/presentation/widgets/active_trip_widgets.dart`: Fund Tracker, day tabs, day header, Track Place card and skeleton.
-- `lib/features/smart_trip/presentation/widgets/track_sheets.dart`: the amount sheet, midnight prompt and Move sheet.
-- `assets/svg/icons/`: `pencil`, `image`, `navigation`, `piggy_bank`, `moon`, `skip_forward`, `arrow_left_right` and `undo`, downloaded from Figma.
-- `test/active_trip_test.dart`.
+- `lib/features/smart_trip/data/models/memories.dart`
+- `lib/features/smart_trip/data/repositories/mock_trip_edit.dart` and `mock_memories_data.dart`
+- `lib/core/services/photo_picker.dart`, `lib/core/widgets/photo_viewer.dart`
+- `lib/providers/edit_trip_provider.dart`, `lib/providers/memories_provider.dart`
+- `lib/features/smart_trip/presentation/screens/edit_trip_screen.dart`, `memories_screen.dart`, `trip_folder_screen.dart`
+- `lib/features/smart_trip/presentation/widgets/edit_trip_widgets.dart`, `memories_widgets.dart`
+- `assets/svg/icons/upload.svg`
+- `test/edit_trip_memories_test.dart`, `test/helpers/fake_photo_picker.dart`
 
 **Modified**
-- `trips_repository.dart` and `mock_trips_repository.dart`: the tracker methods. `getTrips` is built from the trackers.
-- `routes_manager.dart`: `activeTrip` now opens the real screen with its provider.
-- `my_trips_provider.dart` and `my_trips_screen.dart`: a silent `refresh()` after coming back from a trip.
-- `app_chip.dart`: optional leading icon.
-- `app_badge.dart`: new `warning` type.
-- `trip_cards.dart`: `TripNoteTone.error`.
-- `strings.dart`, `dimens.dart`, `images.dart` and `colors.dart` (`overlayWhite25`).
-- `test/smart_trip_test.dart`: My trips expects the tracker numbers.
-- `trip_plan.dart`, `plan_review_widgets.dart` and `replace_place_sheet.dart`: `dart format` only.
+- `active_trip.dart`: budget currency/amount, ticket category, interests, extra fund, edit rules, `TripChanges`.
+- `trips_repository.dart`, `mock_trips_repository.dart`, `mock_active_trip_data.dart`.
+- `active_trip_provider.dart` and `active_trip_screen.dart`: Edit trip and Add a memory photo.
+- `track_sheets.dart`: the reduce-day sheet and the choose-place sheet.
+- `budget_step.dart`: currency button, currency sheet and thousands formatter are now public for reuse.
+- `smart_trip_navigation.dart`, `routes_manager.dart`, `main.dart`, `app_image.dart` (data URIs).
+- `strings.dart`, `dimens.dart`, `images.dart`, `pubspec.yaml`.
+- `test/active_trip_test.dart`: provides the photo picker.
 
 ## What's left
-- **Commit** section 9 and the `CLAUDE.md` edit.
-- **Section 10** (Edit trip, Memories) and **section 14** (Get directions) are still placeholders. The Active trip buttons already lead to them.
+- **Commit** section 10.
+- **Section 14** (Get directions) and My Discoveries (section 13) are still placeholders.
 - **Questions for the designer:**
-  - Skip: should the budget really drop by the skipped place's price, or should it only go to the fund?
-  - Should skipped places be hidden, or shown greyed out as "Skipped"?
-  - An open-budget active trip has no frame. Right now it shows "Open budget", no bar, and Left "—".
-  - Text for "paid more" and "paid exactly" in the amount sheet.
-  - Figma's Day 3 planned value (EGP 9,800) doesn't match its three places (EGP 1,850). The app shows the sum.
-  - Plan review (section 8): what the "⋮" menu contains; whether "Remove a place" should ask which place; how an unavailable place looks after a manual price.
-- **Real API:** replace `MockTripsRepository` in `main.dart` with an implementation in `api_services.dart`. The midnight cut-off should use Cairo time from the backend.
-- **Check on Android:** run it on an emulator or a device.
+  - Lowering the budget takes from the extra fund first. Is that right?
+  - The "cut too big" rule (more than the fund plus the priciest upcoming day) has no frame.
+  - The interests sheet, ticket-category sheet, choose-place sheet and photo viewer have no frames.
+  - Sharing a folder isn't designed.
+  - What a finished trip can still edit (now: only the name).
+  - Figma's folder sample says "5 places"; the app counts places that have photos or were visited (4).
+  - From section 9: skip rules, open-budget tracker, the amount-sheet texts, Figma's Day 3 total, and the Plan review "⋮" menu.
+- **Real API:** replace `MockTripsRepository` in `main.dart`; photo upload should send the image bytes (multipart) instead of the mock's data URIs.
+- **Check on Android:** run it on an emulator or a device, including the gallery picker permission.
 - **Localization:** strings are still in `AppStrings` (English only). They should move to ARB files for Arabic/RTL.

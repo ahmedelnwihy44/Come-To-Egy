@@ -193,6 +193,15 @@ class AppSizes {
   static const double moveArrow = 12;
   static const double fundDiffMaxWidth = 120;
 
+  // Memories (50:5396, 50:5510)
+  static const double discoveriesIcon = 52;
+  static const double iconDiscoveries = 26;
+  static const double folderCover = 132;
+  static const double iconFolderEmpty = 28;
+  static const double iconAddPhoto = 22;
+  static const double dashLength = 5;
+  static const double dashGap = 4;
+
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;
   static const double skeletonTextLong = 200;

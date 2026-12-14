@@ -4,7 +4,13 @@
 /// enter what they paid; expected − paid goes to the trip Fund (positive =
 /// saved, negative = over plan). A place nobody marked by midnight (Cairo
 /// time) is skipped or moved to another day.
+///
+/// Edit trip (section 10, 50:5124) changes only days after today: raising
+/// the budget puts the extra in the Fund, lowering it re-plans one upcoming
+/// day.
 library;
+
+import 'ticket_category.dart';
 
 /// Where a place is in the tracker.
 enum TrackStatus { pending, visited, skipped }
@@ -158,6 +164,11 @@ class ActiveTrip {
     required this.today,
     required this.days,
     this.budgetEgp,
+    this.budgetCurrency = 'EGP',
+    this.budgetAmount,
+    this.ticketCategory = TicketCategory.tourist,
+    this.categoryIds = const [],
+    this.extraFundEgp = 0,
   });
 
   final String id;
@@ -166,8 +177,21 @@ class ActiveTrip {
   /// Today's date in Cairo time, from the backend. Day boundaries use it.
   final DateTime today;
 
-  /// The budget set in the wizard; null = open budget.
+  /// The budget in EGP; null = open budget.
   final int? budgetEgp;
+
+  /// The budget as the user typed it: [budgetAmount] in [budgetCurrency]
+  /// ("Was 1,000 USD (EGP 50,000)").
+  final String budgetCurrency;
+  final int? budgetAmount;
+
+  final TicketCategory ticketCategory;
+
+  /// Interest categories the plan was made from (Edit trip chips).
+  final List<String> categoryIds;
+
+  /// Budget added in Edit trip, kept in the Fund for any day (50:5124).
+  final int extraFundEgp;
   final List<TrackDay> days;
 
   int get dayCount => days.length;
@@ -218,8 +242,10 @@ class ActiveTrip {
     return budget == null ? null : budget - spentEgp;
   }
 
-  /// Saved (positive) or over plan (negative) so far.
-  int get fundEgp => _places.fold(0, (sum, p) => sum + p.fundEgp);
+  /// Saved (positive) or over plan (negative) so far, plus any budget added
+  /// in Edit trip.
+  int get fundEgp =>
+      _places.fold(0, (sum, p) => sum + p.fundEgp) + extraFundEgp;
 
   bool get isOverBudget => fundEgp < 0;
 
@@ -248,13 +274,48 @@ class ActiveTrip {
     return null;
   }
 
-  ActiveTrip withDays(List<TrackDay> value) => ActiveTrip(
+  /// Every day is over: only the name can still change.
+  bool get isFinished => todayIndex >= dayCount;
+
+  /// First day Edit trip can change: tomorrow, or day 1 before the trip.
+  int get firstEditableIndex => hasStarted ? todayIndex + 1 : 0;
+
+  /// Days Edit trip can re-plan ("The AI will update Days 3–5").
+  List<int> get editableDayIndexes => [
+    for (var i = firstEditableIndex; i < dayCount; i++) i,
+  ];
+
+  /// Today and the days before it can't be removed.
+  int get minDayCount => firstEditableIndex < 1 ? 1 : firstEditableIndex;
+
+  /// The start date can't change after the trip starts (50:5124).
+  bool get canChangeStartDate => !hasStarted;
+
+  ActiveTrip copyWith({
+    String? name,
+    DateTime? today,
+    int? budgetEgp,
+    bool clearBudget = false,
+    String? budgetCurrency,
+    int? budgetAmount,
+    TicketCategory? ticketCategory,
+    List<String>? categoryIds,
+    int? extraFundEgp,
+    List<TrackDay>? days,
+  }) => ActiveTrip(
     id: id,
-    name: name,
-    today: today,
-    budgetEgp: budgetEgp,
-    days: value,
+    name: name ?? this.name,
+    today: today ?? this.today,
+    budgetEgp: clearBudget ? null : budgetEgp ?? this.budgetEgp,
+    budgetCurrency: budgetCurrency ?? this.budgetCurrency,
+    budgetAmount: clearBudget ? null : budgetAmount ?? this.budgetAmount,
+    ticketCategory: ticketCategory ?? this.ticketCategory,
+    categoryIds: categoryIds ?? this.categoryIds,
+    extraFundEgp: extraFundEgp ?? this.extraFundEgp,
+    days: days ?? this.days,
   );
+
+  ActiveTrip withDays(List<TrackDay> value) => copyWith(days: value);
 
   ActiveTrip _mapPlace(String placeId, TrackPlace Function(TrackPlace) f) =>
       withDays([
@@ -292,6 +353,15 @@ class ActiveTrip {
     name: json['name'] as String,
     today: DateTime.parse(json['today'] as String),
     budgetEgp: json['budget_egp'] as int?,
+    budgetCurrency: json['budget_currency'] as String? ?? 'EGP',
+    budgetAmount: json['budget_amount'] as int?,
+    ticketCategory: TicketCategory.values.byName(
+      json['ticket_category'] as String? ?? TicketCategory.tourist.name,
+    ),
+    categoryIds: [
+      for (final id in json['category_ids'] as List? ?? const []) id as String,
+    ],
+    extraFundEgp: json['extra_fund_egp'] as int? ?? 0,
     days: [
       for (final d in json['days'] as List)
         TrackDay.fromJson(d as Map<String, dynamic>),
@@ -303,8 +373,72 @@ class ActiveTrip {
     'name': name,
     'today': _date(today),
     'budget_egp': budgetEgp,
+    'budget_currency': budgetCurrency,
+    'budget_amount': budgetAmount,
+    'ticket_category': ticketCategory.name,
+    'category_ids': categoryIds,
+    'extra_fund_egp': extraFundEgp,
     'days': [for (final d in days) d.toJson()],
   };
+}
+
+/// What Edit trip sends (50:5124). Days that already happened are kept.
+class TripChanges {
+  const TripChanges({
+    required this.name,
+    required this.dayCount,
+    required this.ticketCategory,
+    required this.categoryIds,
+    required this.budgetCurrency,
+    this.startDate,
+    this.budgetAmount,
+    this.budgetEgp,
+    this.reduceDayNumber,
+  });
+
+  final String name;
+
+  /// Only before the trip starts.
+  final DateTime? startDate;
+  final int dayCount;
+  final TicketCategory ticketCategory;
+  final List<String> categoryIds;
+  final String budgetCurrency;
+
+  /// Null = open budget.
+  final int? budgetAmount;
+  final int? budgetEgp;
+
+  /// Lower budget: the upcoming day the AI re-plans to fit (50:5240).
+  final int? reduceDayNumber;
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'start_date': startDate == null ? null : _date(startDate!),
+    'day_count': dayCount,
+    'ticket_category': ticketCategory.name,
+    'category_ids': categoryIds,
+    'budget_currency': budgetCurrency,
+    'budget_amount': budgetAmount,
+    'budget_egp': budgetEgp,
+    'reduce_day_number': reduceDayNumber,
+  };
+
+  factory TripChanges.fromJson(Map<String, dynamic> json) => TripChanges(
+    name: json['name'] as String,
+    startDate: json['start_date'] == null
+        ? null
+        : DateTime.parse(json['start_date'] as String),
+    dayCount: json['day_count'] as int,
+    ticketCategory: TicketCategory.values.byName(
+      json['ticket_category'] as String,
+    ),
+    categoryIds: [for (final id in json['category_ids'] as List) id as String],
+    budgetCurrency: json['budget_currency'] as String,
+    budgetAmount: json['budget_amount'] as int?,
+    budgetEgp: json['budget_egp'] as int?,
+    reduceDayNumber: json['reduce_day_number'] as int?,
+  );
 }
 
 /// "2026-03-12".

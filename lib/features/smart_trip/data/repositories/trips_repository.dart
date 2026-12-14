@@ -1,4 +1,6 @@
+import '../../../../core/services/photo_picker.dart';
 import '../models/active_trip.dart';
+import '../models/memories.dart';
 import '../models/create_trip_request.dart';
 import '../models/exchange_rates.dart';
 import '../models/plan_generation.dart';
@@ -64,4 +66,21 @@ abstract class TripsRepository {
 
   /// Midnight prompt "Move to another day" ([dayNumber] starts at 1).
   Future<ActiveTrip> movePlace(String tripId, String placeId, int dayNumber);
+
+  /// Edit trip (50:5124): the AI re-plans the days that haven't happened.
+  Future<ActiveTrip> updateTrip(String tripId, TripChanges changes);
+
+  /// Memories (50:5396): My Discoveries and a folder per trip.
+  Future<MemoriesOverview> getMemories();
+
+  /// A trip folder (50:5510): visited places and their photos.
+  Future<TripMemories> getTripMemories(String tripId);
+
+  /// Uploads [photos] to the memories of a visited place ([placeId] is the
+  /// stop id) and returns the updated folder.
+  Future<TripMemories> addMemoryPhotos(
+    String tripId,
+    String placeId,
+    List<PickedPhoto> photos,
+  );
 }

@@ -4,7 +4,10 @@ import 'package:come_to_egy/core/resources/dimens.dart';
 import 'package:come_to_egy/core/resources/images.dart';
 import 'package:come_to_egy/core/resources/strings.dart';
 import 'package:come_to_egy/core/routes/routes_manager.dart';
+import 'package:come_to_egy/core/services/photo_picker.dart';
 import 'package:come_to_egy/core/widgets/app_icon.dart';
+import 'package:come_to_egy/features/home/data/repositories/mock_places_repository.dart';
+import 'package:come_to_egy/features/home/data/repositories/places_repository.dart';
 import 'package:come_to_egy/features/smart_trip/data/models/active_trip.dart';
 import 'package:come_to_egy/features/smart_trip/data/repositories/mock_trips_repository.dart';
 import 'package:come_to_egy/features/smart_trip/data/repositories/trips_repository.dart';
@@ -14,6 +17,8 @@ import 'package:come_to_egy/providers/my_trips_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+
+import 'helpers/fake_photo_picker.dart';
 
 const _tripId = 'trip_cairo_luxor';
 
@@ -28,24 +33,29 @@ MockTripsRepository _repo(DateTime Function() clock, {int fail = 0}) =>
       clock: clock,
     );
 
-Widget _app(MockTripsRepository repo) => MultiProvider(
-  providers: [
-    Provider<TripsRepository>.value(value: repo),
-    ChangeNotifierProvider(create: (_) => MyTripsProvider(repo)),
-  ],
-  child: MaterialApp(
-    theme: ThemeManager.light,
-    onGenerateInitialRoutes: (_) => [
-      RoutesManager.onGenerateRoute(
-        const RouteSettings(
-          name: RoutesManager.activeTrip,
-          arguments: TripArgs(_tripId),
+Widget _app(MockTripsRepository repo, {FakePhotoPicker? picker}) =>
+    MultiProvider(
+      providers: [
+        Provider<TripsRepository>.value(value: repo),
+        Provider<PlacesRepository>.value(
+          value: MockPlacesRepository(delay: Duration.zero),
         ),
+        Provider<PhotoPicker>.value(value: picker ?? FakePhotoPicker()),
+        ChangeNotifierProvider(create: (_) => MyTripsProvider(repo)),
+      ],
+      child: MaterialApp(
+        theme: ThemeManager.light,
+        onGenerateInitialRoutes: (_) => [
+          RoutesManager.onGenerateRoute(
+            const RouteSettings(
+              name: RoutesManager.activeTrip,
+              arguments: TripArgs(_tripId),
+            ),
+          ),
+        ],
+        onGenerateRoute: RoutesManager.onGenerateRoute,
       ),
-    ],
-    onGenerateRoute: RoutesManager.onGenerateRoute,
-  ),
-);
+    );
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 10; i++) {

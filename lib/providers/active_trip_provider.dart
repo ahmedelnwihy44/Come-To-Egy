@@ -1,18 +1,22 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/models/load_state.dart';
+import '../core/services/photo_picker.dart';
 import '../features/smart_trip/data/models/active_trip.dart';
 import '../features/smart_trip/data/repositories/trips_repository.dart';
+import 'memories_provider.dart';
 
 /// Active trip and budget tracker (Figma section 9).
 ///
 /// Changes show at once and are then sent to the backend; if a request
 /// fails the change is undone and the call returns false.
 class ActiveTripProvider extends ChangeNotifier {
-  ActiveTripProvider(this._repository, this.tripId);
+  ActiveTripProvider(this._repository, this.tripId, {PhotoPicker? photoPicker})
+    : _photoPicker = photoPicker;
 
   final TripsRepository _repository;
   final String tripId;
+  final PhotoPicker? _photoPicker;
 
   LoadState _state = LoadState.initial;
   ActiveTrip? _trip;
@@ -49,6 +53,28 @@ class ActiveTripProvider extends ChangeNotifier {
       _state = LoadState.error;
     }
     _notify();
+  }
+
+  /// After Edit trip saved: reload the plan and let My trips refresh.
+  Future<void> reloadAfterEdit() async {
+    _changed = true;
+    final day = _selectedDay;
+    await load();
+    final trip = _trip;
+    if (trip != null && day < trip.dayCount) _selectedDay = day;
+    _notify();
+  }
+
+  /// "Add a memory photo" on a visited place.
+  Future<AddPhotosResult> addMemoryPhotosTo(String placeId) async {
+    final picker = _photoPicker;
+    if (picker == null) return const AddPhotosResult(AddPhotosOutcome.failed);
+    return addMemoryPhotos(
+      repository: _repository,
+      picker: picker,
+      tripId: tripId,
+      placeId: placeId,
+    );
   }
 
   void selectDay(int index) {

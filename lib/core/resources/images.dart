@@ -106,6 +106,7 @@ class AppIcons {
   static const String skipForward = 'assets/svg/icons/skip_forward.svg';
   static const String arrowLeftRight = 'assets/svg/icons/arrow_left_right.svg';
   static const String undo = 'assets/svg/icons/undo.svg';
+  static const String upload = 'assets/svg/icons/upload.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

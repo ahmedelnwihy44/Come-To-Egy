@@ -1,13 +1,16 @@
 import '../../../../core/resources/images.dart';
+import '../../../../core/services/photo_picker.dart';
 import '../models/active_trip.dart';
 import '../models/create_trip_request.dart';
 import '../models/exchange_rates.dart';
+import '../models/memories.dart';
 import '../models/plan_generation.dart';
-import '../models/ticket_category.dart';
 import '../models/trip_model.dart';
 import '../models/trip_plan.dart';
 import 'mock_active_trip_data.dart';
+import 'mock_memories_data.dart';
 import 'mock_plan_data.dart';
+import 'mock_trip_edit.dart';
 import 'trips_repository.dart';
 
 /// Fake Smart Trip API with network-like delays, built around "today" so the
@@ -81,7 +84,7 @@ class MockTripsRepository implements TripsRepository {
         _track(_aswanId),
         TripStatus.completed,
         AppImages.placeAbuSimbel,
-        memoriesCount: 18,
+        memoriesCount: _memories(_aswanId).photoCount,
       ),
     ];
     trips.insertAll(1, _savedTrips);
@@ -99,7 +102,7 @@ class MockTripsRepository implements TripsRepository {
     name: t.name,
     startDate: t.days.first.date,
     days: t.dayCount,
-    ticketCategory: TicketCategory.tourist,
+    ticketCategory: t.ticketCategory,
     status: status,
     coverUrl: cover,
     currentDay: t.currentDayNumber,
@@ -128,13 +131,7 @@ class MockTripsRepository implements TripsRepository {
         trackFromPlan(tripId, _plans[tripId.substring(5)]!, today),
       _ => throw const TripsException(TripsErrorKind.server),
     };
-    return ActiveTrip(
-      id: track.id,
-      name: track.name,
-      today: today,
-      budgetEgp: track.budgetEgp,
-      days: track.days,
-    );
+    return track.copyWith(today: today);
   }
 
   Future<ActiveTrip> _update(
@@ -165,6 +162,118 @@ class MockTripsRepository implements TripsRepository {
   @override
   Future<ActiveTrip> movePlace(String tripId, String placeId, int dayNumber) =>
       _update(tripId, (t) => t.withMoved(placeId, dayNumber - 1));
+
+  @override
+  Future<ActiveTrip> updateTrip(String tripId, TripChanges changes) {
+    // Round-trip the body like a real PATCH.
+    final body = TripChanges.fromJson(changes.toJson());
+    return _update(tripId, (t) => applyTripChanges(t, body));
+  }
+
+  /// Photos per trip id, then per stop id; sample photos on first use.
+  final Map<String, Map<String, List<MemoryPhoto>>> _photos = {};
+  int _photoCounter = 0;
+
+  Map<String, List<MemoryPhoto>> _photosOf(String tripId) =>
+      _photos[tripId] ??= mockMemoryPhotos(tripId);
+
+  /// The folder of [tripId]: visited places (and any place that has
+  /// photos) in trip order.
+  TripMemories _memories(String tripId) {
+    final trip = _track(tripId);
+    final photos = _photosOf(tripId);
+    return TripMemories(
+      tripId: trip.id,
+      tripName: trip.name,
+      places: [
+        for (final d in trip.days)
+          for (final p in d.places)
+            if (p.isVisited || (photos[p.id]?.isNotEmpty ?? false))
+              MemoryPlace(
+                placeId: p.id,
+                name: p.name,
+                dayNumber: d.dayNumber,
+                date: d.date,
+                photos: photos[p.id] ?? const [],
+              ),
+      ],
+    );
+  }
+
+  /// Every trip id with its status, as on My trips.
+  List<(String, TripStatus)> get _allTrips => [
+    (_cairoLuxorId, TripStatus.active),
+    for (final t in _savedTrips) (t.id, t.status),
+    (_islamicCairoId, TripStatus.upcoming),
+    (_aswanId, TripStatus.completed),
+  ];
+
+  @override
+  Future<MemoriesOverview> getMemories() async {
+    await _request(delay);
+    MemoryFolder folder(String id, TripStatus status) {
+      final memories = _memories(id);
+      final withPhotos = memories.places.where((p) => p.photos.isNotEmpty);
+      return MemoryFolder(
+        tripId: id,
+        name: memories.tripName,
+        status: status,
+        photoCount: memories.photoCount,
+        placeCount: withPhotos.length,
+        coverUrl: withPhotos.isEmpty
+            ? null
+            : withPhotos.first.photos.first.imageUrl,
+      );
+    }
+
+    // Active first, then past trips, then the ones still to come (50:5396).
+    const order = [
+      TripStatus.active,
+      TripStatus.completed,
+      TripStatus.upcoming,
+    ];
+    final trips = [..._allTrips]
+      ..sort((a, b) => order.indexOf(a.$2).compareTo(order.indexOf(b.$2)));
+    final overview = MemoriesOverview(
+      discoveriesCount: mockDiscoveriesCount,
+      folders: [for (final (id, status) in trips) folder(id, status)],
+    );
+    return MemoriesOverview.fromJson(overview.toJson());
+  }
+
+  @override
+  Future<TripMemories> getTripMemories(String tripId) async {
+    await _request(delay);
+    return TripMemories.fromJson(_memories(tripId).toJson());
+  }
+
+  @override
+  Future<TripMemories> addMemoryPhotos(
+    String tripId,
+    String placeId,
+    List<PickedPhoto> photos,
+  ) async {
+    await _request(delay);
+    final place = _track(tripId).placeOf(placeId);
+    // Photos go only to places the user marked as visited.
+    if (place == null || !place.isVisited) {
+      throw const TripsException(TripsErrorKind.server);
+    }
+    final byPlace = _photosOf(tripId);
+    byPlace[placeId] = [
+      ...?byPlace[placeId],
+      for (final photo in photos)
+        MemoryPhoto(
+          id: 'upload_${++_photoCounter}',
+          // A real upload returns a URL; the mock keeps the bytes inline.
+          imageUrl: Uri.dataFromBytes(
+            photo.bytes,
+            mimeType: photo.mimeType,
+          ).toString(),
+        ),
+    ];
+    return TripMemories.fromJson(_memories(tripId).toJson());
+  }
 
   @override
   Future<ExchangeRates> getExchangeRates() async {

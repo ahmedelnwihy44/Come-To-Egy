@@ -41,6 +41,9 @@ ActiveTrip mockCairoLuxorTrip(String id, DateTime today) {
     name: 'Cairo & Luxor Highlights',
     today: today,
     budgetEgp: 50000,
+    budgetCurrency: 'USD',
+    budgetAmount: 1000,
+    categoryIds: const ['pharaonic', 'temples', 'museums'],
     days: [
       _day(1, start, 'Giza', [
         _p(
@@ -165,6 +168,9 @@ ActiveTrip mockIslamicCairoTrip(String id, DateTime today, DateTime start) =>
       name: 'Islamic Cairo Weekend',
       today: today,
       budgetEgp: 8000,
+      budgetCurrency: 'USD',
+      budgetAmount: 160,
+      categoryIds: const ['islamic', 'historic_streets'],
       days: [
         _day(1, start, 'Islamic Cairo', [
           _p(
@@ -223,6 +229,9 @@ ActiveTrip mockAswanTrip(String id, DateTime today, DateTime start) =>
       name: 'Aswan & Abu Simbel',
       today: today,
       budgetEgp: 20000,
+      budgetCurrency: 'USD',
+      budgetAmount: 400,
+      categoryIds: const ['pharaonic', 'temples'],
       days: [
         _day(1, start, 'Aswan', [
           _p(
@@ -296,6 +305,8 @@ ActiveTrip trackFromPlan(String id, TripPlan plan, DateTime today) =>
       name: plan.name,
       today: today,
       budgetEgp: plan.budgetEgp,
+      budgetAmount: plan.budgetEgp,
+      ticketCategory: plan.ticketCategory,
       days: [
         for (final d in plan.days)
           TrackDay(

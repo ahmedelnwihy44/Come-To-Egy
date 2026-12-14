@@ -10,6 +10,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/active_trip.dart';
+import '../../data/models/memories.dart';
 import 'trip_cards.dart';
 import 'wizard_widgets.dart';
 
@@ -62,6 +63,26 @@ Future<int?> showMovePlaceSheet(
   required ActiveTrip trip,
   required TrackPlace place,
 }) => _showSheet(context, _MoveSheet(trip: trip, place: place));
+
+/// Lower budget (50:5240): asks which upcoming day (an index in
+/// [dayIndexes]) the AI should re-plan to cost [cutEgp] less.
+Future<int?> showReduceDaySheet(
+  BuildContext context, {
+  required ActiveTrip trip,
+  required List<int> dayIndexes,
+  required int cutEgp,
+}) => _showSheet(
+  context,
+  _ReduceDaySheet(trip: trip, dayIndexes: dayIndexes, cutEgp: cutEgp),
+);
+
+/// Trip folder "Add photos" with several places: which visited place the
+/// photos are from (layout of the Scan save sheet, 68:5857). Returns the
+/// stop id.
+Future<String?> showChoosePlaceSheet(
+  BuildContext context, {
+  required List<MemoryPlace> places,
+}) => _showSheet(context, _ChoosePlaceSheet(places: places));
 
 /// Shows the midnight prompt (49:4918) for an overdue [place].
 Future<MidnightChoice?> showMidnightPrompt(
@@ -575,7 +596,7 @@ class _MoveSheetState extends State<_MoveSheet> {
             for (final i in trip.moveTargets)
               _DayOption(
                 day: trip.days[i],
-                addedEgp: place.expectedEgp,
+                deltaEgp: place.expectedEgp,
                 selected: i == _selected,
                 onTap: () => setState(() => _selected = i),
               ),
@@ -596,18 +617,19 @@ class _MoveSheetState extends State<_MoveSheet> {
   }
 }
 
-/// A day in the Move sheet (49:5145): date, city · places, and the day
-/// budget before → after the move.
+/// A day in the Move sheet (49:5145) and the Lower budget sheet (50:5344):
+/// date, city · places, and the day budget before → after. The new budget
+/// is brand when it goes up, warning when it goes down.
 class _DayOption extends StatelessWidget {
   const _DayOption({
     required this.day,
-    required this.addedEgp,
+    required this.deltaEgp,
     required this.selected,
     required this.onTap,
   });
 
   final TrackDay day;
-  final int addedEgp;
+  final int deltaEgp;
   final bool selected;
   final VoidCallback onTap;
 
@@ -616,6 +638,9 @@ class _DayOption extends StatelessWidget {
     final tertiary = AppTextStyles.caption12Regular.copyWith(
       color: AppColors.lightTextTertiary,
     );
+    final changeColor = deltaEgp < 0
+        ? AppColors.lightTextWarning
+        : AppColors.lightTextBrand;
     return _SelectableCard(
       selected: selected,
       onTap: onTap,
@@ -658,16 +683,16 @@ class _DayOption extends StatelessWidget {
               spacing: AppSpacing.s4,
               children: [
                 Text(Formatters.egp(day.plannedEgp), style: tertiary),
-                const AppIcon(
+                AppIcon(
                   AppIcons.arrowRight,
                   size: AppSizes.moveArrow,
-                  color: AppColors.lightIconBrand,
+                  color: changeColor,
                   mirrorInRtl: true,
                 ),
                 Text(
-                  Formatters.egp(day.plannedEgp + addedEgp),
+                  Formatters.egp(day.plannedEgp + deltaEgp),
                   style: AppTextStyles.caption12SemiBold.copyWith(
-                    color: AppColors.lightTextBrand,
+                    color: changeColor,
                   ),
                 ),
               ],
@@ -675,6 +700,105 @@ class _DayOption extends StatelessWidget {
           ],
         ),
         RadioDot(selected: selected),
+      ],
+    );
+  }
+}
+
+class _ReduceDaySheet extends StatefulWidget {
+  const _ReduceDaySheet({
+    required this.trip,
+    required this.dayIndexes,
+    required this.cutEgp,
+  });
+
+  final ActiveTrip trip;
+  final List<int> dayIndexes;
+  final int cutEgp;
+
+  @override
+  State<_ReduceDaySheet> createState() => _ReduceDaySheetState();
+}
+
+class _ReduceDaySheetState extends State<_ReduceDaySheet> {
+  late int _selected = widget.dayIndexes.first;
+
+  @override
+  Widget build(BuildContext context) {
+    final trip = widget.trip;
+    return _SheetBody(
+      children: [
+        _SheetHeader(
+          title: AppStrings.whichDayToReduce,
+          body: AppStrings.whichDayToReduceBody(Formatters.egp(widget.cutEgp)),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.s10,
+          children: [
+            for (final i in widget.dayIndexes)
+              _DayOption(
+                day: trip.days[i],
+                deltaEgp: -widget.cutEgp,
+                selected: i == _selected,
+                onTap: () => setState(() => _selected = i),
+              ),
+          ],
+        ),
+        TripNote(
+          text: AppStrings.budgetFloorNote(Formatters.egp(trip.spentEgp)),
+        ),
+        AppButton(
+          label: AppStrings.reduceDay(trip.days[_selected].dayNumber),
+          onPressed: () => Navigator.of(context).pop(_selected),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChoosePlaceSheet extends StatefulWidget {
+  const _ChoosePlaceSheet({required this.places});
+
+  final List<MemoryPlace> places;
+
+  @override
+  State<_ChoosePlaceSheet> createState() => _ChoosePlaceSheetState();
+}
+
+class _ChoosePlaceSheetState extends State<_ChoosePlaceSheet> {
+  late String _selected = widget.places.first.placeId;
+
+  @override
+  Widget build(BuildContext context) {
+    return _SheetBody(
+      children: [
+        const _SheetHeader(
+          title: AppStrings.addPhotosTo,
+          body: AppStrings.addPhotosToBody,
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.s10,
+          children: [
+            for (final place in widget.places)
+              _ChoiceCard(
+                icon: AppIcons.image,
+                title: place.name,
+                body: AppStrings.dayTitle(
+                  place.dayNumber,
+                  Formatters.weekdayDayMonth(place.date),
+                ),
+                selected: place.placeId == _selected,
+                onTap: () => setState(() => _selected = place.placeId),
+              ),
+          ],
+        ),
+        AppButton(
+          label: AppStrings.choosePhotos,
+          leadingIcon: AppIcons.upload,
+          onPressed: () => Navigator.of(context).pop(_selected),
+        ),
       ],
     );
   }

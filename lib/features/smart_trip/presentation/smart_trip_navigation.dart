@@ -63,3 +63,20 @@ extension TicketCategoryText on TicketCategory {
     TicketCategory.egyptianStudent => AppStrings.ticketEgyptianStudentBody,
   };
 }
+
+/// Edit trip hides the bottom nav: root navigator. True when saved.
+Future<bool> openEditTrip(BuildContext context, String tripId) async {
+  final saved = await Navigator.of(
+    context,
+    rootNavigator: true,
+  ).pushNamed(RoutesManager.editTrip, arguments: TripArgs(tripId));
+  return saved == true;
+}
+
+/// A trip folder has its own "Add photos" bar instead of the bottom nav
+/// (50:5510): root navigator.
+Future<void> openTripFolder(BuildContext context, String tripId) =>
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).pushNamed(RoutesManager.tripFolder, arguments: TripArgs(tripId));

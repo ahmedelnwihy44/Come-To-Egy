@@ -9,9 +9,10 @@ import '../../../../providers/main_nav_provider.dart';
 import 'tab_placeholder_screen.dart';
 
 /// Main shell with the bottom nav (Figma 6:363). Tabs live in an
-/// [IndexedStack] so each keeps its state. The Home tab has its own
-/// navigator, so Search, Category, All categories and Notifications keep the
-/// bottom nav (CLAUDE.md §5); Place details and Camera open above it.
+/// [IndexedStack] so each keeps its state. Home and Smart Trip have their own
+/// navigators, so the screens they open (Search, Category, Notifications,
+/// Active trip, Memories) keep the bottom nav (CLAUDE.md §5); Place details,
+/// the Create trip wizard and Camera open above it on the root navigator.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -27,17 +28,40 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  final GlobalKey<NavigatorState> _homeNavigator = GlobalKey<NavigatorState>();
+  /// Tabs with their own navigator, and the route each one starts on.
+  static const Map<MainTab, String> _tabRoots = {
+    MainTab.home: RoutesManager.home,
+    MainTab.smartTrip: RoutesManager.myTrips,
+  };
+
+  final Map<MainTab, GlobalKey<NavigatorState>> _navigators = {
+    for (final tab in _tabRoots.keys) tab: GlobalKey<NavigatorState>(),
+  };
 
   void _onSelect(int index) {
     final nav = context.read<MainNavProvider>();
     final tab = MainTab.values[index];
-    if (tab == nav.tab && tab == MainTab.home) {
-      // Re-tapping Home goes back to the top of the Home tab.
-      _homeNavigator.currentState?.popUntil((route) => route.isFirst);
+    if (tab == nav.tab) {
+      // Re-tapping a tab goes back to its first screen.
+      _navigators[tab]?.currentState?.popUntil((route) => route.isFirst);
       return;
     }
     nav.select(tab);
+  }
+
+  Widget _tabNavigator(MainTab tab, MainTab selected) {
+    final key = _navigators[tab]!;
+    return NavigatorPopHandler(
+      enabled: tab == selected,
+      onPopWithResult: (_) => key.currentState?.maybePop(),
+      child: Navigator(
+        key: key,
+        onGenerateInitialRoutes: (_, _) => [
+          RoutesManager.onGenerateRoute(RouteSettings(name: _tabRoots[tab])),
+        ],
+        onGenerateRoute: RoutesManager.onGenerateRoute,
+      ),
+    );
   }
 
   @override
@@ -57,23 +81,8 @@ class _MainScreenState extends State<MainScreen> {
         body: IndexedStack(
           index: tab.index,
           children: [
-            NavigatorPopHandler(
-              enabled: tab == MainTab.home,
-              onPopWithResult: (_) => _homeNavigator.currentState?.maybePop(),
-              child: Navigator(
-                key: _homeNavigator,
-                onGenerateInitialRoutes: (_, _) => [
-                  RoutesManager.onGenerateRoute(
-                    const RouteSettings(name: RoutesManager.home),
-                  ),
-                ],
-                onGenerateRoute: RoutesManager.onGenerateRoute,
-              ),
-            ),
-            const TabPlaceholderScreen(
-              icon: AppIcons.sparkles,
-              title: AppStrings.navSmartTrip,
-            ),
+            _tabNavigator(MainTab.home, tab),
+            _tabNavigator(MainTab.smartTrip, tab),
             const TabPlaceholderScreen(
               icon: AppIcons.hotel,
               title: AppStrings.navHotels,

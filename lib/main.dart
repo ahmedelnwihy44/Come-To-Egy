@@ -7,11 +7,14 @@ import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/home/data/repositories/mock_places_repository.dart';
 import 'features/home/data/repositories/places_repository.dart';
 import 'features/interests/data/repositories/mock_interests_repository.dart';
+import 'features/smart_trip/data/repositories/mock_trips_repository.dart';
+import 'features/smart_trip/data/repositories/trips_repository.dart';
 import 'providers/auth_provider.dart';
 import 'providers/categories_provider.dart';
 import 'providers/home_provider.dart';
 import 'providers/interests_provider.dart';
 import 'providers/main_nav_provider.dart';
+import 'providers/my_trips_provider.dart';
 import 'providers/notifications_provider.dart';
 import 'providers/saved_places_provider.dart';
 
@@ -48,6 +51,11 @@ class ComeToEgyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (c) => SavedPlacesProvider(c.read<PlacesRepository>()),
+        ),
+        // Smart Trip: trips, exchange rates and the AI planner.
+        Provider<TripsRepository>(create: (_) => MockTripsRepository()),
+        ChangeNotifierProvider(
+          create: (c) => MyTripsProvider(c.read<TripsRepository>()),
         ),
       ],
       child: MaterialApp(

@@ -17,7 +17,16 @@ import '../../features/interests/presentation/screens/interests_screen.dart';
 import '../../features/main/presentation/screens/main_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../features/smart_trip/data/models/ticket_category.dart';
+import '../../features/smart_trip/data/repositories/trips_repository.dart';
+import '../../features/smart_trip/presentation/screens/create_trip_screen.dart';
+import '../../features/smart_trip/presentation/screens/generating_plan_screen.dart';
+import '../../features/smart_trip/presentation/screens/my_trips_screen.dart';
+import '../../features/smart_trip/presentation/smart_trip_navigation.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/category_details_provider.dart';
+import '../../providers/create_trip_provider.dart';
+import '../../providers/plan_generation_provider.dart';
 import '../../providers/place_details_provider.dart';
 import '../../providers/search_provider.dart';
 
@@ -62,9 +71,8 @@ class RoutesManager {
 
   // 6.7 Smart Trip
   static const String myTrips = '/my-trips';
-  static const String createTripDetails = '/create-trip/details';
-  static const String createTripInterests = '/create-trip/interests';
-  static const String createTripBudget = '/create-trip/budget';
+  // One route for the whole wizard (details → interests → budget).
+  static const String createTrip = '/create-trip';
   static const String generatingPlan = '/generating-plan';
   static const String planReview = '/plan-review';
   static const String activeTrip = '/active-trip';
@@ -186,15 +194,31 @@ class RoutesManager {
 
       // Smart Trip
       case myTrips:
-        return _placeholder(settings, 'My trips');
-      case createTripDetails:
-        return _placeholder(settings, 'Create trip · Details');
-      case createTripInterests:
-        return _placeholder(settings, 'Create trip · Interests');
-      case createTripBudget:
-        return _placeholder(settings, 'Create trip · Budget');
+        return _page(settings, const MyTripsScreen());
+      case createTrip:
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => CreateTripProvider(
+              context.read<TripsRepository>(),
+              context.read<PlacesRepository>(),
+              travellerType: _travellerTypeOf(context),
+            ),
+            child: const CreateTripScreen(),
+          ),
+        );
       case generatingPlan:
-        return _placeholder(settings, 'Generating plan');
+        final args = settings.arguments as GeneratePlanArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => PlanGenerationProvider(
+              context.read<TripsRepository>(),
+              args.request,
+            ),
+            child: GeneratingPlanScreen(categoryNames: args.categoryNames),
+          ),
+        );
       case planReview:
         return _placeholder(settings, 'Plan review');
       case activeTrip:
@@ -280,6 +304,12 @@ class RoutesManager {
         return _placeholder(settings, 'Route not found');
     }
   }
+
+  /// Egyptian when the signed-in user's nationality is Egypt, else Foreign.
+  static TravellerType _travellerTypeOf(BuildContext context) =>
+      context.read<AuthProvider>().user?.nationality == 'EG'
+      ? TravellerType.egyptian
+      : TravellerType.foreign;
 
   static MaterialPageRoute<dynamic> _page(
     RouteSettings settings,

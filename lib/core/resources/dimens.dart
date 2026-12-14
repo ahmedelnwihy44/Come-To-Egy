@@ -22,6 +22,7 @@ class AppSpacing {
   static const double s32 = 32;
   static const double s42 = 42; // bottom padding over the home indicator
   static const double s48 = 48;
+  static const double s96 = 96; // Generating plan top padding (46:3583)
 }
 
 /// Corner radii (CLAUDE.md §3.4) plus component-specific ones from Figma.
@@ -35,6 +36,7 @@ class AppRadius {
   static const double md = 12;
   static const double lg = 16;
   static const double iconBadge = 20;
+  static const double tripCard = 20; // Active trip card (46:2964)
   static const double xl = 24;
   static const double sheet = 28;
   static const double full = 999;
@@ -144,6 +146,28 @@ class AppSizes {
   static const double cameraFab = 64;
   static const double cameraFabBorder = 4;
   static const double iconFab = 28;
+
+  // Small button (40 dp) leading icon
+  static const double iconSmallButton = 18;
+
+  // Smart Trip: My trips (46:2941)
+  static const double tripCover = 128;
+  static const double tripThumb = 64;
+  static const double tripProgress = 6;
+  static const double memoriesIcon = 44;
+  static const double iconMemories = 22;
+
+  // Smart Trip: Create trip wizard (46:3138 … 46:3583)
+  static const double wizardBar = 4;
+  static const double optionIconBox = 40;
+  static const double radio = 20;
+  static const double radioDot = 10;
+  static const double dayStepperButton = 44;
+  static const double placeThumbSm = 40;
+  static const double currencyField = 104;
+  static const double generatingHalo = 120;
+  static const double generatingCore = 80;
+  static const double iconGenerating = 40;
 
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;

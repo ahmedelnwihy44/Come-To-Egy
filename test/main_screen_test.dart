@@ -6,10 +6,13 @@ import 'package:come_to_egy/features/auth/data/repositories/mock_auth_repository
 import 'package:come_to_egy/features/home/data/repositories/mock_places_repository.dart';
 import 'package:come_to_egy/features/home/data/repositories/places_repository.dart';
 import 'package:come_to_egy/features/home/presentation/home_navigation.dart';
+import 'package:come_to_egy/features/smart_trip/data/repositories/mock_trips_repository.dart';
+import 'package:come_to_egy/features/smart_trip/data/repositories/trips_repository.dart';
 import 'package:come_to_egy/providers/auth_provider.dart';
 import 'package:come_to_egy/providers/categories_provider.dart';
 import 'package:come_to_egy/providers/home_provider.dart';
 import 'package:come_to_egy/providers/main_nav_provider.dart';
+import 'package:come_to_egy/providers/my_trips_provider.dart';
 import 'package:come_to_egy/providers/notifications_provider.dart';
 import 'package:come_to_egy/providers/saved_places_provider.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +21,7 @@ import 'package:provider/provider.dart';
 
 Widget _app(GlobalKey<NavigatorState> navigatorKey) {
   final repo = MockPlacesRepository(delay: Duration.zero);
+  final trips = MockTripsRepository(delay: Duration.zero);
   return MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthRepository())),
@@ -27,6 +31,8 @@ Widget _app(GlobalKey<NavigatorState> navigatorKey) {
       ChangeNotifierProvider(create: (_) => CategoriesProvider(repo)),
       ChangeNotifierProvider(create: (_) => NotificationsProvider(repo)),
       ChangeNotifierProvider(create: (_) => SavedPlacesProvider(repo)),
+      Provider<TripsRepository>.value(value: trips),
+      ChangeNotifierProvider(create: (_) => MyTripsProvider(trips)),
     ],
     child: MaterialApp(
       navigatorKey: navigatorKey,

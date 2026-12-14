@@ -90,6 +90,11 @@ class AppIcons {
   static const String user = 'assets/svg/icons/user.svg';
   static const String wallet = 'assets/svg/icons/wallet.svg';
   static const String x = 'assets/svg/icons/x.svg';
+  static const String calendar = 'assets/svg/icons/calendar.svg';
+  static const String folder = 'assets/svg/icons/folder.svg';
+  static const String minus = 'assets/svg/icons/minus.svg';
+  static const String plus = 'assets/svg/icons/plus.svg';
+  static const String circleCheck = 'assets/svg/icons/circle_check.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

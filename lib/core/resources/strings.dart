@@ -254,4 +254,142 @@ class AppStrings {
   static const String notificationsEmptyTitle = 'No notifications yet';
   static const String notificationsEmptyBody =
       'Trip updates, bookings and tips will show up here.';
+
+  // Smart Trip: My trips (46:2941)
+  static const String smartTrip = 'Smart Trip';
+  static const String myTrips = 'My Trips';
+  static const String activeTrip = 'Active trip';
+  static String dayOfDays(int day, int days) => 'Day $day of $days';
+  static String placesVisited(int visited, int total) =>
+      '$visited of $total places visited';
+  static const String budget = 'Budget';
+  static const String spent = 'Spent';
+  static const String fund = 'Fund';
+  static const String openBudgetValue = 'Open';
+  static const String openTrip = 'Open trip';
+  static const String planNewTrip = 'Plan a new trip';
+  static const String otherTrips = 'Other trips';
+  static const String tripUpcoming = 'Upcoming';
+  static const String tripCompleted = 'Completed';
+  static const String tripNotActive = 'Not active';
+  static String memoriesCount(int count) =>
+      count == 1 ? '1 memory' : '$count memories';
+  static const String oneActiveTripNote =
+      'Only one trip can be active at a time. Activating another trip pauses this one.';
+  static const String memories = 'Memories';
+  static const String memoriesSubtitle = 'Trip photos and My Discoveries';
+  static String daysCount(int days) => days == 1 ? '1 day' : '$days days';
+  static String ticketLabel(String category) => '$category ticket';
+  static const String tripsEmptyTitle = 'No trips yet';
+  static const String tripsEmptyBody =
+      'Tell us your days, interests and budget, and our AI will plan your trip day by day.';
+
+  // Smart Trip: Create trip wizard (46:3138, 115:9525, 46:3254, 46:3357, 46:3490)
+  static const String newTrip = 'New trip';
+  static String wizardStep(int step, int total, String name) =>
+      'Step $step of $total · $name';
+  static const String stepTripDetails = 'Trip details';
+  static const String stepInterests = 'Interests';
+  static const String stepPickPlaces = 'Pick places';
+  static const String stepBudget = 'Budget';
+  static const String planYourTrip = 'Plan your trip';
+  static const String planYourTripBody =
+      'Tell us the basics and our AI will build a day-by-day plan for you.';
+  static const String tripName = 'Trip name';
+  static const String tripNameHint = 'e.g. Cairo & Luxor Highlights';
+  static const String tripNameError = 'Give your trip a name';
+  static const String startDate = 'Start date';
+  static const String numberOfDays = 'Number of days';
+  static const String fewerDays = 'Fewer days';
+  static const String moreDays = 'More days';
+  static const String egyptian = 'Egyptian';
+  static const String foreign = 'Foreign';
+  static const String ticketCategory = 'Ticket category';
+  static const String ticketCategoryBody =
+      'Pick the one that matches you, so we get the right ticket prices.';
+  static const String ticketTourist = 'Tourist';
+  static const String ticketTouristBody =
+      'Standard prices for foreign visitors';
+  static const String ticketForeignStudent = 'Foreign Student';
+  static const String ticketForeignStudentBody =
+      'Reduced prices with an international student card';
+  static const String ticketEgyptianAdult = 'Egyptian Adult';
+  static const String ticketEgyptianAdultBody =
+      'Egyptian prices with your national ID';
+  static const String ticketEgyptianStudent = 'Egyptian Student';
+  static const String ticketEgyptianStudentBody =
+      'Reduced prices with an Egyptian student ID';
+
+  static const String whatToSee = 'What do you want to see?';
+  static const String whatToSeeBody =
+      'Choose how the AI should pick places for you.';
+  static const String specificPlaces = 'Specific places';
+  static const String specificPlacesBody = 'Pick landmarks by name';
+  static const String categoriesBody = 'Choose the kinds of places you like';
+  static const String noPreference = 'No preference';
+  static const String noPreferenceBody =
+      'Let the AI choose the best places for you';
+  static String selectedCount(int count) => '$count selected';
+  static const String searchPlaces = 'Search places';
+  static const String searchPlacesHint = 'Search landmarks by name';
+  static String placesSelected(int count) =>
+      count == 1 ? '1 place selected' : '$count places selected';
+  static const String removePlace = 'Remove place';
+  static const String addPlace = 'Add place';
+  static const String noPlacesFound = 'No landmarks found. Try another name.';
+  static const String searchFailed = 'Couldn’t search right now.';
+  static const String noBudgetStepNote =
+      'No budget step here. The cost is worked out from the places you picked. If the total is too high, you can replace or remove places in the plan.';
+  static const String generateMyPlan = 'Generate my plan';
+
+  static const String setYourBudget = 'Set your budget';
+  static const String setYourBudgetBody =
+      'Optional. Enter it in your own currency and we’ll convert it to Egyptian pounds.';
+  static const String setABudget = 'Set a budget';
+  static const String setABudgetBody = 'The AI keeps the plan within it';
+  static const String openBudget = 'Open budget';
+  static const String openBudgetBody =
+      'No limit. Places aren’t filtered by price, and the plan’s expected prices become your baseline.';
+  static const String currency = 'Currency';
+  static const String budgetAmount = 'Budget amount';
+  static const String inEgyptianPounds = 'In Egyptian pounds';
+  static String exchangeRate(String code, String rate) => '1 $code = $rate EGP';
+  static String splitAcrossDays(int days) =>
+      days == 1 ? 'For 1 day' : 'Split across $days days';
+  static String perDay(String amount) => '$amount / day';
+  static String rateUpdated(String when) => 'Rate updated $when';
+  static String todayAt(String time) => 'today, $time';
+  static const String ratesError = 'Couldn’t load today’s exchange rate.';
+  static const String budgetTrackerNote =
+      'The budget tracker works either way: it compares what you actually pay with the expected price of each place.';
+
+  // Smart Trip: Generating plan (46:3583)
+  static const String buildingTrip = 'Building your trip…';
+  static String buildingTripBody(String ticket) =>
+      'Our AI is choosing places and checking today’s ticket prices for $ticket tickets.';
+  static String pickingPlacesFor(String interests) =>
+      'Picking places for $interests';
+  static String pickedPlacesFor(int count, String interests) =>
+      'Picked $count places for $interests';
+  static String checkingYourPlaces(int count) =>
+      count == 1 ? 'Checking your place' : 'Checking your $count places';
+  static String checkedYourPlaces(int count) =>
+      count == 1 ? 'Checked your place' : 'Checked your $count places';
+  static const String pickingBestPlaces = 'Picking the best places for you';
+  static String pickedBestPlaces(int count) => 'Picked $count places for you';
+  static const String findingPrices = 'Finding today’s ticket prices';
+  static String foundPrices(int priced, int total) =>
+      'Found prices for $priced of $total places';
+  static String arrangingDays(int days) => days == 1
+      ? 'Arranging places across 1 day'
+      : 'Arranging places across $days days';
+  static String arrangedDays(int days) => days == 1
+      ? 'Arranged places across 1 day'
+      : 'Arranged places across $days days';
+  static const String checkingBudget = 'Checking the plan against your budget';
+  static const String checkedBudget = 'Checked the plan against your budget';
+  static const String addingUpCost = 'Adding up the expected cost';
+  static const String addedUpCost = 'Added up the expected cost';
+  static const String cancel = 'Cancel';
+  static const String generateErrorTitle = 'Couldn’t build your trip';
 }

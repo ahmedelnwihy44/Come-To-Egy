@@ -27,6 +27,80 @@ class Formatters {
     return days <= 1 ? AppStrings.yesterday : AppStrings.daysAgo(days);
   }
 
+  static const List<String> _weekdays = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun',
+  ];
+  static const List<String> _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  /// Thousands separators: 50000 → "50,000", -500 → "-500".
+  static String thousands(int value) {
+    final digits = value.abs().toString();
+    final buffer = StringBuffer(value < 0 ? '-' : '');
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  /// Prices (CLAUDE.md §7): "EGP 2,200".
+  static String egp(int value) => 'EGP ${thousands(value)}';
+
+  /// Fund amounts with a sign: "+EGP 500", "−EGP 500", "EGP 0".
+  static String signedEgp(int value) {
+    if (value == 0) return egp(0);
+    return '${value > 0 ? '+' : '−'}${egp(value.abs())}';
+  }
+
+  /// Dates (CLAUDE.md §7): "Thu, 12 Mar 2026".
+  static String fullDate(DateTime d) =>
+      '${_weekdays[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]} ${d.year}';
+
+  /// "Jan 2026".
+  static String monthYear(DateTime d) => '${_months[d.month - 1]} ${d.year}';
+
+  /// Trip date range: "12 – 16 Mar", "28 Mar – 2 Apr", "12 Mar" (one day).
+  static String dateRange(DateTime start, DateTime end) {
+    final endText = '${end.day} ${_months[end.month - 1]}';
+    if (isSameDay(start, end)) return endText;
+    if (start.year == end.year && start.month == end.month) {
+      return '${start.day} – $endText';
+    }
+    return '${start.day} ${_months[start.month - 1]} – $endText';
+  }
+
+  /// "9:00 AM".
+  static String time12h(DateTime d) {
+    final hour = d.hour % 12 == 0 ? 12 : d.hour % 12;
+    final minute = d.minute.toString().padLeft(2, '0');
+    return '$hour:$minute ${d.hour < 12 ? 'AM' : 'PM'}';
+  }
+
+  /// Exchange rate with two decimals: "50.00".
+  static String rate(double value) => value.toStringAsFixed(2);
+
+  /// The date part only (midnight), to compare and count days.
+  static DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
   static bool isSameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 

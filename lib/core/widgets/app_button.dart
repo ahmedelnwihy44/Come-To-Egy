@@ -7,6 +7,9 @@ import 'app_icon.dart';
 
 enum AppButtonType { primary, secondary, ghost }
 
+/// Large: 52 dp, Body/16 (main CTAs). Small: 40 dp, Body/14 (inline, e.g. "Open trip").
+enum AppButtonSize { large, small }
+
 /// Button component (Figma 4:171), Large: 52 dp tall, radius md, full width.
 /// Primary (filled brand), Secondary (outline brand), Ghost (text only).
 /// [isLoading] shows a spinner and blocks taps; [onPressed] null = Disabled.
@@ -18,6 +21,7 @@ class AppButton extends StatelessWidget {
     this.type = AppButtonType.primary,
     this.isLoading = false,
     this.leadingIcon,
+    this.size = AppButtonSize.large,
   });
 
   final String label;
@@ -28,24 +32,31 @@ class AppButton extends StatelessWidget {
   /// Optional SVG from AppIcons, tinted with the label colour.
   final String? leadingIcon;
 
+  final AppButtonSize size;
+
   @override
   Widget build(BuildContext context) {
     final isPrimary = type == AppButtonType.primary;
     final isSecondary = type == AppButtonType.secondary;
+    final isSmall = size == AppButtonSize.small;
 
     final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(
-        Size.fromHeight(AppSizes.buttonLarge),
+      minimumSize: WidgetStatePropertyAll(
+        Size.fromHeight(isSmall ? AppSizes.buttonSmall : AppSizes.buttonLarge),
       ),
-      padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: AppSpacing.s24),
+      padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(
+          horizontal: isSmall ? AppSpacing.s16 : AppSpacing.s24,
+        ),
       ),
       shape: const WidgetStatePropertyAll(
         RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(AppRadius.md)),
         ),
       ),
-      textStyle: WidgetStatePropertyAll(AppTextStyles.body16SemiBold),
+      textStyle: WidgetStatePropertyAll(
+        isSmall ? AppTextStyles.body14SemiBold : AppTextStyles.body16SemiBold,
+      ),
       elevation: const WidgetStatePropertyAll(0),
       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
       backgroundColor: WidgetStateProperty.resolveWith((states) {
@@ -103,6 +114,7 @@ class AppButton extends StatelessWidget {
               if (leadingIcon != null)
                 AppIcon(
                   leadingIcon!,
+                  size: isSmall ? AppSizes.iconSmallButton : AppSizes.iconMd,
                   color: onPressed == null
                       ? AppColors.lightTextDisabled
                       : foreground,

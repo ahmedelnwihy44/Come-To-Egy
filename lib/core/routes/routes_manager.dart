@@ -39,6 +39,13 @@ import '../../providers/plan_generation_provider.dart';
 import '../../providers/place_details_provider.dart';
 import '../../providers/plan_review_provider.dart';
 import '../../providers/search_provider.dart';
+import '../../providers/directions_provider.dart';
+import '../services/location_service.dart';
+import '../../features/directions/data/repositories/directions_repository.dart';
+import '../../features/directions/presentation/directions_navigation.dart';
+import '../../features/directions/presentation/screens/choose_point_screen.dart';
+import '../../features/directions/presentation/screens/get_directions_screen.dart';
+import '../../features/directions/presentation/screens/route_detail_screen.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
 ///
@@ -291,23 +298,46 @@ class RoutesManager {
 
       // Directions
       case getDirections:
-        return _placeholder(settings, 'Get directions');
+        final args = settings.arguments as DirectionsArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => DirectionsProvider(
+              context.read<DirectionsRepository>(),
+              context.read<TripsRepository>(),
+              context.read<LocationService>(),
+              tripId: args.tripId,
+              stopId: args.stopId,
+            )..load(),
+            child: const GetDirectionsScreen(),
+          ),
+        );
       case chooseStartPoint:
-        return _placeholder(settings, 'Choose start point');
       case chooseDestination:
-        return _placeholder(settings, 'Choose destination');
+        final args = settings.arguments as ChoosePointArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => ChoosePointProvider(
+              context.read<DirectionsRepository>(),
+              isStart: args.isStart,
+              other: args.other,
+              tripPoints: args.tripPoints,
+              myLocation: args.myLocation,
+            )..load(),
+            child: const ChoosePointScreen(),
+          ),
+        );
       case routeMetro:
-        return _placeholder(settings, 'Metro route');
       case routeUberCareem:
-        return _placeholder(settings, 'Uber / Careem');
       case routeTaxi:
-        return _placeholder(settings, 'Taxi');
       case routeFlight:
-        return _placeholder(settings, 'Flight');
       case routeTrain:
-        return _placeholder(settings, 'Train');
       case routeSleeperTrain:
-        return _placeholder(settings, 'Sleeper train');
+        return _page(
+          settings,
+          RouteDetailScreen(args: settings.arguments as RouteDetailArgs),
+        );
 
       // Scan
       case camera:

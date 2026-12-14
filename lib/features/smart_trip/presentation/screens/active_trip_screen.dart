@@ -7,11 +7,11 @@ import '../../../../core/resources/dimens.dart';
 import '../../../../core/resources/images.dart';
 import '../../../../core/resources/strings.dart';
 import '../../../../core/resources/text_styles.dart';
-import '../../../../core/routes/routes_manager.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/error_state_view.dart';
+import '../../../directions/presentation/directions_navigation.dart';
 import '../../../../providers/active_trip_provider.dart';
 import '../../../../providers/memories_provider.dart';
 import '../../data/models/active_trip.dart';
@@ -294,9 +294,10 @@ class _TripContent extends StatelessWidget {
                           : TrackPlaceMode.pending,
                       onPaid: (amount) => onPaid(place, amount),
                       onEdit: () => onEdit(place),
-                      onDirections: () => Navigator.of(context).pushNamed(
-                        RoutesManager.getDirections,
-                        arguments: TripArgs(trip.id),
+                      onDirections: () => openDirections(
+                        context,
+                        tripId: trip.id,
+                        stopId: place.id,
                       ),
                       onMemory: () => onMemory(place),
                     ),

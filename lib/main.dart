@@ -3,7 +3,10 @@ import 'package:provider/provider.dart';
 
 import 'config/theme_manager.dart';
 import 'core/routes/routes_manager.dart';
+import 'core/services/location_service.dart';
 import 'core/services/photo_picker.dart';
+import 'features/directions/data/repositories/directions_repository.dart';
+import 'features/directions/data/repositories/mock_directions_repository.dart';
 import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/home/data/repositories/mock_places_repository.dart';
 import 'features/home/data/repositories/places_repository.dart';
@@ -56,6 +59,10 @@ class ComeToEgyApp extends StatelessWidget {
         // Smart Trip: trips, exchange rates and the AI planner.
         Provider<TripsRepository>(create: (_) => MockTripsRepository()),
         Provider<PhotoPicker>(create: (_) => GalleryPhotoPicker()),
+        Provider<LocationService>(create: (_) => MockLocationService()),
+        Provider<DirectionsRepository>(
+          create: (_) => MockDirectionsRepository(),
+        ),
         ChangeNotifierProvider(
           create: (c) => MyTripsProvider(c.read<TripsRepository>()),
         ),

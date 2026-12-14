@@ -1,84 +1,85 @@
-# Handoff: Smart Trip, sections 7 to 10
+# Handoff: Smart Trip, sections 7 to 10 and 14
 
 ## Current task
-Section 10, **Edit trip & memories**:
-- Edit trip / raise budget `50:5124`;
-- lower budget → "Which day should we reduce?" sheet `50:5240`;
-- Memories / all folders `50:5396`;
-- Trip folder `50:5510`.
+Section 14, **Get directions**, the last part of Smart Trip:
+- Get directions within a city `104:10612` and between cities `104:10764`;
+- Choose start point `104:10910`, Where to? `104:11044`;
+- route screens: Metro `105:10962`, Uber / Careem `105:11115`, Taxi `105:11225`, Flight `105:11315`, Train `105:11397`, Sleeper train `105:11483`;
+- states: GPS off `106:11241`, No ways `106:11341`, Offline `106:11426`, Couldn't load `106:11506`, Same place `106:11592`.
 
 Earlier sections are committed on `smart_trip` (nothing pushed):
 - Section 7 (My trips + Create trip) in `9ac70ee`.
 - Section 8 (Plan review) in `c0a9f57`.
 - Budget fit of the mock planner in `4fd5ea5`.
-- Section 9 (Active trip & budget tracker), the `CLAUDE.md` ML-model edit and the first version of this file in `786c66c`.
+- Section 9 (Active trip & budget tracker) in `786c66c`.
+- Section 10 (Edit trip & memories) in `eed4526`.
 
-## Status: section 10 done, not committed
-- All 4 frames are built with mock data.
-- `flutter analyze` is clean. All 81 tests pass; 18 are new in `test/edit_trip_memories_test.dart`:
-  - the mock backend rules (raise, lower, below spent, days, start date, finished trip);
-  - `EditTripProvider` and `TripFolderProvider`;
-  - screen tests: raise from Active trip, lower with the day sheet, below spent, Memories → folder → add photos → viewer, an empty folder, and "Add a memory photo" from Active trip.
-- Checked in a web preview at 375x812 against Figma: Edit trip, Memories, Trip folder and the photo viewer.
-- Not tested on an Android device or emulator. The real gallery picker (`image_picker`) has only been exercised through a fake in tests.
+## Status: section 14 done, not committed
+- All 15 frames are built with mock data.
+- `flutter analyze` is clean. All 106 tests pass; 25 are new in `test/directions_test.dart`:
+  - mock routes (metro with a change, ride when no station is near, between cities, no flight Luxor–Aswan, no ways, JSON);
+  - Google Maps and Uber links;
+  - `DirectionsProvider` states (location off → on, offline → retry, server error, same place, no ways, swap);
+  - `ChoosePointProvider` (lists, city-limited search, saved);
+  - screens: list → metro steps, taxi address, location off, offline, choose a start point, and Get directions from Active trip.
+- Checked in a web preview at 375x812 against Figma: Get directions, Metro, Choose start point, GPS off.
+- Not tested on a device: real GPS, and opening Google Maps / Uber / Careem.
 
 ## Flow
-- Active trip → pencil → **Edit trip** (root navigator, no bottom nav). Save pops back, the trip reloads and a "Trip updated" snackbar shows.
-- Active trip → **Add a memory photo** (visited place) → gallery → snackbar "Photos added to Day N memories · View" → Trip folder.
-- My trips → Memories → **Memories** (bottom nav visible) → a folder → **Trip folder** (root navigator, "Add photos" bar). Back refreshes the folder counts.
-- My Discoveries opens `RoutesManager.myDiscoveries`, still a placeholder (section 13).
+- Active trip → a place → **Get directions** (root navigator, no bottom nav) → From = my location, To = that place with its day.
+- Tap From / To → **Choose start point** / **Where to?** → pick a row or shortcut → back with the new point; the swap button there swaps and goes back.
+- Tap a way → its **route screen** → "Open in Google Maps" (metro uses transit, car modes use driving), or "Open Uber" / "Open Careem".
 
-## Decisions (section 10)
-- **New repository methods:** `updateTrip(tripId, TripChanges)`, `getMemories`, `getTripMemories`, `addMemoryPhotos(tripId, placeId, photos)`.
-- **What can change:**
-  - Before the trip starts: everything, including the start date.
-  - During the trip: only days after today ("The AI will update Days 3–5"); the start date is locked; days can't go below today.
-  - After the trip: only the name.
-- **Raise budget:** the extra goes to the Fund (`extraFundEgp`), "ready for any day".
-- **Lower budget:** taken from that extra fund first; the rest is cut from one upcoming day the user picks in the sheet (only days that can afford the cut are listed). The mock re-plans that day by swapping its priciest pending place for a cheaper one nearby, or dropping it.
-- **Refused:** a budget below what was already spent, or a cut bigger than the extra fund plus the most expensive upcoming day. Save stays disabled and a red note explains why.
-- **Added days:** the mock adds up to 2 priced places from the last day's region. The real ML model replaces this.
-- **Budget currency:** the trip keeps the amount and currency the user typed ("Was 1,000 USD (EGP 50,000)"); conversion uses the daily rate.
-- **Memories:**
-  - One folder per trip: active, then completed, then upcoming. The cover is the first photo.
-  - Photos can only be added to visited places. Scan photos carry a "Scan" tag.
-  - "Add photos" goes straight to the picker when one place is shown, otherwise it asks which place.
-  - Tapping a photo opens a full-screen viewer (swipe, pinch to zoom).
-  - The folder's share button shows "Coming soon", like the other share buttons.
-- **Photos** go through a `PhotoPicker` service (`lib/core/services/photo_picker.dart`), registered in `main.dart`, so tests use a fake. New dependency: `image_picker`.
+## Decisions (section 14)
+- **Services:** `LocationService` (`lib/core/services/location_service.dart`) and `DirectionsRepository`, both registered in `main.dart` as mocks. `geolocator` is **not added yet**; `MockLocationService` always returns Old Cairo (or null when "off").
+- **Mock routes** (`mock_directions_repository.dart`, replace with the backend/maps API):
+  - Within a city: Metro (Cairo only, nearest station within 1.5 km, shortest path with an 8 min change penalty), Uber / Careem (Cairo only), Taxi.
+  - Metro is recommended when it is at most 10 min slower than a car, else Uber / Careem, else Taxi.
+  - Between cities: Flight (recommended when there is one), Train, Sleeper train. Luxor–Aswan has no flight, so the train is recommended. St Catherine has no ways (for the "No ways found" state).
+- **Trip places** in the pickers are from today on (skipped places left out), with "Day N" badges.
+- **Search** stays in the start/destination city until "Search in a different city".
+- **Same place:** same id or under 50 m apart.
+- **Careem** has no public link that takes a destination: the app opens `careem://`, or its Play Store page. Uber uses its universal link with the drop-off.
+- **New note tones** on `TripNote`: `plain` (subtle) and `accent` (sand, for "… is recommended").
 
-## Files changed (section 10)
+## Files changed (section 14)
 **New**
-- `lib/features/smart_trip/data/models/memories.dart`
-- `lib/features/smart_trip/data/repositories/mock_trip_edit.dart` and `mock_memories_data.dart`
-- `lib/core/services/photo_picker.dart`, `lib/core/widgets/photo_viewer.dart`
-- `lib/providers/edit_trip_provider.dart`, `lib/providers/memories_provider.dart`
-- `lib/features/smart_trip/presentation/screens/edit_trip_screen.dart`, `memories_screen.dart`, `trip_folder_screen.dart`
-- `lib/features/smart_trip/presentation/widgets/edit_trip_widgets.dart`, `memories_widgets.dart`
-- `assets/svg/icons/upload.svg`
-- `test/edit_trip_memories_test.dart`, `test/helpers/fake_photo_picker.dart`
+- `lib/core/services/location_service.dart`
+- `lib/features/directions/data/models/directions.dart`
+- `lib/features/directions/data/repositories/directions_repository.dart`, `mock_directions_repository.dart`, `mock_directions_data.dart`
+- `lib/features/directions/presentation/directions_navigation.dart`
+- `lib/features/directions/presentation/screens/get_directions_screen.dart`, `choose_point_screen.dart`, `route_detail_screen.dart`
+- `lib/features/directions/presentation/widgets/directions_widgets.dart`, `route_detail_widgets.dart`
+- `lib/providers/directions_provider.dart`
+- 13 icons in `assets/svg/icons/` (metro, car, taxi, plane, train, bed, circle_dot, arrow_up_down, locate_fixed, locate_off, languages, search_x, cloud_off)
+- `test/directions_test.dart`
 
 **Modified**
-- `active_trip.dart`: budget currency/amount, ticket category, interests, extra fund, edit rules, `TripChanges`.
-- `trips_repository.dart`, `mock_trips_repository.dart`, `mock_active_trip_data.dart`.
-- `active_trip_provider.dart` and `active_trip_screen.dart`: Edit trip and Add a memory photo.
-- `track_sheets.dart`: the reduce-day sheet and the choose-place sheet.
-- `budget_step.dart`: currency button, currency sheet and thousands formatter are now public for reuse.
-- `smart_trip_navigation.dart`, `routes_manager.dart`, `main.dart`, `app_image.dart` (data URIs).
-- `strings.dart`, `dimens.dart`, `images.dart`, `pubspec.yaml`.
-- `test/active_trip_test.dart`: provides the photo picker.
+- `routes_manager.dart` (the 9 directions routes), `main.dart`.
+- `active_trip_screen.dart`: "Get directions" opens the new screen with the place id.
+- `external_links.dart`: Google Maps directions, Uber, Careem.
+- `trip_cards.dart` (note tones), `strings.dart`, `dimens.dart`, `images.dart`.
 
 ## What's left
-- **Commit** section 10.
-- **Section 14** (Get directions) and My Discoveries (section 13) are still placeholders.
-- **Questions for the designer:**
+- **Commit** section 14. Smart Trip (sections 7 to 10 and 14) is then complete.
+- Still placeholders: section 11 Scan, 12 Hotels, 13 Profile (including My Discoveries).
+- **Questions for the designer (section 14):**
+  - Texts with no frame: "Uber / Careem is recommended…", "Train is recommended: there are no direct flights…", the taxi-only note, "No places found" in the pickers, "No hotel saved for this city yet."
+  - Where "My hotel" comes from (now: a sample hotel per city; it should come from the trip or the user's booking).
+  - The Figma offline frame (`106:11426`) has its top bar at the bottom; the app keeps it on top.
+  - Careem can't receive the destination.
+  - The "→" in "Line 1 → Line 3" shows as a box in the web build only (the bundled Cairo font has no arrow); phones fall back to a system font.
+- **Questions for the designer (sections 9 and 10):**
   - Lowering the budget takes from the extra fund first. Is that right?
-  - The "cut too big" rule (more than the fund plus the priciest upcoming day) has no frame.
+  - The "cut too big" rule has no frame.
   - The interests sheet, ticket-category sheet, choose-place sheet and photo viewer have no frames.
   - Sharing a folder isn't designed.
   - What a finished trip can still edit (now: only the name).
-  - Figma's folder sample says "5 places"; the app counts places that have photos or were visited (4).
-  - From section 9: skip rules, open-budget tracker, the amount-sheet texts, Figma's Day 3 total, and the Plan review "⋮" menu.
-- **Real API:** replace `MockTripsRepository` in `main.dart`; photo upload should send the image bytes (multipart) instead of the mock's data URIs.
-- **Check on Android:** run it on an emulator or a device, including the gallery picker permission.
+  - Figma's folder sample says "5 places"; the app counts 4.
+  - Skip rules, open-budget tracker, the amount-sheet texts, Figma's Day 3 total, and the Plan review "⋮" menu.
+- **Real API:**
+  - Replace `MockTripsRepository` and `MockDirectionsRepository` in `main.dart`.
+  - Add `geolocator` behind `LocationService`, with the location permission asked in context.
+  - Photo upload should send the image bytes (multipart) instead of data URIs.
+- **Check on Android:** GPS, the gallery picker permission, and the Google Maps / Uber / Careem links (including the fallback to the Play Store when Careem is not installed).
 - **Localization:** strings are still in `AppStrings` (English only). They should move to ARB files for Arabic/RTL.

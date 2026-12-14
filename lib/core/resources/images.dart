@@ -108,6 +108,21 @@ class AppIcons {
   static const String undo = 'assets/svg/icons/undo.svg';
   static const String upload = 'assets/svg/icons/upload.svg';
 
+  // Get directions (section 14)
+  static const String metro = 'assets/svg/icons/metro.svg';
+  static const String car = 'assets/svg/icons/car.svg';
+  static const String taxi = 'assets/svg/icons/taxi.svg';
+  static const String plane = 'assets/svg/icons/plane.svg';
+  static const String train = 'assets/svg/icons/train.svg';
+  static const String bed = 'assets/svg/icons/bed.svg';
+  static const String circleDot = 'assets/svg/icons/circle_dot.svg';
+  static const String arrowUpDown = 'assets/svg/icons/arrow_up_down.svg';
+  static const String locateFixed = 'assets/svg/icons/locate_fixed.svg';
+  static const String locateOff = 'assets/svg/icons/locate_off.svg';
+  static const String languages = 'assets/svg/icons/languages.svg';
+  static const String searchX = 'assets/svg/icons/search_x.svg';
+  static const String cloudOff = 'assets/svg/icons/cloud_off.svg';
+
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';
   static const String facebook = 'assets/svg/icons/facebook.svg';

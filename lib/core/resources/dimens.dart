@@ -202,6 +202,18 @@ class AppSizes {
   static const double dashLength = 5;
   static const double dashGap = 4;
 
+  // Get directions (section 14)
+  static const double modeIconTile = 44;
+  static const double routeIconTile = 48;
+  static const double metroStepTile = 28;
+  static const double metroLineWidth = 3;
+  static const double taxiStepNumber = 24;
+  static const double summaryLabelWidth = 36;
+  static const double detailLabelWidth = 96;
+  static const double pointLeadWidth = 44;
+  static const double caretHeight = 20;
+  static const double fieldRow = 48;
+
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;
   static const double skeletonTextLong = 200;

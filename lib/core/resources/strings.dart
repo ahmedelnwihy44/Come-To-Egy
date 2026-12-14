@@ -640,4 +640,159 @@ class AppStrings {
   static String photoXofY(int index, int total) => 'Photo $index of $total';
   static String memoryPhotoLabel(String place, int index) =>
       '$place, photo $index';
+
+  // Get directions (section 14)
+  static const String fromLabel = 'From';
+  static const String toLabel = 'To';
+  static const String myLocation = 'My location';
+  static String pointDay(String area, int day) => '$area · Day $day';
+  static String pointInCity(String name, String city) => '$name · $city';
+  static const String swapPoints = 'Swap start and destination';
+  static String waysCount(int n) =>
+      n == 1 ? '1 way to get there' : '$n ways to get there';
+  static String withinCity(String city) =>
+      'Within $city · times change with traffic';
+  static String betweenCities(String from, String to, int km) =>
+      '$from → $to · about $km km';
+  static const String recommendedBadge = 'Recommended';
+  static const String modeMetro = 'Metro';
+  static const String modeRide = 'Uber / Careem';
+  static const String modeTaxi = 'Taxi';
+  static const String modeFlight = 'Flight';
+  static const String modeTrain = 'Train';
+  static const String modeSleeper = 'Sleeper train';
+  static String metroOptionLine(String lines, int stops) =>
+      '$lines · ${stopsCount(stops)}';
+  static String lineLabel(int line) => 'Line $line';
+  static String stopsCount(int n) => n == 1 ? '1 stop' : '$n stops';
+  static const String rideOptionLine = 'Opens the Uber or Careem app';
+  static const String taxiOptionLine = 'White taxi · ask for the meter';
+  static String flightOptionLine(String airline, String from, String to) =>
+      '$airline · $from → $to';
+  static String trainOptionLine(String hub, String city) => '$hub → $city';
+  static String sleeperOptionLine(String city) =>
+      'Overnight from $city · beds included';
+  static String durationMinutes(int n) => '$n min';
+  static String durationHoursMinutes(int h, int m) =>
+      m == 0 ? '$h h' : '$h h $m min';
+  static String aboutHours(int h) => 'About $h h';
+  static String metroRecommendedSlower(int n) =>
+      'Metro is recommended: it is the cheapest way and only $n min slower than a car.';
+  static const String metroRecommendedFaster =
+      'Metro is recommended: it is the cheapest way, and as fast as a car.';
+  static const String rideRecommendedNoMetro =
+      'Uber / Careem is recommended: there is no metro station close by, and you see the fare before you ride.';
+  static String rideRecommendedFaster(int n) =>
+      'Uber / Careem is recommended: it is about $n min faster than the metro.';
+  static String taxiRecommended(String city) =>
+      'A white taxi is the easiest way to get around $city. Ask for the meter before you go.';
+  static const String flightRecommended =
+      'Flight is recommended: the train is cheaper, but it takes much longer.';
+  static const String trainRecommended =
+      'Train is recommended: there are no direct flights between these cities.';
+  static const String flightTimeOnly =
+      'Flight time only. Plan about 2 hours at the airport before you fly.';
+  static const String openInGoogleMaps = 'Open in Google Maps';
+  static const String locationOff = 'Location is off';
+  static const String locationOffHint = 'Turn it on or choose a start point';
+  static const String turnOnLocation = 'Turn on location';
+  static const String turnOnLocationBody =
+      'We need your location to find ways to get there. You can also choose a start point yourself.';
+  static const String chooseAStartPoint = 'Choose a start point';
+  static const String noWaysTitle = 'No ways found';
+  static const String noWaysBody =
+      'We couldn’t find a metro, ride, taxi, train or flight for this trip. Try another start point, or check the route in Google Maps.';
+  static const String changeStartPoint = 'Change start point';
+  static const String offlineBody =
+      'Connect to Wi-Fi or mobile data to see ways to get there.';
+  static const String routesErrorTitle = 'Couldn’t load routes';
+  static const String routesErrorBody =
+      'The maps service isn’t responding right now. Please try again in a moment.';
+  static const String samePlaceNote =
+      'Start and destination are the same place. Change one of them to see ways to get there.';
+  static const String chooseStartPoint = 'Choose start point';
+  static const String whereTo = 'Where to?';
+  static const String searchStartPoint = 'Search start point';
+  static const String searchAnyCity = 'Search any city';
+  static const String myHotel = 'My hotel';
+  static const String airportShortcut = 'Airport';
+  static const String savedShortcut = 'Saved';
+  static const String useMyLocation = 'Use my current location';
+  static const String searchDifferentCity = 'Search in a different city';
+  static String distanceKm(double km) =>
+      km < 5 ? '${km.toStringAsFixed(1)} km' : '${km.round()} km';
+  static const String noPointsFound = 'No places found';
+  static const String noPointsFoundBody =
+      'Try another name, or search in a different city.';
+  static const String noHotelYet = 'No hotel saved for this city yet.';
+  static const String yourRoute = 'Your route';
+  static String walkToStation(String station) => 'Walk to $station station';
+  static String getOffAndWalk(String station) => 'Get off at $station and walk';
+  static String walkDetail(int minutes, String distance) =>
+      '$minutes min · $distance';
+  static String meters(int m) =>
+      m < 1000 ? '$m m' : '${(m / 1000).toStringAsFixed(1)} km';
+  static String takeLine(int line, String towards) =>
+      'Take Line $line towards $towards';
+  static String rideDetail(int stops, int minutes) =>
+      '${stopsCount(stops)} · $minutes min';
+  static String stopsList(List<String> stops) => 'Stops: ${stops.join(' · ')}';
+  static String changeAt(String station, int line) =>
+      'Change at $station to Line $line';
+  static String changeDetail(String color, int line, int minutes) =>
+      'Follow the $color Line $line signs · $minutes min';
+  static String metroLineColor(int line) => switch (line) {
+    1 => 'red',
+    2 => 'yellow',
+    3 => 'green',
+    _ => '',
+  };
+  static const String youHaveArrived = 'You have arrived';
+  static String metroSummary(int stops, int changes) =>
+      '${stopsCount(stops)} · ${changes == 0
+          ? 'no changes'
+          : changes == 1
+          ? '1 change'
+          : '$changes changes'}';
+  static const String metroTicketNote =
+      'Buy a ticket at the station window and keep it. You need it to exit.';
+  static const String metroWomenNote =
+      'The middle cars of each train are for women only.';
+  static const String byCar = 'By car · depends on traffic';
+  static const String bookYourRide = 'Book your ride';
+  static const String openUber = 'Open Uber';
+  static const String openCareem = 'Open Careem';
+  static const String openUberBody = 'Opens the Uber app with your destination';
+  static const String openCareemBody =
+      'Opens the Careem app with your destination';
+  static const String rideFareNote =
+      'You see the fare inside Uber or Careem before you confirm the ride.';
+  static const String showDriver = 'Show this to the driver';
+  static const String howToTakeTaxi = 'How to take a taxi';
+  static const String taxiStep1 = 'Stop a white taxi on the street.';
+  static const String taxiStep2 = 'Show the driver the address above.';
+  static const String taxiStep3 =
+      'Ask the driver to turn on the meter before you go.';
+  static const String tripDetails = 'Trip details';
+  static const String flightSubtitle = 'Flight time · several flights a day';
+  static const String trainSubtitle = 'Daytime trains · several a day';
+  static const String sleeperSubtitle = 'Overnight · leaves in the evening';
+  static const String airlineLabel = 'Airline';
+  static const String ticketsLabel = 'Tickets';
+  static const String cabinLabel = 'Cabin';
+  static const String thenLabel = 'Then';
+  static const String trainTickets =
+      'At the station window or the Egyptian National Railways app';
+  static const String sleeperCabin =
+      'Private cabin with beds, dinner and breakfast';
+  static String onwardTaxi(String place, int minutes) =>
+      'Taxi to $place, about $minutes min';
+  static String onwardRide(String place, int minutes) =>
+      'Taxi or Uber/Careem to $place, about $minutes min';
+  static const String flightNote =
+      'Be at the airport about 2 hours before your flight.';
+  static const String trainNote =
+      'Bring your passport. You need it to buy a ticket.';
+  static const String sleeperNote =
+      'Book a few days early. Cabins sell out in the high season.';
 }

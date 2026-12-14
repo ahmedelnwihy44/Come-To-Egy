@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+
+import '../resources/colors.dart';
+import '../resources/dimens.dart';
+import '../resources/images.dart';
+import '../resources/text_styles.dart';
+import 'app_icon.dart';
+
+/// Top Bar, Default (Figma 6:134): 64 dp, back Icon Button on the start side,
+/// centred Heading/20 SemiBold title. The back arrow flips in Arabic.
+class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
+  const AppTopBar({super.key, required this.title, this.onBack});
+
+  final String title;
+  final VoidCallback? onBack;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(AppSizes.topBar);
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      bottom: false,
+      child: SizedBox(
+        height: AppSizes.topBar,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+          child: Row(
+            children: [
+              AppIconButton(
+                icon: AppIcons.arrowLeft,
+                mirrorInRtl: true,
+                semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+                onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+              ),
+              Expanded(
+                child: Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.heading20SemiBold.copyWith(
+                    color: AppColors.lightTextPrimary,
+                  ),
+                ),
+              ),
+              // Invisible slot keeps the title centred (Figma: opacity 0).
+              const SizedBox(width: AppSizes.iconButton),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Icon Button (Figma 4:198), Outline: 40 dp white circle, 1 dp border.
+class AppIconButton extends StatelessWidget {
+  const AppIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+    this.semanticLabel,
+    this.mirrorInRtl = false,
+  });
+
+  final String icon;
+  final VoidCallback? onPressed;
+  final String? semanticLabel;
+  final bool mirrorInRtl;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: Material(
+        color: AppColors.lightBgSurface,
+        shape: const CircleBorder(
+          side: BorderSide(color: AppColors.lightBorderDefault),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: AppSizes.iconButton,
+            child: Center(
+              child: AppIcon(
+                icon,
+                color: AppColors.lightIconPrimary,
+                mirrorInRtl: mirrorInRtl,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

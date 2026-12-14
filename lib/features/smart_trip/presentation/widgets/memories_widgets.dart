@@ -359,7 +359,7 @@ class _AddTile extends StatelessWidget {
       enabled: onTap != null && !adding,
       excludeSemantics: true,
       child: CustomPaint(
-        painter: _DashedBorderPainter(radius: AppRadius.md),
+        painter: DashedBorderPainter(radius: AppRadius.md),
         child: Material(
           color: AppColors.lightBgCanvas,
           borderRadius: radius,
@@ -400,16 +400,20 @@ class _AddTile extends StatelessWidget {
   }
 }
 
-/// 1 dp dashed border/strong outline drawn over the tile.
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({required this.radius});
+/// 1 dp dashed outline drawn over a tile (border/strong by default).
+class DashedBorderPainter extends CustomPainter {
+  const DashedBorderPainter({
+    required this.radius,
+    this.color = AppColors.lightBorderStrong,
+  });
 
   final double radius;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = AppColors.lightBorderStrong
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = AppSizes.borderThin;
     final rect = Offset.zero & size;
@@ -431,8 +435,8 @@ class _DashedBorderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) =>
-      oldDelegate.radius != radius;
+  bool shouldRepaint(DashedBorderPainter oldDelegate) =>
+      oldDelegate.radius != radius || oldDelegate.color != color;
 }
 
 /// Memories while loading.

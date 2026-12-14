@@ -53,6 +53,14 @@ import '../../features/directions/presentation/directions_navigation.dart';
 import '../../features/directions/presentation/screens/choose_point_screen.dart';
 import '../../features/directions/presentation/screens/get_directions_screen.dart';
 import '../../features/directions/presentation/screens/route_detail_screen.dart';
+import '../../features/hotels/data/repositories/hotels_repository.dart';
+import '../../features/hotels/presentation/hotels_navigation.dart';
+import '../../features/hotels/presentation/screens/hotel_details_screen.dart';
+import '../../features/hotels/presentation/screens/hotel_search_screen.dart';
+import '../../features/hotels/presentation/screens/hotels_screen.dart';
+import '../../features/hotels/presentation/screens/review_posted_screen.dart';
+import '../../features/hotels/presentation/screens/write_review_screen.dart';
+import '../../providers/hotels_provider.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
 ///
@@ -384,15 +392,44 @@ class RoutesManager {
 
       // Hotels
       case hotels:
-        return _placeholder(settings, 'Hotels');
+        return _page(settings, const HotelsScreen());
       case hotelSearch:
-        return _placeholder(settings, 'Hotel search');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                HotelSearchProvider(context.read<HotelsRepository>())..load(),
+            child: const HotelSearchScreen(),
+          ),
+        );
       case hotelDetails:
-        return _placeholder(settings, 'Hotel details');
+        final args = settings.arguments as HotelDetailsArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => HotelDetailsProvider(
+              context.read<HotelsRepository>(),
+              args.hotelId,
+            )..load(),
+            child: const HotelDetailsScreen(),
+          ),
+        );
       case writeReview:
-        return _placeholder(settings, 'Write a review');
+        final args = settings.arguments as WriteReviewArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => WriteReviewProvider(
+              context.read<HotelsRepository>(),
+              context.read<PhotoPicker>(),
+              args.hotel,
+            ),
+            child: const WriteReviewScreen(),
+          ),
+        );
       case reviewPosted:
-        return _placeholder(settings, 'Review posted');
+        final args = settings.arguments as ReviewPostedArgs;
+        return _page(settings, ReviewPostedScreen(args: args));
 
       // Profile
       case profile:

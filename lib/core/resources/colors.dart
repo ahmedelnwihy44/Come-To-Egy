@@ -274,6 +274,15 @@ class AppColors {
   /// Bottom sheet scrim (black 45%).
   static const Color overlayScrim = Color(0x73000000);
 
+  /// Hotel hero shade (83:6546): black 45% at the top, 35% at the bottom.
+  static const Color overlayHotelHeroBottom = Color(0x59000000);
+
+  /// "1 / 24 photos" pill over the hotel gallery (black 60%).
+  static const Color overlayPhotoCount = Color(0x99000000);
+
+  /// Remove (x) button on a picked review photo (black 70%).
+  static const Color overlayPhotoRemove = Color(0xB3000000);
+
   /// Timeline dot rings (126:9827): sand/100 around gold dots, turquoise/100
   /// around the last (brand) dot.
   static const Color timelineRingAccent = sand100;

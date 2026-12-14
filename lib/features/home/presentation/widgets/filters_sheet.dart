@@ -85,7 +85,7 @@ class FiltersSheet extends StatelessWidget {
               ),
             ),
           ),
-          _TitleRow(onReset: provider.reset),
+          FiltersTitleRow(onReset: provider.reset),
           Flexible(child: _body(context, provider)),
           AppButton(
             label: AppStrings.showPlaces(provider.count ?? 0),
@@ -118,7 +118,7 @@ class FiltersSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.s20,
         children: [
-          _ChipGroup(
+          FilterChipGroup(
             title: AppStrings.sortBy,
             chips: [
               for (final sort in PlaceSort.values)
@@ -129,7 +129,7 @@ class FiltersSheet extends StatelessWidget {
                 ),
             ],
           ),
-          _ChipGroup(
+          FilterChipGroup(
             title: AppStrings.category,
             chips: [
               AppChip(
@@ -145,7 +145,7 @@ class FiltersSheet extends StatelessWidget {
                 ),
             ],
           ),
-          _ChipGroup(
+          FilterChipGroup(
             title: AppStrings.rating,
             chips: [
               AppChip(
@@ -161,7 +161,7 @@ class FiltersSheet extends StatelessWidget {
                 ),
             ],
           ),
-          _ChipGroup(
+          FilterChipGroup(
             title: AppStrings.city,
             chips: [
               for (final city in options.cities)
@@ -172,7 +172,7 @@ class FiltersSheet extends StatelessWidget {
                 ),
             ],
           ),
-          _ChipGroup(
+          FilterChipGroup(
             title: AppStrings.goodToKnow,
             chips: [
               for (final feature in PlaceFeature.values)
@@ -190,8 +190,8 @@ class FiltersSheet extends StatelessWidget {
 }
 
 /// Close (x) · centred "Filters" · Reset.
-class _TitleRow extends StatelessWidget {
-  const _TitleRow({required this.onReset});
+class FiltersTitleRow extends StatelessWidget {
+  const FiltersTitleRow({super.key, required this.onReset});
 
   final VoidCallback onReset;
 
@@ -241,8 +241,8 @@ class _TitleRow extends StatelessWidget {
 }
 
 /// Section label + wrapping chips (gap 10 / 8).
-class _ChipGroup extends StatelessWidget {
-  const _ChipGroup({required this.title, required this.chips});
+class FilterChipGroup extends StatelessWidget {
+  const FilterChipGroup({super.key, required this.title, required this.chips});
 
   final String title;
   final List<Widget> chips;

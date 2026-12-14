@@ -1,3 +1,5 @@
+import '../utils/formatters.dart';
+
 /// UI strings (English). Temporary home until Arabic localization (ARB files)
 /// is set up; then these move to app_en.arb / app_ar.arb.
 class AppStrings {
@@ -892,4 +894,110 @@ class AppStrings {
   static const String noScansInFilterBody = 'Try another filter.';
   static String scanRowLine(String location, String when) =>
       '$location · $when';
+  // Hotels: List (82:6389), Search (95:7997), Filters (95:8162)
+  static const String findYourStay = 'Find your stay';
+  static const String hotelsInEgypt = 'Hotels in Egypt';
+  static const String hotelSearchHint = 'Search hotels, cities or areas';
+  static String hotelsFound(int count) =>
+      count == 1 ? '1 hotel found' : '$count hotels found';
+  static String cityChipLabel(String city) =>
+      city == 'Sharm El Sheikh' ? 'Sharm' : city;
+  static const String sortNearestCentre = 'Nearest to centre';
+  static const String sortMostReviewed = 'Most reviewed';
+  static const String hotelClass = 'Hotel class';
+  static String starsLabel(int stars) => '$stars stars';
+  static const String guestRating = 'Guest rating';
+  static String ratingPlus(String rating) => '$rating+';
+  static const String amenities = 'Amenities';
+  static const String location = 'Location';
+  static const String amenityWifi = 'Free Wi-Fi';
+  static const String amenityPool = 'Pool';
+  static const String amenityRestaurant = 'Restaurant';
+  static const String amenityAirportShuttle = 'Airport shuttle';
+  static const String amenityParking = 'Parking';
+  static const String locationNileView = 'Nile view';
+  static const String locationNearLandmarks = 'Near landmarks';
+  static const String locationBeachfront = 'Beachfront';
+  static const String locationCityCentre = 'City centre';
+  static String showHotels(int count) =>
+      count == 1 ? 'Show 1 hotel' : 'Show $count hotels';
+  static const String noHotelsTitle = 'No hotels found';
+  static const String noHotelsBody =
+      'Try another city, another search or fewer filters.';
+  static const String clearFilters = 'Clear filters';
+  static const String recentSearches = 'Recent searches';
+  static const String clearAll = 'Clear all';
+  static const String popularCities = 'Popular cities';
+  static const String recentlyViewed = 'Recently viewed';
+  static String removeRecentSearch(String query) => 'Remove $query';
+  static const String noRecentSearches =
+      'Hotels and places you search for show here.';
+
+  // Hotels: Details (83:6546)
+  static String hotelClassBadge(int stars) => '$stars-star hotel';
+  static String photosCounter(int index, int total) => '$index / $total photos';
+  static const String aboutThisHotel = 'About this hotel';
+  static String seeAllCount(int count) => 'See all $count';
+  static const String showLess = 'Show less';
+  static const String nearbyLandmarks = 'Nearby landmarks';
+  static const String ratingsAndReviews = 'Ratings & reviews';
+  static String reviewsTotal(int count) =>
+      count == 1 ? '1 review' : '${Formatters.thousands(count)} reviews';
+  static String percent(int value) => '$value%';
+  static const String writeReview = 'Write a review';
+  static const String filterWithPhotos = 'With photos';
+  static const String filterCouples = 'Couples';
+  static const String filterFamilies = 'Families';
+  static String helpfulCount(int count) => 'Helpful ($count)';
+  static const String markHelpful = 'Mark as helpful';
+  static String reviewMeta(String country, String travelType, String date) =>
+      '$country · $travelType · $date';
+  static const String yourReviewTag = 'Your review';
+  static const String noReviewsTitle = 'No reviews yet';
+  static const String noReviewsBody = 'Be the first to review this hotel.';
+  static const String noReviewsInFilter = 'No reviews match this filter.';
+  static const String bookOnBooking = 'Book on Booking.com';
+  static const String ratingExcellent = 'Excellent';
+  static const String ratingVeryGood = 'Very good';
+  static const String ratingGood = 'Good';
+  static const String ratingFair = 'Fair';
+  static const String ratingPoor = 'Poor';
+  static String starsOutOfFive(int stars) => '$stars out of 5 stars';
+  static String rateStars(int stars) =>
+      stars == 1 ? 'Rate 1 star' : 'Rate $stars stars';
+
+  // Hotels: Write a review (85:6694), Review posted (85:6865)
+  static const String travelSolo = 'Solo';
+  static const String travelCouple = 'Couple';
+  static const String travelFamily = 'Family';
+  static const String travelFriends = 'Friends';
+  static const String travelBusiness = 'Business';
+  static const String howWasYourStay = 'How was your stay?';
+  static const String tapToRate = 'Tap a star to rate';
+  static const String rateTheDetails = 'Rate the details';
+  static const String detailCleanliness = 'Cleanliness';
+  static const String detailLocation = 'Location';
+  static const String detailStaff = 'Staff';
+  static const String detailValue = 'Value for money';
+  static const String youTravelledAs = 'You travelled as';
+  static const String reviewTitleLabel = 'Title';
+  static const String reviewTitleHint = 'Sum up your stay';
+  static const String yourReview = 'Your review';
+  static const String reviewTextHint =
+      'What did you like? What could be better?';
+  static const String reviewTextHelper =
+      'Tell other travellers what you liked and what could be better.';
+  static String charCount(int used, int max) => '$used / $max';
+  static const String removePhoto = 'Remove photo';
+  static String photosLimitReached(int max) => 'You can add up to $max photos.';
+  static const String reviewVisibilityNote =
+      'Your review shows with your name and country on this hotel and in Profile › My Reviews.';
+  static const String postReview = 'Post review';
+  static const String postReviewFailed =
+      'Couldn’t post your review. Please try again.';
+  static const String thanksForReview = 'Thanks for your review!';
+  static String reviewIsLive(int stars, String hotel) =>
+      'Your $stars-star review of $hotel is now live. Other travellers can read it and see your photos.';
+  static const String backToHotel = 'Back to hotel';
+  static const String seeMyReviews = 'See my reviews';
 }

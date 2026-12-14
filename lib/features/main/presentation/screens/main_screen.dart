@@ -12,7 +12,8 @@ import 'tab_placeholder_screen.dart';
 /// [IndexedStack] so each keeps its state. Home and Smart Trip have their own
 /// navigators, so the screens they open (Search, Category, Notifications,
 /// Active trip, Memories) keep the bottom nav (CLAUDE.md §5); Place details,
-/// the Create trip wizard and Camera open above it on the root navigator.
+/// the Create trip wizard, Camera and Hotel details open above it on the
+/// root navigator.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -32,6 +33,7 @@ class _MainScreenState extends State<MainScreen> {
   static const Map<MainTab, String> _tabRoots = {
     MainTab.home: RoutesManager.home,
     MainTab.smartTrip: RoutesManager.myTrips,
+    MainTab.hotels: RoutesManager.hotels,
   };
 
   final Map<MainTab, GlobalKey<NavigatorState>> _navigators = {
@@ -83,10 +85,7 @@ class _MainScreenState extends State<MainScreen> {
           children: [
             _tabNavigator(MainTab.home, tab),
             _tabNavigator(MainTab.smartTrip, tab),
-            const TabPlaceholderScreen(
-              icon: AppIcons.hotel,
-              title: AppStrings.navHotels,
-            ),
+            _tabNavigator(MainTab.hotels, tab),
             const TabPlaceholderScreen(
               icon: AppIcons.user,
               title: AppStrings.navProfile,

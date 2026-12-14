@@ -33,6 +33,7 @@ class AppRadius {
   static const double checkbox = 5;
   static const double sm = 8;
   static const double thumb = 10; // search thumbs, fact icon boxes
+  static const double viewedCard = 14; // Recently viewed hotel (95:8152)
   static const double md = 12;
   static const double lg = 16;
   static const double iconBadge = 20;
@@ -236,6 +237,24 @@ class AppSizes {
   static const double saveOptionIcon = 40;
   static const double scanBlur = 6;
   static const double sheetShadowBlur = 24;
+
+  // Hotels (section 12)
+  static const double hotelCardImage = 176;
+  static const double hotelHero = 340;
+  static const double iconTag = 14; // map pin on the card location row
+  static const double nearbyThumb = 44;
+  static const double reviewPhoto = 72;
+  static const double ratingBar = 6;
+  static const double ratingShareWidth = 30;
+  static const double starInput = 28;
+  static const double detailRatingRow = 34; // 22 text + 12 gap (85:6746)
+  static const double viewedThumb = 48;
+  static const double reviewHotelThumb = 56;
+  static const double reviewAddPhoto = 96;
+  static const double removePhoto = 24;
+  static const double iconRemovePhoto = 14;
+  static const double successHalo = 96;
+  static const double iconSuccess = 48;
 
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;

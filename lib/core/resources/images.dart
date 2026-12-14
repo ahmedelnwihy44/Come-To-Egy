@@ -45,6 +45,19 @@ class AppImages {
   static const String placeWhiteDesert = '$_places/desert.jpg';
   static const String placeGoldenMask = '$_places/golden_mask.jpg';
   static const String placeKomElDikka = '$_places/greco.jpg';
+
+  // Hotels (82:6389, 83:6546, 85:6694). Used by the mock hotels repository.
+  static const String _hotels = 'assets/images/hotels';
+  static const String hotelNileCorniche = '$_hotels/nile_corniche.jpg';
+  static const String hotelLuxorPalm = '$_hotels/luxor_palm.jpg';
+  static const String hotelNubianDome = '$_hotels/nubian_dome.jpg';
+  static const String hotelPyramidsView = '$_hotels/pyramids_view.jpg';
+  static const String hotelRedSeaCoral = '$_hotels/red_sea_coral.jpg';
+  static const String hotelPoolTerrace = '$_hotels/pool_terrace.jpg';
+  static const String nearbyEgyptianMuseum =
+      '$_hotels/nearby_egyptian_museum.jpg';
+  static const String nearbyKhanElKhalili = '$_hotels/nearby_khan.jpg';
+  static const String nearbyAlAzhar = '$_hotels/nearby_azhar.jpg';
 }
 
 /// Lucide + custom icons from Figma "Foundations / Icons". Monochrome icons
@@ -134,6 +147,11 @@ class AppIcons {
   static const String weight = 'assets/svg/icons/weight.svg';
   static const String ruler = 'assets/svg/icons/ruler.svg';
   static const String folderPlus = 'assets/svg/icons/folder_plus.svg';
+
+  // Hotels (section 12)
+  static const String utensils = 'assets/svg/icons/utensils.svg';
+  static const String creditCard = 'assets/svg/icons/credit_card.svg';
+  static const String images = 'assets/svg/icons/images.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

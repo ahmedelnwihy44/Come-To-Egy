@@ -69,6 +69,7 @@ flutter:
     - assets/svg/icons/
     - assets/images/interests/
     - assets/images/places/
+    - assets/images/hotels/
 
   # Bundled fonts (CLAUDE.md §3.3): no runtime download, works offline.
   fonts:

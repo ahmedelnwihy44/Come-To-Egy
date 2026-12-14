@@ -12,6 +12,8 @@ import 'features/directions/data/repositories/mock_directions_repository.dart';
 import 'features/auth/data/repositories/mock_auth_repository.dart';
 import 'features/home/data/repositories/mock_places_repository.dart';
 import 'features/home/data/repositories/places_repository.dart';
+import 'features/hotels/data/repositories/hotels_repository.dart';
+import 'features/hotels/data/repositories/mock_hotels_repository.dart';
 import 'features/interests/data/repositories/mock_interests_repository.dart';
 import 'features/scan/data/repositories/mock_scan_repository.dart';
 import 'features/scan/data/repositories/scan_repository.dart';
@@ -20,6 +22,7 @@ import 'features/smart_trip/data/repositories/trips_repository.dart';
 import 'providers/auth_provider.dart';
 import 'providers/categories_provider.dart';
 import 'providers/home_provider.dart';
+import 'providers/hotels_provider.dart';
 import 'providers/interests_provider.dart';
 import 'providers/main_nav_provider.dart';
 import 'providers/my_trips_provider.dart';
@@ -80,6 +83,11 @@ class ComeToEgyApp extends StatelessWidget {
                   apiKey: GeminiLandmarkRecognizer.apiKeyFromEnv,
                   model: GeminiLandmarkRecognizer.modelFromEnv,
                 ),
+        ),
+        // Hotels: list, search, details and reviews (booking is on Booking.com).
+        Provider<HotelsRepository>(create: (_) => MockHotelsRepository()),
+        ChangeNotifierProvider(
+          create: (c) => HotelsListProvider(c.read<HotelsRepository>()),
         ),
         Provider<ScanRepository>(
           create: (c) =>

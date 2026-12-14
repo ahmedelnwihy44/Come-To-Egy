@@ -69,7 +69,8 @@ class _OtpScreenState extends State<OtpScreen> {
     return '$m:$s';
   }
 
-  String? get _localError => _submitted && _code.text.length < AuthProvider.otpLength
+  String? get _localError =>
+      _submitted && _code.text.length < AuthProvider.otpLength
       ? AppStrings.errorOtpIncomplete(AuthProvider.otpLength)
       : null;
 
@@ -84,7 +85,9 @@ class _OtpScreenState extends State<OtpScreen> {
     if (!mounted) return;
     if (ok) {
       if (purpose == OtpPurpose.resetPassword) {
-        Navigator.of(context).pushReplacementNamed(RoutesManager.setNewPassword);
+        Navigator.of(
+          context,
+        ).pushReplacementNamed(RoutesManager.setNewPassword);
       } else {
         await completeSignIn(context);
       }
@@ -207,7 +210,11 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
               ),
             ),
-            AppButton(label: AppStrings.verify, isLoading: busy, onPressed: _verify),
+            AppButton(
+              label: AppStrings.verify,
+              isLoading: busy,
+              onPressed: _verify,
+            ),
           ],
         ),
       ),

@@ -19,10 +19,7 @@ class CountryFlag extends StatelessWidget {
     return ClipOval(
       child: SizedBox.square(
         dimension: AppSizes.flag,
-        child: FittedBox(
-          fit: BoxFit.cover,
-          child: Text(country.flag),
-        ),
+        child: FittedBox(fit: BoxFit.cover, child: Text(country.flag)),
       ),
     );
   }
@@ -31,7 +28,11 @@ class CountryFlag extends StatelessWidget {
 /// Phone field prefix (Figma "Country code"): flag, dial code, 16 dp chevron
 /// and a 24 dp divider. Tapping opens the country picker.
 class CountryCodePrefix extends StatelessWidget {
-  const CountryCodePrefix({super.key, required this.country, required this.onTap});
+  const CountryCodePrefix({
+    super.key,
+    required this.country,
+    required this.onTap,
+  });
 
   final CountryModel country;
   final VoidCallback onTap;
@@ -53,7 +54,9 @@ class CountryCodePrefix extends StatelessWidget {
               CountryFlag(country: country),
               Text(
                 country.dialCode,
-                style: AppTextStyles.body16Regular.copyWith(color: AppColors.lightTextPrimary),
+                style: AppTextStyles.body16Regular.copyWith(
+                  color: AppColors.lightTextPrimary,
+                ),
               ),
               const AppIcon(
                 AppIcons.chevronDown,
@@ -121,7 +124,9 @@ Future<CountryModel?> showCountryPicker(
                 final country = countries[i];
                 final isSelected = country == selected;
                 return ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s16,
+                  ),
                   leading: CountryFlag(country: country),
                   title: Text(
                     country.name,
@@ -138,7 +143,10 @@ Future<CountryModel?> showCountryPicker(
                         )
                       : null,
                   trailing: isSelected
-                      ? const AppIcon(AppIcons.check, color: AppColors.lightIconBrand)
+                      ? const AppIcon(
+                          AppIcons.check,
+                          color: AppColors.lightIconBrand,
+                        )
                       : null,
                   selected: isSelected,
                   selectedTileColor: AppColors.lightBgBrandSubtle,

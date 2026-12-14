@@ -17,8 +17,20 @@ class BrandMark extends StatelessWidget {
       child: Stack(
         children: [
           _part(AppSvgs.markSun, t: .0482, r: .1756, b: .5909, l: .4634),
-          _part(AppSvgs.markRearPyramid, t: .3555, r: .0195, b: .2640, l: .4195),
-          _part(AppSvgs.markFrontPyramid, t: .2628, r: .2585, b: .2201, l: .0195),
+          _part(
+            AppSvgs.markRearPyramid,
+            t: .3555,
+            r: .0195,
+            b: .2640,
+            l: .4195,
+          ),
+          _part(
+            AppSvgs.markFrontPyramid,
+            t: .2628,
+            r: .2585,
+            b: .2201,
+            l: .0195,
+          ),
           _part(AppSvgs.markNile, t: .8209, r: .0274, b: .0482, l: .0328),
         ],
       ),

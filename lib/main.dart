@@ -4,9 +4,16 @@ import 'package:provider/provider.dart';
 import 'config/theme_manager.dart';
 import 'core/routes/routes_manager.dart';
 import 'features/auth/data/repositories/mock_auth_repository.dart';
+import 'features/home/data/repositories/mock_places_repository.dart';
+import 'features/home/data/repositories/places_repository.dart';
 import 'features/interests/data/repositories/mock_interests_repository.dart';
 import 'providers/auth_provider.dart';
+import 'providers/categories_provider.dart';
+import 'providers/home_provider.dart';
 import 'providers/interests_provider.dart';
+import 'providers/main_nav_provider.dart';
+import 'providers/notifications_provider.dart';
+import 'providers/saved_places_provider.dart';
 
 void main() {
   runApp(const ComeToEgyApp());
@@ -20,8 +27,28 @@ class ComeToEgyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         // Swap the mocks for the real API repositories here; nothing else changes.
-        ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthRepository())),
-        ChangeNotifierProvider(create: (_) => InterestsProvider(MockInterestsRepository())),
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(MockAuthRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => InterestsProvider(MockInterestsRepository()),
+        ),
+        // One places repository for Home, Search, Categories, Place details
+        // and Notifications. Route-scoped providers read it from here too.
+        Provider<PlacesRepository>(create: (_) => MockPlacesRepository()),
+        ChangeNotifierProvider(create: (_) => MainNavProvider()),
+        ChangeNotifierProvider(
+          create: (c) => HomeProvider(c.read<PlacesRepository>()),
+        ),
+        ChangeNotifierProvider(
+          create: (c) => CategoriesProvider(c.read<PlacesRepository>()),
+        ),
+        ChangeNotifierProvider(
+          create: (c) => NotificationsProvider(c.read<PlacesRepository>()),
+        ),
+        ChangeNotifierProvider(
+          create: (c) => SavedPlacesProvider(c.read<PlacesRepository>()),
+        ),
       ],
       child: MaterialApp(
         title: 'ComeToEgy',

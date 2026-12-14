@@ -4,7 +4,6 @@ import 'package:come_to_egy/core/resources/strings.dart';
 import 'package:come_to_egy/main.dart';
 
 void main() {
-
   testWidgets('Splash plays and opens onboarding', (tester) async {
     await tester.pumpWidget(const ComeToEgyApp());
 

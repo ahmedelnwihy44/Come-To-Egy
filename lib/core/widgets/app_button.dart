@@ -34,7 +34,9 @@ class AppButton extends StatelessWidget {
     final isSecondary = type == AppButtonType.secondary;
 
     final style = ButtonStyle(
-      minimumSize: const WidgetStatePropertyAll(Size.fromHeight(AppSizes.buttonLarge)),
+      minimumSize: const WidgetStatePropertyAll(
+        Size.fromHeight(AppSizes.buttonLarge),
+      ),
       padding: const WidgetStatePropertyAll(
         EdgeInsets.symmetric(horizontal: AppSpacing.s24),
       ),
@@ -52,10 +54,14 @@ class AppButton extends StatelessWidget {
           if (states.contains(WidgetState.disabled) && !isLoading) {
             return AppColors.lightBgDisabled;
           }
-          return pressed ? AppColors.lightBgBrandPressed : AppColors.lightBgBrand;
+          return pressed
+              ? AppColors.lightBgBrandPressed
+              : AppColors.lightBgBrand;
         }
         if (isSecondary) {
-          return pressed ? AppColors.lightBgBrandSubtle : AppColors.lightBgSurface;
+          return pressed
+              ? AppColors.lightBgBrandSubtle
+              : AppColors.lightBgSurface;
         }
         return pressed ? AppColors.lightBgBrandSubtle : Colors.transparent;
       }),
@@ -63,7 +69,9 @@ class AppButton extends StatelessWidget {
         if (states.contains(WidgetState.disabled) && !isLoading) {
           return AppColors.lightTextDisabled;
         }
-        return isPrimary ? AppColors.lightTextOnBrand : AppColors.lightTextBrand;
+        return isPrimary
+            ? AppColors.lightTextOnBrand
+            : AppColors.lightTextBrand;
       }),
       side: isSecondary
           ? WidgetStateProperty.resolveWith(
@@ -77,7 +85,9 @@ class AppButton extends StatelessWidget {
           : null,
     );
 
-    final foreground = isPrimary ? AppColors.lightTextOnBrand : AppColors.lightTextBrand;
+    final foreground = isPrimary
+        ? AppColors.lightTextOnBrand
+        : AppColors.lightTextBrand;
     final child = isLoading
         ? SizedBox.square(
             dimension: AppSizes.spinner,
@@ -93,7 +103,9 @@ class AppButton extends StatelessWidget {
               if (leadingIcon != null)
                 AppIcon(
                   leadingIcon!,
-                  color: onPressed == null ? AppColors.lightTextDisabled : foreground,
+                  color: onPressed == null
+                      ? AppColors.lightTextDisabled
+                      : foreground,
                 ),
               Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
             ],
@@ -105,9 +117,21 @@ class AppButton extends StatelessWidget {
     return Semantics(
       label: isLoading ? label : null,
       child: switch (type) {
-        AppButtonType.primary => FilledButton(onPressed: callback, style: style, child: child),
-        AppButtonType.secondary => OutlinedButton(onPressed: callback, style: style, child: child),
-        AppButtonType.ghost => TextButton(onPressed: callback, style: style, child: child),
+        AppButtonType.primary => FilledButton(
+          onPressed: callback,
+          style: style,
+          child: child,
+        ),
+        AppButtonType.secondary => OutlinedButton(
+          onPressed: callback,
+          style: style,
+          child: child,
+        ),
+        AppButtonType.ghost => TextButton(
+          onPressed: callback,
+          style: style,
+          child: child,
+        ),
       },
     );
   }

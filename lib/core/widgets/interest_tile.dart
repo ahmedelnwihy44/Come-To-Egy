@@ -39,10 +39,16 @@ class InterestTile extends StatelessWidget {
           foregroundDecoration: BoxDecoration(
             borderRadius: radius,
             border: selected
-                ? Border.all(color: AppColors.lightBgBrand, width: AppSizes.borderSelected)
+                ? Border.all(
+                    color: AppColors.lightBgBrand,
+                    width: AppSizes.borderSelected,
+                  )
                 : null,
           ),
-          decoration: BoxDecoration(color: AppColors.lightBgSubtle, borderRadius: radius),
+          decoration: BoxDecoration(
+            color: AppColors.lightBgSubtle,
+            borderRadius: radius,
+          ),
           clipBehavior: Clip.antiAlias,
           child: Stack(
             fit: StackFit.expand,
@@ -53,7 +59,10 @@ class InterestTile extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [AppColors.overlayImageScrimStart, AppColors.overlayImageScrimEnd],
+                    colors: [
+                      AppColors.overlayImageScrimStart,
+                      AppColors.overlayImageScrimEnd,
+                    ],
                     stops: [0.3, 1],
                   ),
                 ),
@@ -104,10 +113,17 @@ class _CheckCircle extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected ? AppColors.lightBgBrand : AppColors.overlayCheck,
-        border: Border.all(color: AppColors.lightIconOnBrand, width: AppSizes.borderThick),
+        border: Border.all(
+          color: AppColors.lightIconOnBrand,
+          width: AppSizes.borderThick,
+        ),
       ),
       child: selected
-          ? const AppIcon(AppIcons.check, size: AppSizes.iconXs, color: AppColors.lightIconOnBrand)
+          ? const AppIcon(
+              AppIcons.check,
+              size: AppSizes.iconXs,
+              color: AppColors.lightIconOnBrand,
+            )
           : null,
     );
   }

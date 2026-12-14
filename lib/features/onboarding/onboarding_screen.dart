@@ -21,10 +21,26 @@ class _OnboardingItem {
 }
 
 const _items = [
-  _OnboardingItem(AppImages.onboarding1, AppStrings.onboarding1Title, AppStrings.onboarding1Body),
-  _OnboardingItem(AppImages.onboarding2, AppStrings.onboarding2Title, AppStrings.onboarding2Body),
-  _OnboardingItem(AppImages.onboarding3, AppStrings.onboarding3Title, AppStrings.onboarding3Body),
-  _OnboardingItem(AppImages.onboarding4, AppStrings.onboarding4Title, AppStrings.onboarding4Body),
+  _OnboardingItem(
+    AppImages.onboarding1,
+    AppStrings.onboarding1Title,
+    AppStrings.onboarding1Body,
+  ),
+  _OnboardingItem(
+    AppImages.onboarding2,
+    AppStrings.onboarding2Title,
+    AppStrings.onboarding2Body,
+  ),
+  _OnboardingItem(
+    AppImages.onboarding3,
+    AppStrings.onboarding3Title,
+    AppStrings.onboarding3Body,
+  ),
+  _OnboardingItem(
+    AppImages.onboarding4,
+    AppStrings.onboarding4Title,
+    AppStrings.onboarding4Body,
+  ),
 ];
 
 /// 4 slides + Pick interests make 5 onboarding steps (Page Dots has 5 dots).
@@ -71,13 +87,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_page >= _items.length - 1) {
       _finish();
     } else {
-      _pageController.nextPage(duration: _pageDuration, curve: Curves.easeOutCubic);
+      _pageController.nextPage(
+        duration: _pageDuration,
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 
   void _back() {
     _log('Back');
-    _pageController.previousPage(duration: _pageDuration, curve: Curves.easeOutCubic);
+    _pageController.previousPage(
+      duration: _pageDuration,
+      curve: Curves.easeOutCubic,
+    );
   }
 
   void _finish() {
@@ -90,7 +112,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final topInset = MediaQuery.paddingOf(context).top;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         backgroundColor: AppColors.lightBgSurface,
         body: Stack(
@@ -98,7 +122,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             PageView.builder(
               controller: _pageController,
               onPageChanged: (i) {
-                if (!kReleaseMode) debugPrint('[Onboarding] page changed -> $i');
+                if (!kReleaseMode) {
+                  debugPrint('[Onboarding] page changed -> $i');
+                }
               },
               itemCount: _items.length,
               itemBuilder: (context, index) => index == 0
@@ -231,8 +257,16 @@ class _CardSlide extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
               // Shadow/lg
               boxShadow: [
-                BoxShadow(color: Color(0x0F1C1A16), offset: Offset(0, 4), blurRadius: 8),
-                BoxShadow(color: Color(0x1F1C1A16), offset: Offset(0, 12), blurRadius: 32),
+                BoxShadow(
+                  color: Color(0x0F1C1A16),
+                  offset: Offset(0, 4),
+                  blurRadius: 8,
+                ),
+                BoxShadow(
+                  color: Color(0x1F1C1A16),
+                  offset: Offset(0, 12),
+                  blurRadius: 32,
+                ),
               ],
             ),
             child: Column(

@@ -10,7 +10,8 @@ class AppImage extends StatelessWidget {
   final String source;
   final BoxFit fit;
 
-  bool get _isNetwork => source.startsWith('http://') || source.startsWith('https://');
+  bool get _isNetwork =>
+      source.startsWith('http://') || source.startsWith('https://');
 
   @override
   Widget build(BuildContext context) {

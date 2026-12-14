@@ -17,17 +17,41 @@ class MockInterestsRepository implements InterestsRepository {
   final Map<String, List<String>> savedInterests = {};
 
   static const List<InterestModel> _interests = [
-    InterestModel(id: 'pharaonic', name: 'Pharaonic', imageUrl: AppImages.interestPharaonic),
-    InterestModel(id: 'islamic', name: 'Islamic', imageUrl: AppImages.interestIslamic),
-    InterestModel(id: 'coptic', name: 'Coptic', imageUrl: AppImages.interestCoptic),
-    InterestModel(id: 'museums', name: 'Museums', imageUrl: AppImages.interestMuseums),
-    InterestModel(id: 'temples', name: 'Temples', imageUrl: AppImages.interestTemples),
+    InterestModel(
+      id: 'pharaonic',
+      name: 'Pharaonic',
+      imageUrl: AppImages.interestPharaonic,
+    ),
+    InterestModel(
+      id: 'islamic',
+      name: 'Islamic',
+      imageUrl: AppImages.interestIslamic,
+    ),
+    InterestModel(
+      id: 'coptic',
+      name: 'Coptic',
+      imageUrl: AppImages.interestCoptic,
+    ),
+    InterestModel(
+      id: 'museums',
+      name: 'Museums',
+      imageUrl: AppImages.interestMuseums,
+    ),
+    InterestModel(
+      id: 'temples',
+      name: 'Temples',
+      imageUrl: AppImages.interestTemples,
+    ),
     InterestModel(
       id: 'historic_streets',
       name: 'Historic Streets',
       imageUrl: AppImages.interestHistoricStreets,
     ),
-    InterestModel(id: 'greco_roman', name: 'Greco-Roman', imageUrl: AppImages.interestGrecoRoman),
+    InterestModel(
+      id: 'greco_roman',
+      name: 'Greco-Roman',
+      imageUrl: AppImages.interestGrecoRoman,
+    ),
     InterestModel(
       id: 'nature_beaches',
       name: 'Nature & Beaches',

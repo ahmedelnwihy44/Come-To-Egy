@@ -14,7 +14,9 @@ void showAppSnackBar(BuildContext context, String message, {String? title}) {
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.lightBgInverse,
       margin: const EdgeInsets.all(AppSpacing.s16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -22,11 +24,15 @@ void showAppSnackBar(BuildContext context, String message, {String? title}) {
           if (title != null)
             Text(
               title,
-              style: AppTextStyles.body14SemiBold.copyWith(color: AppColors.lightTextInverse),
+              style: AppTextStyles.body14SemiBold.copyWith(
+                color: AppColors.lightTextInverse,
+              ),
             ),
           Text(
             message,
-            style: AppTextStyles.body14Regular.copyWith(color: AppColors.lightTextInverse),
+            style: AppTextStyles.body14Regular.copyWith(
+              color: AppColors.lightTextInverse,
+            ),
           ),
         ],
       ),

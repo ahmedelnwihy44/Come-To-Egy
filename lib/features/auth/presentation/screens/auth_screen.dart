@@ -48,7 +48,9 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         backgroundColor: AppColors.lightBgSurface,
         body: SafeArea(
@@ -104,12 +106,16 @@ class _Header extends StatelessWidget {
             Text(
               AppStrings.authTitle,
               textAlign: TextAlign.center,
-              style: AppTextStyles.heading24Bold.copyWith(color: AppColors.lightTextPrimary),
+              style: AppTextStyles.heading24Bold.copyWith(
+                color: AppColors.lightTextPrimary,
+              ),
             ),
             Text(
               AppStrings.authSubtitle,
               textAlign: TextAlign.center,
-              style: AppTextStyles.body14Regular.copyWith(color: AppColors.lightTextSecondary),
+              style: AppTextStyles.body14Regular.copyWith(
+                color: AppColors.lightTextSecondary,
+              ),
             ),
           ],
         ),

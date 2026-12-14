@@ -42,11 +42,17 @@ class AuthIntro extends StatelessWidget {
             color: AppColors.lightBgBrandSubtle,
             borderRadius: BorderRadius.circular(AppRadius.iconBadge),
           ),
-          child: AppIcon(icon, size: AppSizes.iconBadgeGlyph, color: AppColors.lightIconBrand),
+          child: AppIcon(
+            icon,
+            size: AppSizes.iconBadgeGlyph,
+            color: AppColors.lightIconBrand,
+          ),
         ),
         Text(
           title,
-          style: AppTextStyles.heading24Bold.copyWith(color: AppColors.lightTextPrimary),
+          style: AppTextStyles.heading24Bold.copyWith(
+            color: AppColors.lightTextPrimary,
+          ),
         ),
         if (bodySpan != null)
           Text.rich(bodySpan!, style: bodyStyle)

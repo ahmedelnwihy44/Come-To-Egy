@@ -36,7 +36,9 @@ class InterestsProvider extends ChangeNotifier {
     notifyListeners();
     try {
       _interests = await _repository.getInterests();
-      _state = _interests.isEmpty ? InterestsLoadState.empty : InterestsLoadState.loaded;
+      _state = _interests.isEmpty
+          ? InterestsLoadState.empty
+          : InterestsLoadState.loaded;
     } on InterestsException catch (e) {
       _isNetworkError = e.isNetwork;
       _state = InterestsLoadState.error;
@@ -49,7 +51,8 @@ class InterestsProvider extends ChangeNotifier {
 
   /// Loads once; later calls are ignored unless the last load failed.
   Future<void> ensureLoaded() async {
-    if (_state == InterestsLoadState.initial || _state == InterestsLoadState.error) {
+    if (_state == InterestsLoadState.initial ||
+        _state == InterestsLoadState.error) {
       await loadInterests();
     }
   }

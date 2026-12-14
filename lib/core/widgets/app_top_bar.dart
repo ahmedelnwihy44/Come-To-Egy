@@ -30,7 +30,9 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
               AppIconButton(
                 icon: AppIcons.arrowLeft,
                 mirrorInRtl: true,
-                semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
+                semanticLabel: MaterialLocalizations.of(
+                  context,
+                ).backButtonTooltip,
                 onPressed: onBack ?? () => Navigator.of(context).maybePop(),
               ),
               Expanded(
@@ -61,12 +63,16 @@ class AppIconButton extends StatelessWidget {
     required this.onPressed,
     this.semanticLabel,
     this.mirrorInRtl = false,
+    this.iconColor = AppColors.lightIconPrimary,
   });
 
   final String icon;
   final VoidCallback? onPressed;
   final String? semanticLabel;
   final bool mirrorInRtl;
+
+  /// Icon tint; e.g. icon/error for a saved heart.
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -84,11 +90,7 @@ class AppIconButton extends StatelessWidget {
           child: SizedBox.square(
             dimension: AppSizes.iconButton,
             child: Center(
-              child: AppIcon(
-                icon,
-                color: AppColors.lightIconPrimary,
-                mirrorInRtl: mirrorInRtl,
-              ),
+              child: AppIcon(icon, color: iconColor, mirrorInRtl: mirrorInRtl),
             ),
           ),
         ),

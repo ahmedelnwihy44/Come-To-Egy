@@ -209,7 +209,56 @@ class AppColors {
   /// Selected interest tile brand tint (turquoise/600 at 30%).
   static const Color overlayBrandTint = Color(0x4D0E7C86);
 
-  /// Shadow colour (#1C1A16) at the opacities used by Shadow/sm and Shadow/lg.
+  /// Fully transparent stop for gradients.
+  static const Color transparent = Color(0x00000000);
+
+  /// Top rated banner (35:809) shade: black 45% at the bottom, and a
+  /// #08171A side wash (78% → 5%) behind the text.
+  static const Color overlayBannerBottom = Color(0x73000000);
+  static const Color overlayBannerSideStart = Color(0xC708171A);
+  static const Color overlayBannerSideEnd = Color(0x0D08171A);
+
+  /// Frosted "#1 Top rated" tag: white 18% fill, white 40% border.
+  static const Color overlayGlassFill = Color(0x2EFFFFFF);
+  static const Color overlayGlassBorder = Color(0x66FFFFFF);
+
+  /// White text / dots at reduced opacity over photos.
+  static const Color overlayWhite90 = Color(0xE6FFFFFF);
+  static const Color overlayWhite85 = Color(0xD9FFFFFF);
+  static const Color overlayWhite70 = Color(0xB3FFFFFF);
+  static const Color overlayWhite45 = Color(0x73FFFFFF);
+
+  /// Gold star on the banner tag and rating (#FACC73, Figma).
+  static const Color overlayStarGold = Color(0xFFFACC73);
+
+  /// Text shadow under the Cinzel banner title (black 25%).
+  static const Color overlayTextShadow = Color(0x40000000);
+
+  /// Place details hero shade (126:9827): black 45% top, 55% bottom.
+  static const Color overlayHeroTop = Color(0x73000000);
+  static const Color overlayHeroBottom = Color(0x8C000000);
+
+  /// Category hero shade (37:1233): black 35% top, #081417 80% bottom.
+  static const Color overlayCategoryTop = Color(0x59000000);
+  static const Color overlayCategoryBottom = Color(0xCC081417);
+
+  /// Category Tile shade (35:772): #0D0D0D 78% at the bottom.
+  static const Color overlayTileShade = Color(0xC70D0D0D);
+
+  /// Bottom sheet scrim (black 45%).
+  static const Color overlayScrim = Color(0x73000000);
+
+  /// Timeline dot rings (126:9827): sand/100 around gold dots, turquoise/100
+  /// around the last (brand) dot.
+  static const Color timelineRingAccent = sand100;
+  static const Color timelineRingBrand = turquoise100;
+
+  /// Card image placeholder when a place has no photo (sand/300 → turquoise/400).
+  static const Color placeholderStart = sand300;
+  static const Color placeholderEnd = turquoise400;
+
+  /// Shadow colour (#1C1A16) at the opacities used by Shadow/sm, md and lg.
+  static const Color shadow4 = Color(0x0A1C1A16);
   static const Color shadow6 = Color(0x0F1C1A16);
   static const Color shadow8 = Color(0x141C1A16);
   static const Color shadow12 = Color(0x1F1C1A16);

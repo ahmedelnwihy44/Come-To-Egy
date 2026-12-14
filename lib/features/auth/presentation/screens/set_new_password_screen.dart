@@ -37,9 +37,11 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
     super.dispose();
   }
 
-  String? get _passwordError => _submitted ? Validators.newPassword(_password.text) : null;
-  String? get _confirmError =>
-      _submitted ? Validators.confirmPassword(_confirm.text, _password.text) : null;
+  String? get _passwordError =>
+      _submitted ? Validators.newPassword(_password.text) : null;
+  String? get _confirmError => _submitted
+      ? Validators.confirmPassword(_confirm.text, _password.text)
+      : null;
 
   Future<void> _submit() async {
     setState(() => _submitted = true);

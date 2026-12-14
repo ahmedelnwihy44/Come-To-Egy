@@ -41,7 +41,8 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   String? get _emailError => _submitted ? Validators.email(_email.text) : null;
-  String? get _passwordError => _submitted ? Validators.loginPassword(_password.text) : null;
+  String? get _passwordError =>
+      _submitted ? Validators.loginPassword(_password.text) : null;
 
   void _onEdited(String _) {
     context.read<AuthProvider>().clearError();
@@ -102,7 +103,8 @@ class _LoginFormState extends State<LoginForm> {
                 focusNode: _passwordFocus,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
-                errorText: _passwordError ?? auth.errorFor(AuthErrorTarget.password),
+                errorText:
+                    _passwordError ?? auth.errorFor(AuthErrorTarget.password),
                 onChanged: _onEdited,
                 onSubmitted: (_) => _submit(),
               ),
@@ -120,7 +122,9 @@ class _LoginFormState extends State<LoginForm> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () {
                         auth.clearError();
-                        Navigator.of(context).pushNamed(RoutesManager.forgotPassword);
+                        Navigator.of(
+                          context,
+                        ).pushNamed(RoutesManager.forgotPassword);
                       },
                       child: Text(
                         AppStrings.forgotPasswordLink,
@@ -149,7 +153,8 @@ class _LoginFormState extends State<LoginForm> {
                 child: SocialSquareButton(
                   icon: icon,
                   semanticLabel: name,
-                  onPressed: () => showAppSnackBar(context, AppStrings.socialComingSoon),
+                  onPressed: () =>
+                      showAppSnackBar(context, AppStrings.socialComingSoon),
                 ),
               ),
           ],
@@ -178,7 +183,9 @@ class _OrDivider extends StatelessWidget {
         line,
         Text(
           AppStrings.orLoginWith,
-          style: AppTextStyles.body14Regular.copyWith(color: AppColors.lightTextTertiary),
+          style: AppTextStyles.body14Regular.copyWith(
+            color: AppColors.lightTextTertiary,
+          ),
         ),
         line,
       ],

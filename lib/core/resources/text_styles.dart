@@ -26,10 +26,21 @@ class AppTextStyles {
   static final TextStyle body16SemiBold = _cairo(16, 26, FontWeight.w600);
   static final TextStyle body14Regular = _cairo(14, 22, FontWeight.w400);
   static final TextStyle body14SemiBold = _cairo(14, 22, FontWeight.w600);
+
   /// Image tile labels (Interest Tile 18:431): Cairo SemiBold 14 / 20.
   static final TextStyle tileLabel = _cairo(14, 20, FontWeight.w600);
   static final TextStyle caption12Regular = _cairo(12, 18, FontWeight.w400);
   static final TextStyle caption12SemiBold = _cairo(12, 18, FontWeight.w600);
+
+  /// Top rated banner title (35:813): Cinzel Bold 24 / 30, tracking 0.72.
+  static const TextStyle bannerTitle = TextStyle(
+    fontFamily: cinzel,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.72,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
 
   static const TextStyle displayBrand24 = TextStyle(
     fontFamily: cinzel,

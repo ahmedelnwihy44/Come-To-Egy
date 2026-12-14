@@ -21,25 +21,25 @@ class OtpCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color bg, Color border, double width) = switch (state) {
       OtpCellState.empty => (
-          AppColors.lightBgSubtle,
-          AppColors.lightBorderDefault,
-          AppSizes.borderThin,
-        ),
+        AppColors.lightBgSubtle,
+        AppColors.lightBorderDefault,
+        AppSizes.borderThin,
+      ),
       OtpCellState.focused => (
-          AppColors.lightBgSubtle,
-          AppColors.lightBorderFocus,
-          AppSizes.borderThick,
-        ),
+        AppColors.lightBgSubtle,
+        AppColors.lightBorderFocus,
+        AppSizes.borderThick,
+      ),
       OtpCellState.filled => (
-          AppColors.lightBgBrandSubtle,
-          AppColors.lightBgBrand,
-          AppSizes.borderThick,
-        ),
+        AppColors.lightBgBrandSubtle,
+        AppColors.lightBgBrand,
+        AppSizes.borderThick,
+      ),
       OtpCellState.error => (
-          AppColors.lightBgErrorSubtle,
-          AppColors.lightBorderError,
-          AppSizes.borderThick,
-        ),
+        AppColors.lightBgErrorSubtle,
+        AppColors.lightBorderError,
+        AppSizes.borderThick,
+      ),
     };
 
     return AnimatedContainer(
@@ -94,7 +94,9 @@ class _BlinkingCaretState extends State<_BlinkingCaret>
       ),
       child: Text(
         '|',
-        style: AppTextStyles.heading24Bold.copyWith(color: AppColors.lightTextBrand),
+        style: AppTextStyles.heading24Bold.copyWith(
+          color: AppColors.lightTextBrand,
+        ),
       ),
     );
   }
@@ -160,7 +162,8 @@ class _OtpInputState extends State<OtpInput> {
       return OtpCellState.error;
     }
     if (index < code.length) return OtpCellState.filled;
-    final isNext = index == code.length ||
+    final isNext =
+        index == code.length ||
         (code.length == widget.length && index == widget.length - 1);
     if (_focusNode.hasFocus && isNext && code.length < widget.length) {
       return OtpCellState.focused;

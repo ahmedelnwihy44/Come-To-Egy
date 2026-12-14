@@ -19,7 +19,8 @@ class RegisterRequest {
   /// E.164 phone, e.g. "+4915123456789".
   final String phone;
 
-  factory RegisterRequest.fromJson(Map<String, dynamic> json) => RegisterRequest(
+  factory RegisterRequest.fromJson(Map<String, dynamic> json) =>
+      RegisterRequest(
         fullName: json['full_name'] as String,
         email: json['email'] as String,
         password: json['password'] as String,
@@ -28,10 +29,10 @@ class RegisterRequest {
       );
 
   Map<String, dynamic> toJson() => {
-        'full_name': fullName,
-        'email': email,
-        'password': password,
-        'nationality': nationality,
-        'phone': phone,
-      };
+    'full_name': fullName,
+    'email': email,
+    'password': password,
+    'nationality': nationality,
+    'phone': phone,
+  };
 }

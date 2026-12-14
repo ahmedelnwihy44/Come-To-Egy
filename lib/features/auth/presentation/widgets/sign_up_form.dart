@@ -36,13 +36,22 @@ class _SignUpFormState extends State<SignUpForm> {
   final _nationalityText = TextEditingController();
 
   CountryModel? _nationality;
-  late CountryModel _phoneCountry = context.read<AuthProvider>().defaultPhoneCountry;
+  late CountryModel _phoneCountry = context
+      .read<AuthProvider>()
+      .defaultPhoneCountry;
   bool _phoneCountryChosen = false;
   bool _submitted = false;
 
   @override
   void dispose() {
-    for (final c in [_name, _email, _password, _confirm, _phone, _nationalityText]) {
+    for (final c in [
+      _name,
+      _email,
+      _password,
+      _confirm,
+      _phone,
+      _nationalityText,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -52,21 +61,24 @@ class _SignUpFormState extends State<SignUpForm> {
 
   String? get _nameError => _check(() => Validators.fullName(_name.text));
   String? get _emailError => _check(() => Validators.email(_email.text));
-  String? get _passwordError => _check(() => Validators.newPassword(_password.text));
+  String? get _passwordError =>
+      _check(() => Validators.newPassword(_password.text));
   String? get _confirmError =>
       _check(() => Validators.confirmPassword(_confirm.text, _password.text));
-  String? get _nationalityError =>
-      _check(() => Validators.required(_nationality, AppStrings.errorNationalityRequired));
+  String? get _nationalityError => _check(
+    () =>
+        Validators.required(_nationality, AppStrings.errorNationalityRequired),
+  );
   String? get _phoneError => _check(() => Validators.phone(_phone.text));
 
   bool get _isValid => [
-        _nameError,
-        _emailError,
-        _passwordError,
-        _confirmError,
-        _nationalityError,
-        _phoneError,
-      ].every((e) => e == null);
+    _nameError,
+    _emailError,
+    _passwordError,
+    _confirmError,
+    _nationalityError,
+    _phoneError,
+  ].every((e) => e == null);
 
   void _onEdited([String? _]) {
     context.read<AuthProvider>().clearError();
@@ -210,17 +222,26 @@ class _SignUpFormState extends State<SignUpForm> {
                 autofillHints: const [AutofillHints.telephoneNumberNational],
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
-                  LengthLimitingTextInputFormatter(Validators.maxPhoneDigits + 4),
+                  LengthLimitingTextInputFormatter(
+                    Validators.maxPhoneDigits + 4,
+                  ),
                 ],
                 errorText: _phoneError,
                 onChanged: _onEdited,
                 onSubmitted: (_) => _submit(),
-                prefix: CountryCodePrefix(country: _phoneCountry, onTap: _pickPhoneCountry),
+                prefix: CountryCodePrefix(
+                  country: _phoneCountry,
+                  onTap: _pickPhoneCountry,
+                ),
               ),
             ],
           ),
         ),
-        AppButton(label: AppStrings.signUp, isLoading: auth.isLoading, onPressed: _submit),
+        AppButton(
+          label: AppStrings.signUp,
+          isLoading: auth.isLoading,
+          onPressed: _submit,
+        ),
       ],
     );
   }

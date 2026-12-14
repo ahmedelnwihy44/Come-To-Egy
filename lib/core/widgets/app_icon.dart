@@ -27,7 +27,9 @@ class AppIcon extends StatelessWidget {
       width: size,
       height: size,
       fit: BoxFit.contain,
-      colorFilter: color == null ? null : ColorFilter.mode(color!, BlendMode.srcIn),
+      colorFilter: color == null
+          ? null
+          : ColorFilter.mode(color!, BlendMode.srcIn),
     );
     if (mirrorInRtl && Directionality.of(context) == TextDirection.rtl) {
       icon = Transform.flip(flipX: true, child: icon);

@@ -1,13 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../features/auth/presentation/screens/auth_screen.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/otp_screen.dart';
 import '../../features/auth/presentation/screens/set_new_password_screen.dart';
+import '../../features/details_screen/presentation/screens/place_details_screen.dart';
+import '../../features/home/data/repositories/places_repository.dart';
+import '../../features/home/presentation/home_navigation.dart';
+import '../../features/home/presentation/screens/all_categories_screen.dart';
+import '../../features/home/presentation/screens/category_details_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/home/presentation/screens/notifications_screen.dart';
+import '../../features/home/presentation/screens/search_results_screen.dart';
 import '../../features/interests/presentation/screens/interests_screen.dart';
+import '../../features/main/presentation/screens/main_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
-import '../resources/strings.dart';
+import '../../providers/category_details_provider.dart';
+import '../../providers/place_details_provider.dart';
+import '../../providers/search_provider.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
 ///
@@ -96,8 +108,10 @@ class RoutesManager {
   static const String changePassword = '/change-password';
   static const String privacy = '/privacy';
   static const String helpCenter = '/help-center';
-  static const String aboutApp = '/about'; // in Profile menu, no Figma frame yet
-  static const String termsAndPolicies = '/terms'; // in Profile menu, no Figma frame yet
+  static const String aboutApp =
+      '/about'; // in Profile menu, no Figma frame yet
+  static const String termsAndPolicies =
+      '/terms'; // in Profile menu, no Figma frame yet
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -124,23 +138,51 @@ class RoutesManager {
       case setNewPassword:
         return _page(settings, const SetNewPasswordScreen());
 
-      // Main shell (placeholder until Home + bottom nav are built)
+      // Main shell: bottom nav + tabs
       case main:
-        return _placeholder(settings, AppStrings.mainPlaceholder);
+        return _fade(settings, const MainScreen());
 
-      // Home
+      // Home (inside the Home tab navigator, except Place details)
       case home:
-        return _placeholder(settings, 'Home');
+        return _page(settings, const HomeScreen());
       case searchResults:
-        return _placeholder(settings, 'Search results');
+        final args = settings.arguments as SearchArgs? ?? const SearchArgs();
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                SearchProvider(context.read<PlacesRepository>()),
+            child: SearchResultsScreen(args: args),
+          ),
+        );
       case allCategories:
-        return _placeholder(settings, 'All categories');
+        return _page(settings, const AllCategoriesScreen());
       case notifications:
-        return _placeholder(settings, 'Notifications');
+        return _page(settings, const NotificationsScreen());
       case categoryDetails:
-        return _placeholder(settings, 'Category details');
+        final args = settings.arguments as CategoryDetailsArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => CategoryDetailsProvider(
+              context.read<PlacesRepository>(),
+              args.categoryId,
+            )..load(),
+            child: const CategoryDetailsScreen(),
+          ),
+        );
       case placeDetails:
-        return _placeholder(settings, 'Place details');
+        final args = settings.arguments as PlaceDetailsArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => PlaceDetailsProvider(
+              context.read<PlacesRepository>(),
+              args.placeId,
+            )..load(),
+            child: const PlaceDetailsScreen(),
+          ),
+        );
 
       // Smart Trip
       case myTrips:
@@ -239,8 +281,10 @@ class RoutesManager {
     }
   }
 
-  static MaterialPageRoute<dynamic> _page(RouteSettings settings, Widget page) =>
-      MaterialPageRoute(settings: settings, builder: (_) => page);
+  static MaterialPageRoute<dynamic> _page(
+    RouteSettings settings,
+    Widget page,
+  ) => MaterialPageRoute(settings: settings, builder: (_) => page);
 
   /// Cross-fade transition (used from Splash into Onboarding).
   static PageRouteBuilder<dynamic> _fade(RouteSettings settings, Widget page) {

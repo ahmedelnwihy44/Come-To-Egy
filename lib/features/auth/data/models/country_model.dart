@@ -18,18 +18,18 @@ class CountryModel {
   final String flag;
 
   factory CountryModel.fromJson(Map<String, dynamic> json) => CountryModel(
-        code: json['code'] as String,
-        name: json['name'] as String,
-        dialCode: json['dial_code'] as String,
-        flag: json['flag'] as String,
-      );
+    code: json['code'] as String,
+    name: json['name'] as String,
+    dialCode: json['dial_code'] as String,
+    flag: json['flag'] as String,
+  );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
-        'name': name,
-        'dial_code': dialCode,
-        'flag': flag,
-      };
+    'code': code,
+    'name': name,
+    'dial_code': dialCode,
+    'flag': flag,
+  };
 
   @override
   bool operator ==(Object other) => other is CountryModel && other.code == code;

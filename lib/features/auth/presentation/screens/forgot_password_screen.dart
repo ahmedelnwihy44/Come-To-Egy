@@ -32,7 +32,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  String? get _error => _submitted ? Validators.emailOrPhone(_destination.text) : null;
+  String? get _error =>
+      _submitted ? Validators.emailOrPhone(_destination.text) : null;
 
   Future<void> _submit() async {
     setState(() => _submitted = true);

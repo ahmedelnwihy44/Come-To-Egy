@@ -6,13 +6,17 @@ import 'colors.dart';
 class AppSpacing {
   AppSpacing._();
 
+  static const double s2 = 2;
+  static const double s3 = 3;
   static const double s4 = 4;
   static const double s6 = 6; // page dots, country code row
   static const double s8 = 8;
   static const double s9 = 9; // interest grid gap
   static const double s10 = 10; // logo, OTP cells, password form
   static const double s12 = 12;
+  static const double s14 = 14;
   static const double s16 = 16; // default screen horizontal padding
+  static const double s20 = 20;
   static const double s24 = 24;
   static const double s28 = 28;
   static const double s32 = 32;
@@ -27,6 +31,7 @@ class AppRadius {
   static const double xs = 4;
   static const double checkbox = 5;
   static const double sm = 8;
+  static const double thumb = 10; // search thumbs, fact icon boxes
   static const double md = 12;
   static const double lg = 16;
   static const double iconBadge = 20;
@@ -86,15 +91,82 @@ class AppSizes {
   static const double topScrimHeight = 140;
   static const double sheetHandleWidth = 40;
   static const double sheetHandleHeight = 4;
+
+  // Home (36:813)
+  static const double topBarLarge = 80;
+  static const double avatar = 40;
+  static const double searchBar = 48;
+  static const double searchAction = 36; // filter / clear circle
+  static const double iconSearchAction = 18;
+  static const double bannerHeight = 196;
+  static const double bannerDotsBottom = 29; // dots top 159 on a 196 banner
+  static const double miniTile = 62;
+  static const double miniTileRing = 4;
+  static const double compactCardWidth = 150;
+  static const double compactCardImage = 112;
+  static const double compactCardHeight = 208;
+  static const double saveButton = 32;
+  static const double iconSave = 18;
+
+  // Category Tile (35:771) and Search results (37:979)
+  static const double categoryTileHeight = 140;
+  static const double categoryThumb = 56;
+  static const double landmarkThumb = 88;
+  static const double searchBack = 48;
+  static const double chip = 36;
+
+  // Heroes
+  static const double placeHero = 384;
+  static const double categoryHero = 300;
+  static const double heroSheetOverlap = 24;
+  static const double heroTopBarHeight = 64;
+
+  // Place details (126:9827)
+  static const double factIconBox = 32;
+  static const double iconFact = 18;
+  static const double timelineDot = 12;
+  static const double timelineLine = 2;
+  static const double relatedCardWidth = 280;
+  static const double relatedCardImage = 160;
+  static const double relatedRail = 274;
+
+  // Notifications (110:12215)
+  static const double notificationIcon = 44;
+  static const double iconNotification = 22;
+  static const double unreadDot = 8;
+
+  // Bottom Nav (6:363)
+  static const double bottomNavHeight = 104;
+  static const double bottomNavBar = 80;
+  static const double bottomNavTabs = 56;
+  static const double bottomNavTabsTop = 36;
+  static const double navItemWidth = 64;
+  static const double cameraFab = 64;
+  static const double cameraFabBorder = 4;
+  static const double iconFab = 28;
+
+  // Loading skeleton text lines
+  static const double skeletonTextShort = 160;
+  static const double skeletonTextLong = 200;
 }
 
-/// Shadow styles from Figma (Shadow/sm, Shadow/lg).
+/// Shadow styles from Figma (Shadow/sm, md, lg and the Camera FAB).
 class AppShadows {
   AppShadows._();
 
   static const List<BoxShadow> sm = [
     BoxShadow(color: AppColors.shadow6, offset: Offset(0, 1), blurRadius: 2),
     BoxShadow(color: AppColors.shadow8, offset: Offset(0, 1), blurRadius: 3),
+  ];
+
+  static const List<BoxShadow> md = [
+    BoxShadow(color: AppColors.shadow4, offset: Offset(0, 2), blurRadius: 4),
+    BoxShadow(color: AppColors.shadow8, offset: Offset(0, 4), blurRadius: 12),
+  ];
+
+  static const List<BoxShadow> fab = [
+    BoxShadow(color: AppColors.shadow6, offset: Offset(0, 4), blurRadius: 4),
+    BoxShadow(color: AppColors.shadow12, offset: Offset(0, 12), blurRadius: 16),
   ];
 
   static const List<BoxShadow> lg = [
@@ -110,4 +182,7 @@ class AppDurations {
   static const Duration fast = Duration(milliseconds: 150);
   static const Duration normal = Duration(milliseconds: 250);
   static const Duration slow = Duration(milliseconds: 350);
+
+  /// Top rated banner auto-advance (Figma 35:903: every 3 s).
+  static const Duration bannerAutoPlay = Duration(seconds: 3);
 }

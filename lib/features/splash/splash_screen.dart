@@ -124,12 +124,12 @@ class _SplashScreenState extends State<SplashScreen>
     final markCy = cy - 106 * settle;
 
     Widget circle(double size, Widget child) => Positioned(
-          left: cx - size / 2,
-          top: markCy - size / 2,
-          width: size,
-          height: size,
-          child: child,
-        );
+      left: cx - size / 2,
+      top: markCy - size / 2,
+      width: size,
+      height: size,
+      child: child,
+    );
 
     return Stack(
       children: [

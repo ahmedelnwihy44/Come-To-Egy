@@ -15,7 +15,10 @@ abstract class AuthRepository {
   Future<UserModel> register(RegisterRequest request);
 
   /// Sends a code to an email or phone ([destination]).
-  Future<void> sendOtp({required String destination, required OtpPurpose purpose});
+  Future<void> sendOtp({
+    required String destination,
+    required OtpPurpose purpose,
+  });
 
   Future<OtpVerificationResult> verifyOtp({
     required String destination,
@@ -23,5 +26,8 @@ abstract class AuthRepository {
     required OtpPurpose purpose,
   });
 
-  Future<void> resetPassword({required String resetToken, required String newPassword});
+  Future<void> resetPassword({
+    required String resetToken,
+    required String newPassword,
+  });
 }

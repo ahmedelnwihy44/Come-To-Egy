@@ -9,7 +9,9 @@ class Validators {
   static const int minPhoneDigits = 6;
   static const int maxPhoneDigits = 15;
 
-  static final RegExp _email = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)*\.[A-Za-z]{2,}$');
+  static final RegExp _email = RegExp(
+    r'^[\w.+-]+@[\w-]+(\.[\w-]+)*\.[A-Za-z]{2,}$',
+  );
   static final RegExp _letter = RegExp(r'[A-Za-z]');
   static final RegExp _digit = RegExp(r'\d');
   static final RegExp _nonDigit = RegExp(r'\D');
@@ -71,5 +73,7 @@ class Validators {
   }
 
   static String? required(Object? value, String message) =>
-      value == null || (value is String && value.trim().isEmpty) ? message : null;
+      value == null || (value is String && value.trim().isEmpty)
+      ? message
+      : null;
 }

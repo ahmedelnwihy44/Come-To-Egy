@@ -66,7 +66,8 @@ class AppTextField extends StatefulWidget {
 
 class _AppTextFieldState extends State<AppTextField> {
   FocusNode? _ownFocusNode;
-  FocusNode get _focusNode => widget.focusNode ?? (_ownFocusNode ??= FocusNode());
+  FocusNode get _focusNode =>
+      widget.focusNode ?? (_ownFocusNode ??= FocusNode());
   bool _obscured = true;
 
   @override
@@ -118,8 +119,8 @@ class _AppTextFieldState extends State<AppTextField> {
     final iconColor = !enabled
         ? AppColors.lightTextDisabled
         : focused
-            ? AppColors.lightIconBrand
-            : AppColors.lightIconSecondary;
+        ? AppColors.lightIconBrand
+        : AppColors.lightIconSecondary;
 
     final field = AnimatedContainer(
       duration: AppDurations.fast,
@@ -133,7 +134,8 @@ class _AppTextFieldState extends State<AppTextField> {
       child: Row(
         spacing: AppSpacing.s8,
         children: [
-          if (widget.leadingIcon != null) AppIcon(widget.leadingIcon!, color: iconColor),
+          if (widget.leadingIcon != null)
+            AppIcon(widget.leadingIcon!, color: iconColor),
           ?widget.prefix,
           Expanded(
             child: TextField(
@@ -154,12 +156,16 @@ class _AppTextFieldState extends State<AppTextField> {
               mouseCursor: widget.readOnly ? SystemMouseCursors.click : null,
               cursorColor: AppColors.lightBorderFocus,
               style: AppTextStyles.body16Regular.copyWith(
-                color: enabled ? AppColors.lightTextPrimary : AppColors.lightTextDisabled,
+                color: enabled
+                    ? AppColors.lightTextPrimary
+                    : AppColors.lightTextDisabled,
               ),
               decoration: InputDecoration.collapsed(
                 hintText: widget.hint,
                 hintStyle: AppTextStyles.body16Regular.copyWith(
-                  color: enabled ? AppColors.lightTextTertiary : AppColors.lightTextDisabled,
+                  color: enabled
+                      ? AppColors.lightTextTertiary
+                      : AppColors.lightTextDisabled,
                 ),
               ),
             ),
@@ -179,7 +185,9 @@ class _AppTextFieldState extends State<AppTextField> {
         Text(
           widget.label,
           style: AppTextStyles.body14SemiBold.copyWith(
-            color: enabled ? AppColors.lightTextPrimary : AppColors.lightTextDisabled,
+            color: enabled
+                ? AppColors.lightTextPrimary
+                : AppColors.lightTextDisabled,
           ),
         ),
         field,
@@ -190,8 +198,8 @@ class _AppTextFieldState extends State<AppTextField> {
               color: hasError
                   ? AppColors.lightTextError
                   : enabled
-                      ? AppColors.lightTextSecondary
-                      : AppColors.lightTextDisabled,
+                  ? AppColors.lightTextSecondary
+                  : AppColors.lightTextDisabled,
             ),
           ),
       ],
@@ -204,14 +212,19 @@ class _AppTextFieldState extends State<AppTextField> {
       label: _obscured ? AppStrings.showPassword : AppStrings.hidePassword,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: widget.enabled ? () => setState(() => _obscured = !_obscured) : null,
+        onTap: widget.enabled
+            ? () => setState(() => _obscured = !_obscured)
+            : null,
         child: SizedBox(
           width: AppSizes.iconButton,
           height: AppSizes.field,
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
             // Figma shows eye-off while the password is hidden.
-            child: AppIcon(_obscured ? AppIcons.eyeOff : AppIcons.eye, color: color),
+            child: AppIcon(
+              _obscured ? AppIcons.eyeOff : AppIcons.eye,
+              color: color,
+            ),
           ),
         ),
       ),

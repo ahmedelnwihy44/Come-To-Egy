@@ -51,7 +51,9 @@ class MockAuthRepository implements AuthRepository {
     for (final entry in _accounts.entries) {
       if (entry.key == key) return entry.value;
       final phoneDigits = entry.value.user.phone?.replaceAll(RegExp(r'\D'), '');
-      if (digits.isNotEmpty && phoneDigits != null && phoneDigits.endsWith(digits)) {
+      if (digits.isNotEmpty &&
+          phoneDigits != null &&
+          phoneDigits.endsWith(digits)) {
         return entry.value;
       }
     }
@@ -92,9 +94,13 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> sendOtp({required String destination, required OtpPurpose purpose}) async {
+  Future<void> sendOtp({
+    required String destination,
+    required OtpPurpose purpose,
+  }) async {
     await _network(destination);
-    if (purpose == OtpPurpose.resetPassword && _findByEmailOrPhone(destination) == null) {
+    if (purpose == OtpPurpose.resetPassword &&
+        _findByEmailOrPhone(destination) == null) {
       throw const AuthException(AuthErrorCode.accountNotFound);
     }
   }
@@ -106,11 +112,15 @@ class MockAuthRepository implements AuthRepository {
     required OtpPurpose purpose,
   }) async {
     await _network(destination);
-    if (code == _expiredCode) throw const AuthException(AuthErrorCode.otpExpired);
+    if (code == _expiredCode) {
+      throw const AuthException(AuthErrorCode.otpExpired);
+    }
     if (code != otpCode) throw const AuthException(AuthErrorCode.invalidOtp);
 
     final account = _findByEmailOrPhone(destination);
-    if (account == null) throw const AuthException(AuthErrorCode.accountNotFound);
+    if (account == null) {
+      throw const AuthException(AuthErrorCode.accountNotFound);
+    }
 
     switch (purpose) {
       case OtpPurpose.signUp:
@@ -124,7 +134,10 @@ class MockAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> resetPassword({required String resetToken, required String newPassword}) async {
+  Future<void> resetPassword({
+    required String resetToken,
+    required String newPassword,
+  }) async {
     await _network(null);
     final email = _resetTokens.remove(resetToken);
     if (email == null) throw const AuthException(AuthErrorCode.otpExpired);

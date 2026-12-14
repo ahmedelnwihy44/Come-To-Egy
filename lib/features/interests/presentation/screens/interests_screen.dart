@@ -42,6 +42,11 @@ class _InterestsScreenState extends State<InterestsScreen> {
 
   void _goToAuth() => Navigator.of(context).pushNamed(RoutesManager.login);
 
+  /// Skip: browse the app as a guest, straight to the main screen.
+  void _skip() => Navigator.of(
+    context,
+  ).pushNamedAndRemoveUntil(RoutesManager.main, (_) => false);
+
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
@@ -51,7 +56,9 @@ class _InterestsScreenState extends State<InterestsScreen> {
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
       child: Scaffold(
         backgroundColor: AppColors.lightBgSurface,
         body: Stack(
@@ -72,7 +79,9 @@ class _InterestsScreenState extends State<InterestsScreen> {
               child: Container(
                 decoration: const BoxDecoration(
                   color: AppColors.lightBgSurface,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(AppRadius.sheet),
+                  ),
                   boxShadow: AppShadows.lg,
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -90,7 +99,7 @@ class _InterestsScreenState extends State<InterestsScreen> {
             PositionedDirectional(
               top: topInset + AppSpacing.s8,
               end: AppSpacing.s16,
-              child: SkipButton(onTap: _goToAuth),
+              child: SkipButton(onTap: _skip),
             ),
           ],
         ),
@@ -109,24 +118,29 @@ class _CardContent extends StatelessWidget {
     final provider = context.watch<InterestsProvider>();
 
     final Widget body = switch (provider.state) {
-      InterestsLoadState.initial || InterestsLoadState.loading => const InterestsGridSkeleton(),
+      InterestsLoadState.initial ||
+      InterestsLoadState.loading => const InterestsGridSkeleton(),
       InterestsLoadState.loaded => InterestsGrid(
-          interests: provider.interests,
-          isSelected: provider.isSelected,
-          onToggle: provider.toggle,
-        ),
+        interests: provider.interests,
+        isSelected: provider.isSelected,
+        onToggle: provider.toggle,
+      ),
       InterestsLoadState.empty => StateMessage(
-          icon: AppIcons.wifiOff,
-          title: AppStrings.interestsEmptyTitle,
-          message: AppStrings.interestsEmptyBody,
-          onRetry: provider.loadInterests,
-        ),
+        icon: AppIcons.wifiOff,
+        title: AppStrings.interestsEmptyTitle,
+        message: AppStrings.interestsEmptyBody,
+        onRetry: provider.loadInterests,
+      ),
       InterestsLoadState.error => StateMessage(
-          icon: AppIcons.wifiOff,
-          title: provider.isNetworkError ? AppStrings.errorNetwork : AppStrings.errorGeneric,
-          message: provider.isNetworkError ? AppStrings.errorNetworkBody : AppStrings.errorGeneric,
-          onRetry: provider.loadInterests,
-        ),
+        icon: AppIcons.wifiOff,
+        title: provider.isNetworkError
+            ? AppStrings.errorNetwork
+            : AppStrings.errorGeneric,
+        message: provider.isNetworkError
+            ? AppStrings.errorNetworkBody
+            : AppStrings.errorGeneric,
+        onRetry: provider.loadInterests,
+      ),
     };
 
     final loaded = provider.state == InterestsLoadState.loaded;
@@ -144,12 +158,16 @@ class _CardContent extends StatelessWidget {
         Text(
           AppStrings.interestsTitle,
           textAlign: TextAlign.center,
-          style: AppTextStyles.heading24Bold.copyWith(color: AppColors.lightTextPrimary),
+          style: AppTextStyles.heading24Bold.copyWith(
+            color: AppColors.lightTextPrimary,
+          ),
         ),
         Text(
           AppStrings.interestsSubtitle,
           textAlign: TextAlign.center,
-          style: AppTextStyles.body16Regular.copyWith(color: AppColors.lightTextSecondary),
+          style: AppTextStyles.body16Regular.copyWith(
+            color: AppColors.lightTextSecondary,
+          ),
         ),
         AnimatedSwitcher(duration: AppDurations.normal, child: body),
         // Actions: 8 dp top padding, 12 dp between buttons.

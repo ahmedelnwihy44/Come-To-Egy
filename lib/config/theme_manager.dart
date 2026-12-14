@@ -9,15 +9,15 @@ class ThemeManager {
   ThemeManager._();
 
   static ThemeData get light => ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: AppColors.lightBgCanvas,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.lightBgBrand,
-          primary: AppColors.lightBgBrand,
-          secondary: AppColors.lightBgAccent,
-          surface: AppColors.lightBgSurface,
-          error: AppColors.lightTextError,
-        ),
-        fontFamily: AppTextStyles.cairo,
-      );
+    useMaterial3: true,
+    scaffoldBackgroundColor: AppColors.lightBgCanvas,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.lightBgBrand,
+      primary: AppColors.lightBgBrand,
+      secondary: AppColors.lightBgAccent,
+      surface: AppColors.lightBgSurface,
+      error: AppColors.lightTextError,
+    ),
+    fontFamily: AppTextStyles.cairo,
+  );
 }

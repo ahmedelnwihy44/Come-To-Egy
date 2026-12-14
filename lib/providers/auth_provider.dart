@@ -43,29 +43,31 @@ class AuthProvider extends ChangeNotifier {
 
   /// Where to show the current error.
   AuthErrorTarget? get errorTarget => switch (_error?.code) {
-        null => null,
-        AuthErrorCode.wrongPassword => AuthErrorTarget.password,
-        AuthErrorCode.userNotFound || AuthErrorCode.emailTaken => AuthErrorTarget.email,
-        AuthErrorCode.invalidOtp || AuthErrorCode.otpExpired => AuthErrorTarget.otp,
-        AuthErrorCode.accountNotFound => AuthErrorTarget.emailOrPhone,
-        AuthErrorCode.network || AuthErrorCode.unknown => AuthErrorTarget.general,
-      };
+    null => null,
+    AuthErrorCode.wrongPassword => AuthErrorTarget.password,
+    AuthErrorCode.userNotFound ||
+    AuthErrorCode.emailTaken => AuthErrorTarget.email,
+    AuthErrorCode.invalidOtp || AuthErrorCode.otpExpired => AuthErrorTarget.otp,
+    AuthErrorCode.accountNotFound => AuthErrorTarget.emailOrPhone,
+    AuthErrorCode.network || AuthErrorCode.unknown => AuthErrorTarget.general,
+  };
 
   /// User-facing text for the current error.
   String? get errorMessage => switch (_error?.code) {
-        null => null,
-        AuthErrorCode.wrongPassword => AppStrings.errorWrongPassword,
-        AuthErrorCode.userNotFound => AppStrings.errorUserNotFound,
-        AuthErrorCode.emailTaken => AppStrings.errorEmailTaken,
-        AuthErrorCode.invalidOtp => AppStrings.errorInvalidOtp,
-        AuthErrorCode.otpExpired => AppStrings.errorOtpExpired,
-        AuthErrorCode.accountNotFound => AppStrings.errorAccountNotFound,
-        AuthErrorCode.network => AppStrings.errorNetworkBody,
-        AuthErrorCode.unknown => _error?.message ?? AppStrings.errorGeneric,
-      };
+    null => null,
+    AuthErrorCode.wrongPassword => AppStrings.errorWrongPassword,
+    AuthErrorCode.userNotFound => AppStrings.errorUserNotFound,
+    AuthErrorCode.emailTaken => AppStrings.errorEmailTaken,
+    AuthErrorCode.invalidOtp => AppStrings.errorInvalidOtp,
+    AuthErrorCode.otpExpired => AppStrings.errorOtpExpired,
+    AuthErrorCode.accountNotFound => AppStrings.errorAccountNotFound,
+    AuthErrorCode.network => AppStrings.errorNetworkBody,
+    AuthErrorCode.unknown => _error?.message ?? AppStrings.errorGeneric,
+  };
 
   /// Error text if it belongs to [target], else null.
-  String? errorFor(AuthErrorTarget target) => errorTarget == target ? errorMessage : null;
+  String? errorFor(AuthErrorTarget target) =>
+      errorTarget == target ? errorMessage : null;
 
   void clearError() {
     if (_error == null) return;
@@ -89,7 +91,10 @@ class AuthProvider extends ChangeNotifier {
       _error = e;
       return false;
     } catch (e) {
-      _error = AuthException(AuthErrorCode.unknown, message: kDebugMode ? '$e' : null);
+      _error = AuthException(
+        AuthErrorCode.unknown,
+        message: kDebugMode ? '$e' : null,
+      );
       return false;
     } finally {
       _isLoading = false;
@@ -97,7 +102,8 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> login({required String email, required String password}) => _run(() async {
+  Future<bool> login({required String email, required String password}) =>
+      _run(() async {
         _user = await _repository.login(
           email: email.trim(),
           password: password,
@@ -107,38 +113,50 @@ class AuthProvider extends ChangeNotifier {
 
   /// Creates the account, then sends the sign-up code to its phone.
   Future<bool> register(RegisterRequest request) => _run(() async {
-        _user = await _repository.register(request);
-        await _repository.sendOtp(destination: request.phone, purpose: OtpPurpose.signUp);
-        _otpDestination = request.phone;
-        _otpPurpose = OtpPurpose.signUp;
-      });
+    _user = await _repository.register(request);
+    await _repository.sendOtp(
+      destination: request.phone,
+      purpose: OtpPurpose.signUp,
+    );
+    _otpDestination = request.phone;
+    _otpPurpose = OtpPurpose.signUp;
+  });
 
   /// Forgot password: sends a reset code to an email or phone.
   Future<bool> sendResetCode(String emailOrPhone) => _run(() async {
-        final destination = emailOrPhone.trim();
-        await _repository.sendOtp(destination: destination, purpose: OtpPurpose.resetPassword);
-        _otpDestination = destination;
-        _otpPurpose = OtpPurpose.resetPassword;
-      });
+    final destination = emailOrPhone.trim();
+    await _repository.sendOtp(
+      destination: destination,
+      purpose: OtpPurpose.resetPassword,
+    );
+    _otpDestination = destination;
+    _otpPurpose = OtpPurpose.resetPassword;
+  });
 
   Future<bool> resendOtp() => _run(() async {
-        await _repository.sendOtp(destination: _otpDestination!, purpose: _otpPurpose!);
-      });
+    await _repository.sendOtp(
+      destination: _otpDestination!,
+      purpose: _otpPurpose!,
+    );
+  });
 
   Future<bool> verifyOtp(String code) => _run(() async {
-        final result = await _repository.verifyOtp(
-          destination: _otpDestination!,
-          code: code,
-          purpose: _otpPurpose!,
-        );
-        if (result.user != null) _user = result.user;
-        _resetToken = result.resetToken;
-      });
+    final result = await _repository.verifyOtp(
+      destination: _otpDestination!,
+      code: code,
+      purpose: _otpPurpose!,
+    );
+    if (result.user != null) _user = result.user;
+    _resetToken = result.resetToken;
+  });
 
   Future<bool> resetPassword(String newPassword) => _run(() async {
-        await _repository.resetPassword(resetToken: _resetToken!, newPassword: newPassword);
-        _resetToken = null;
-        _otpDestination = null;
-        _otpPurpose = null;
-      });
+    await _repository.resetPassword(
+      resetToken: _resetToken!,
+      newPassword: newPassword,
+    );
+    _resetToken = null;
+    _otpDestination = null;
+    _otpPurpose = null;
+  });
 }

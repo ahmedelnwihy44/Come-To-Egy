@@ -31,7 +31,7 @@ class OtpVerificationResult {
       );
 
   Map<String, dynamic> toJson() => {
-        'user': user?.toJson(),
-        'reset_token': resetToken,
-      };
+    'user': user?.toJson(),
+    'reset_token': resetToken,
+  };
 }

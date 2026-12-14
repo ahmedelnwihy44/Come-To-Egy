@@ -62,7 +62,8 @@ class _TileWrap extends StatelessWidget {
       builder: (context, constraints) {
         final width =
             (constraints.maxWidth - AppSpacing.s9 * (_perRow - 1)) / _perRow;
-        final height = width * AppSizes.interestTileHeight / AppSizes.interestTileWidth;
+        final height =
+            width * AppSizes.interestTileHeight / AppSizes.interestTileWidth;
         return Wrap(
           alignment: WrapAlignment.center,
           spacing: AppSpacing.s9,

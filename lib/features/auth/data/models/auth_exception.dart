@@ -13,10 +13,8 @@ enum AuthErrorCode {
   const AuthErrorCode(this.value);
   final String value;
 
-  static AuthErrorCode fromJson(String? value) => AuthErrorCode.values.firstWhere(
-        (c) => c.value == value,
-        orElse: () => AuthErrorCode.unknown,
-      );
+  static AuthErrorCode fromJson(String? value) => AuthErrorCode.values
+      .firstWhere((c) => c.value == value, orElse: () => AuthErrorCode.unknown);
 }
 
 class AuthException implements Exception {
@@ -28,12 +26,13 @@ class AuthException implements Exception {
   final String? message;
 
   factory AuthException.fromJson(Map<String, dynamic> json) => AuthException(
-        AuthErrorCode.fromJson(json['code'] as String?),
-        message: json['message'] as String?,
-      );
+    AuthErrorCode.fromJson(json['code'] as String?),
+    message: json['message'] as String?,
+  );
 
   Map<String, dynamic> toJson() => {'code': code.value, 'message': message};
 
   @override
-  String toString() => 'AuthException(${code.value}${message == null ? '' : ': $message'})';
+  String toString() =>
+      'AuthException(${code.value}${message == null ? '' : ': $message'})';
 }

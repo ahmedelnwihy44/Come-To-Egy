@@ -98,6 +98,14 @@ class AppIcons {
   static const String trash = 'assets/svg/icons/trash.svg';
   static const String moreVertical = 'assets/svg/icons/more_vertical.svg';
   static const String triangleAlert = 'assets/svg/icons/triangle_alert.svg';
+  static const String pencil = 'assets/svg/icons/pencil.svg';
+  static const String image = 'assets/svg/icons/image.svg';
+  static const String navigation = 'assets/svg/icons/navigation.svg';
+  static const String piggyBank = 'assets/svg/icons/piggy_bank.svg';
+  static const String moon = 'assets/svg/icons/moon.svg';
+  static const String skipForward = 'assets/svg/icons/skip_forward.svg';
+  static const String arrowLeftRight = 'assets/svg/icons/arrow_left_right.svg';
+  static const String undo = 'assets/svg/icons/undo.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

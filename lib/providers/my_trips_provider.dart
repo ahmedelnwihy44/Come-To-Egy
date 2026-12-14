@@ -45,6 +45,19 @@ class MyTripsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Reloads without the loading skeleton (e.g. after Active trip changes).
+  /// Keeps the current list if the request fails.
+  Future<void> refresh() async {
+    if (_state != LoadState.loaded) return load();
+    try {
+      _trips = await _repository.getTrips();
+      _state = _trips.isEmpty ? LoadState.empty : LoadState.loaded;
+      notifyListeners();
+    } catch (_) {
+      // Keep showing the last list.
+    }
+  }
+
   /// Loads once; later calls are ignored unless the last load failed.
   Future<void> ensureLoaded() async {
     if (_state == LoadState.initial || _state == LoadState.error) await load();

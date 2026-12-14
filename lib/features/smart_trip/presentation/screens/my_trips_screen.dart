@@ -118,6 +118,12 @@ class _TripsContent extends StatelessWidget {
 
   final MyTripsProvider provider;
 
+  /// Opens a trip, then refreshes the list with what was paid there.
+  Future<void> _open(BuildContext context, String tripId) async {
+    await openTrip(context, tripId);
+    await provider.refresh();
+  }
+
   @override
   Widget build(BuildContext context) {
     final active = provider.activeTrip;
@@ -128,10 +134,7 @@ class _TripsContent extends StatelessWidget {
       spacing: AppSpacing.s20,
       children: [
         if (active != null)
-          ActiveTripCard(
-            trip: active,
-            onOpen: () => openTrip(context, active.id),
-          ),
+          ActiveTripCard(trip: active, onOpen: () => _open(context, active.id)),
         AppButton(
           label: AppStrings.planNewTrip,
           type: AppButtonType.secondary,
@@ -145,7 +148,7 @@ class _TripsContent extends StatelessWidget {
             spacing: AppSpacing.s12,
             children: [
               for (final trip in others)
-                TripRow(trip: trip, onTap: () => openTrip(context, trip.id)),
+                TripRow(trip: trip, onTap: () => _open(context, trip.id)),
             ],
           ),
         ],

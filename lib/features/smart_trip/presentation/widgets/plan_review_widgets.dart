@@ -148,10 +148,7 @@ class PlanSummaryCard extends StatelessWidget {
                 ),
               ],
             ),
-            _BudgetBar(
-              fraction: budget <= 0 ? 1 : cost / budget,
-              over: isOver,
-            ),
+            _BudgetBar(fraction: budget <= 0 ? 1 : cost / budget, over: isOver),
             Row(
               spacing: AppSpacing.s6,
               children: [

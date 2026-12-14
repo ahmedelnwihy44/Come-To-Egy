@@ -1,10 +1,12 @@
 import '../../../../core/resources/images.dart';
+import '../models/active_trip.dart';
 import '../models/create_trip_request.dart';
 import '../models/exchange_rates.dart';
 import '../models/plan_generation.dart';
 import '../models/ticket_category.dart';
 import '../models/trip_model.dart';
 import '../models/trip_plan.dart';
+import 'mock_active_trip_data.dart';
 import 'mock_plan_data.dart';
 import 'trips_repository.dart';
 
@@ -54,57 +56,115 @@ class MockTripsRepository implements TripsRepository {
     return DateTime(now.year, now.month, now.day);
   }
 
+  /// Tracker state per trip id, made on first use (Active trip).
+  final Map<String, ActiveTrip> _tracks = {};
+
+  static const _cairoLuxorId = 'trip_cairo_luxor';
+  static const _islamicCairoId = 'trip_islamic_cairo';
+  static const _aswanId = 'trip_aswan';
+
   @override
   Future<List<TripModel>> getTrips() async {
     await _request(delay);
-    final today = _today;
     final trips = [
-      TripModel(
-        id: 'trip_cairo_luxor',
-        name: 'Cairo & Luxor Highlights',
-        startDate: today.subtract(const Duration(days: 1)),
-        days: 5,
-        ticketCategory: TicketCategory.tourist,
-        status: TripStatus.active,
-        coverUrl: AppImages.placePyramids,
-        currentDay: 2,
-        placeCount: 12,
-        visitedCount: 5,
-        budgetEgp: 50000,
-        spentEgp: 9500,
-        fundEgp: 500,
+      _summary(
+        _track(_cairoLuxorId),
+        TripStatus.active,
+        AppImages.placePyramids,
       ),
-      TripModel(
-        id: 'trip_islamic_cairo',
-        name: 'Islamic Cairo Weekend',
-        startDate: today.add(const Duration(days: 19)),
-        days: 2,
-        ticketCategory: TicketCategory.tourist,
-        status: TripStatus.upcoming,
-        coverUrl: AppImages.placeMuizz,
-        placeCount: 6,
-        budgetEgp: 8000,
+      _summary(
+        _track(_islamicCairoId),
+        TripStatus.upcoming,
+        AppImages.placeMuizz,
       ),
-      TripModel(
-        id: 'trip_aswan',
-        name: 'Aswan & Abu Simbel',
-        startDate: DateTime(today.year, 1, 10),
-        days: 3,
-        ticketCategory: TicketCategory.tourist,
-        status: TripStatus.completed,
-        coverUrl: AppImages.placeAbuSimbel,
-        currentDay: 3,
-        placeCount: 7,
-        visitedCount: 7,
-        budgetEgp: 20000,
-        spentEgp: 18400,
-        fundEgp: 1600,
+      _summary(
+        _track(_aswanId),
+        TripStatus.completed,
+        AppImages.placeAbuSimbel,
         memoriesCount: 18,
       ),
     ];
     trips.insertAll(1, _savedTrips);
     return trips.map((t) => TripModel.fromJson(t.toJson())).toList();
   }
+
+  /// My trips numbers worked out from the tracker, like the backend would.
+  TripModel _summary(
+    ActiveTrip t,
+    TripStatus status,
+    String cover, {
+    int memoriesCount = 0,
+  }) => TripModel(
+    id: t.id,
+    name: t.name,
+    startDate: t.days.first.date,
+    days: t.dayCount,
+    ticketCategory: TicketCategory.tourist,
+    status: status,
+    coverUrl: cover,
+    currentDay: t.currentDayNumber,
+    placeCount: t.placeCount,
+    visitedCount: t.visitedCount,
+    budgetEgp: t.currentBudgetEgp,
+    spentEgp: t.spentEgp,
+    fundEgp: t.fundEgp,
+    memoriesCount: memoriesCount,
+  );
+
+  /// The tracker for [tripId], with today's date. Throws if unknown.
+  ActiveTrip _track(String tripId) {
+    final today = _today;
+    final track = _tracks[tripId] ??= switch (tripId) {
+      _cairoLuxorId => mockCairoLuxorTrip(tripId, today),
+      _islamicCairoId => mockIslamicCairoTrip(
+        tripId,
+        today,
+        today.add(const Duration(days: 19)),
+      ),
+      _aswanId => mockAswanTrip(tripId, today, DateTime(today.year, 1, 10)),
+      _
+          when tripId.startsWith('trip_') &&
+              _plans.containsKey(tripId.substring(5)) =>
+        trackFromPlan(tripId, _plans[tripId.substring(5)]!, today),
+      _ => throw const TripsException(TripsErrorKind.server),
+    };
+    return ActiveTrip(
+      id: track.id,
+      name: track.name,
+      today: today,
+      budgetEgp: track.budgetEgp,
+      days: track.days,
+    );
+  }
+
+  Future<ActiveTrip> _update(
+    String tripId,
+    ActiveTrip Function(ActiveTrip) change,
+  ) async {
+    await _request(delay);
+    final updated = change(_track(tripId));
+    _tracks[tripId] = updated;
+    return ActiveTrip.fromJson(updated.toJson());
+  }
+
+  @override
+  Future<ActiveTrip> getActiveTrip(String tripId) => _update(tripId, (t) => t);
+
+  @override
+  Future<ActiveTrip> markVisited(String tripId, String placeId, int paidEgp) =>
+      _update(tripId, (t) => t.withPaid(placeId, paidEgp));
+
+  @override
+  Future<ActiveTrip> undoVisit(String tripId, String placeId) =>
+      _update(tripId, (t) => t.withUndo(placeId));
+
+  @override
+  Future<ActiveTrip> skipPlace(String tripId, String placeId) =>
+      _update(tripId, (t) => t.withSkipped(placeId));
+
+  @override
+  Future<ActiveTrip> movePlace(String tripId, String placeId, int dayNumber) =>
+      _update(tripId, (t) => t.withMoved(placeId, dayNumber - 1));
 
   @override
   Future<ExchangeRates> getExchangeRates() async {

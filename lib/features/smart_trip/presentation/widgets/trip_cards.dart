@@ -395,7 +395,7 @@ class MemoriesRow extends StatelessWidget {
 
 /// Colour of a [TripNote]: neutral bg/subtle (46:3048), brand (46:3472),
 /// warning (47:3328 unpriced places) or success (47:4017 new cost).
-enum TripNoteTone { neutral, brand, warning, success }
+enum TripNoteTone { neutral, brand, warning, success, error }
 
 /// Info note (46:3048, 46:3564): icon + Caption/12 on a tinted box.
 class TripNote extends StatelessWidget {
@@ -432,6 +432,11 @@ class TripNote extends StatelessWidget {
         AppColors.lightBgSuccessSubtle,
         AppColors.lightTextSuccess,
         AppColors.lightIconSuccess,
+      ),
+      TripNoteTone.error => (
+        AppColors.lightBgErrorSubtle,
+        AppColors.lightTextError,
+        AppColors.lightIconError,
       ),
     };
     return Container(

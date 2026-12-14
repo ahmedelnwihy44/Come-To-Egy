@@ -1,3 +1,4 @@
+import '../models/active_trip.dart';
 import '../models/create_trip_request.dart';
 import '../models/exchange_rates.dart';
 import '../models/plan_generation.dart';
@@ -48,4 +49,19 @@ abstract class TripsRepository {
 
   /// Saves the reviewed plan as a trip and returns the new trip id.
   Future<String> savePlan(TripPlan plan);
+
+  /// The trip's days and places with what was paid so far (Active trip).
+  Future<ActiveTrip> getActiveTrip(String tripId);
+
+  /// Marks a place visited with the amount paid, or edits that amount.
+  Future<ActiveTrip> markVisited(String tripId, String placeId, int paidEgp);
+
+  /// Clears the amount and marks the place as not visited.
+  Future<ActiveTrip> undoVisit(String tripId, String placeId);
+
+  /// Midnight prompt "Skip it": the expected price goes to the Fund.
+  Future<ActiveTrip> skipPlace(String tripId, String placeId);
+
+  /// Midnight prompt "Move to another day" ([dayNumber] starts at 1).
+  Future<ActiveTrip> movePlace(String tripId, String placeId, int dayNumber);
 }

@@ -228,6 +228,9 @@ class AppColors {
   static const Color overlayWhite70 = Color(0xB3FFFFFF);
   static const Color overlayWhite45 = Color(0x73FFFFFF);
 
+  /// Fund Tracker progress track on bg/brand (45:3042): white 25%.
+  static const Color overlayWhite25 = Color(0x40FFFFFF);
+
   /// Gold star on the banner tag and rating (#FACC73, Figma).
   static const Color overlayStarGold = Color(0xFFFACC73);
 

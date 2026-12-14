@@ -104,8 +104,7 @@ class PlanDay {
   final List<PlanPlace> places;
 
   /// Sum of the counted prices of the day.
-  int get totalEgp =>
-      places.fold(0, (sum, p) => sum + (p.costEgp ?? 0));
+  int get totalEgp => places.fold(0, (sum, p) => sum + (p.costEgp ?? 0));
 
   PlanDay withPlaces(List<PlanPlace> value) =>
       PlanDay(dayNumber: dayNumber, date: date, city: city, places: value);
@@ -156,8 +155,7 @@ class TripPlan {
   int get placeCount => places.length;
 
   /// Sum of every counted price (priced places + manual prices).
-  int get expectedCostEgp =>
-      days.fold(0, (sum, d) => sum + d.totalEgp);
+  int get expectedCostEgp => days.fold(0, (sum, d) => sum + d.totalEgp);
 
   /// Places with no price and no manual price.
   int get unpricedCount => places.where((p) => p.costEgp == null).length;

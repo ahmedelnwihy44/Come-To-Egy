@@ -172,9 +172,9 @@ void main() {
     expect(find.text(AppStrings.myTrips), findsOneWidget);
     expect(find.text('Cairo & Luxor Highlights'), findsOneWidget);
     expect(find.text(AppStrings.dayOfDays(2, 5)), findsOneWidget);
-    expect(find.text(AppStrings.placesVisited(5, 12)), findsOneWidget);
+    expect(find.text(AppStrings.placesVisited(4, 14)), findsOneWidget);
     expect(find.text('EGP 50,000'), findsOneWidget);
-    expect(find.text('+EGP 500'), findsOneWidget);
+    expect(find.text('+EGP 550'), findsOneWidget);
     expect(find.text(AppStrings.openTrip), findsOneWidget);
     expect(find.text(AppStrings.planNewTrip), findsOneWidget);
     expect(find.text(AppStrings.otherTrips), findsOneWidget);

@@ -396,9 +396,8 @@ class AppStrings {
   // Smart Trip: Plan review (47:3278, 47:3506, 47:3751)
   static const String yourPlan = 'Your plan';
   static const String moreOptions = 'More options';
-  static String placesYouPicked(int count) => count == 1
-      ? '1 place you picked'
-      : '$count places you picked';
+  static String placesYouPicked(int count) =>
+      count == 1 ? '1 place you picked' : '$count places you picked';
   static const String withinBudget = 'Within budget';
   static const String overBudget = 'Over budget';
   static const String noBudget = 'No budget';
@@ -462,9 +461,8 @@ class AppStrings {
   static const String searchAnyPlaceHint =
       'Search any place, e.g. Khan el-Khalili';
   static const String aiSuggestions = 'AI suggestions';
-  static String resultsFor(int count, String query) => count == 1
-      ? '1 result for “$query”'
-      : '$count results for “$query”';
+  static String resultsFor(int count, String query) =>
+      count == 1 ? '1 result for “$query”' : '$count results for “$query”';
   static String noResultsFor(String query) => 'No places found for “$query”';
   static const String noSuggestions =
       'No cheaper places found. Try searching for one.';
@@ -476,4 +474,86 @@ class AppStrings {
   static String newCostOver(String amount, String over) =>
       'New expected cost: $amount · still $over over your budget';
   static String newTotal(String amount) => 'New total: $amount';
+
+  // Smart Trip: Active trip (49:3879 … 49:4706)
+  static const String editTrip = 'Edit trip';
+  static const String tripBudget = 'Trip budget';
+  static const String onTrack = 'On track';
+  static const String left = 'Left';
+  static const String day = 'Day';
+  static String dayXofY(int day, int days) => '$day of $days';
+  static const String notStarted = '—';
+  static const String fundSavedBody =
+      'Saved when you pay less. Used for your next days.';
+  static const String fundOverBody =
+      'You paid more than planned. This is the extra you need.';
+  static String todayTab(int day) => 'Day $day · Today';
+  static String todayTitle(int day, String date) => 'Day $day · Today, $date';
+  static String visitedOfPlaces(int visited, int total) =>
+      '$visited of $total places visited';
+  static const String planned = 'Planned';
+  static const String paid = 'Paid';
+  static const String noAmount = '—';
+  static String expectedPrice(String price) => 'Expected $price';
+  static const String visited = 'Visited';
+  static const String pending = 'Pending';
+  static const String upcoming = 'Upcoming';
+  static const String enterAmount = 'Enter amount';
+  static String lockedUntil(String date) => 'Locked until $date';
+  static String toFund(String amount) => '+$amount to fund';
+  static String overPlan(String amount) => '−$amount over plan';
+  static const String noChange = 'No change';
+  static const String editAmount = 'Edit amount';
+  static const String addMemoryPhoto = 'Add a memory photo';
+  static const String getDirections = 'Get directions';
+  static const String markRule =
+      'You can mark places for today and past days only. Tap the pencil to edit or undo an amount.';
+  static const String midnightRule =
+      'Places you don’t mark by midnight (Cairo time) will be skipped or moved to another day. We’ll ask you first.';
+  static String overPlanNote(String amount) =>
+      'You’re $amount over your plan. Spend a little less on the next days, or raise the budget from Edit trip.';
+  static String lockedDayNote(String date) =>
+      'This day hasn’t started yet. You can mark places as visited from $date.';
+  static const String noPlacesLeft = 'No places on this day.';
+  static const String trackSaveError = 'Couldn’t save that. Please try again.';
+
+  // Smart Trip: Edit or undo amount sheet (49:4368)
+  static String visitedOn(String when, String expected) =>
+      'Visited $when · Expected $expected';
+  static const String todayLower = 'today';
+  static const String amountYouPaid = 'Amount you paid';
+  static String paidLessNote(String amount) =>
+      'You paid $amount less than expected, so $amount goes to your fund.';
+  static String paidMoreNote(String amount) =>
+      'You paid $amount more than expected, so $amount comes out of your fund.';
+  static const String paidSameNote =
+      'You paid the expected price, so your fund doesn’t change.';
+  static const String saveAmount = 'Save amount';
+  static const String undoVisit = 'Undo visit';
+  static const String undoVisitNote =
+      'Undo clears the amount and marks the place as not visited.';
+
+  // Smart Trip: Midnight prompt (49:4918) and Move sheet (49:5046)
+  static const String midnightCairo = '12:00 AM · Cairo time';
+  static String dayIsOver(int day) => 'Day $day is over';
+  static String didntVisit(String name, String expected) =>
+      'You didn’t visit $name (expected $expected). What should we do with it?';
+  static String placeXofY(int index, int total) => 'Place $index of $total';
+  static const String skipIt = 'Skip it';
+  static String skipItBody(String expected, String newBudget) =>
+      '$expected goes to your fund for the next days. Your total budget drops to $newBudget.';
+  static String skipItBodyOpen(String expected) =>
+      '$expected goes to your fund for the next days.';
+  static const String moveToAnotherDay = 'Move to another day';
+  static String moveBody(String budget) =>
+      'Pick a day for it. That day’s budget goes up, and your total stays $budget.';
+  static const String moveBodyOpen =
+      'Pick a day for it. That day’s budget goes up.';
+  static const String confirm = 'Confirm';
+  static String movePlaceTitle(String name) => 'Move $name';
+  static String movePlaceBody(String expected) =>
+      'Choose the day you want to visit it. Expected cost $expected.';
+  static const String dayBudget = 'Day budget';
+  static String totalStays(String budget) => 'Your total budget stays $budget.';
+  static String moveToDay(int day) => 'Move to Day $day';
 }

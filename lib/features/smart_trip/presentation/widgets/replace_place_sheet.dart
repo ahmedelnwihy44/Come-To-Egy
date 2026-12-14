@@ -38,11 +38,9 @@ Future<ReplacementOption?> showReplacePlaceSheet(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
     ),
     builder: (_) => ChangeNotifierProvider(
-      create: (_) => ReplacePlaceProvider(
-        repository,
-        plan: plan,
-        place: place,
-      )..loadSuggestions(),
+      create: (_) =>
+          ReplacePlaceProvider(repository, plan: plan, place: place)
+            ..loadSuggestions(),
       child: const ReplacePlaceSheet(),
     ),
   );
@@ -160,9 +158,7 @@ class _OptionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<ReplacePlaceProvider>();
     final searching = provider.isSearching;
-    final state = searching
-        ? provider.searchState
-        : provider.suggestionsState;
+    final state = searching ? provider.searchState : provider.suggestionsState;
     final query = provider.query.trim();
 
     final String label;
@@ -183,9 +179,7 @@ class _OptionsSection extends StatelessWidget {
         ],
       ),
       LoadState.error => _InlineMessage(
-        text: searching
-            ? AppStrings.errorGeneric
-            : AppStrings.suggestionsError,
+        text: searching ? AppStrings.errorGeneric : AppStrings.suggestionsError,
         onRetry: searching ? provider.retrySearch : provider.loadSuggestions,
       ),
       LoadState.empty => _InlineMessage(

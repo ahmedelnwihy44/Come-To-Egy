@@ -19,11 +19,13 @@ import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/smart_trip/data/models/ticket_category.dart';
 import '../../features/smart_trip/data/repositories/trips_repository.dart';
+import '../../features/smart_trip/presentation/screens/active_trip_screen.dart';
 import '../../features/smart_trip/presentation/screens/create_trip_screen.dart';
 import '../../features/smart_trip/presentation/screens/generating_plan_screen.dart';
 import '../../features/smart_trip/presentation/screens/my_trips_screen.dart';
 import '../../features/smart_trip/presentation/screens/plan_review_screen.dart';
 import '../../features/smart_trip/presentation/smart_trip_navigation.dart';
+import '../../providers/active_trip_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/category_details_provider.dart';
 import '../../providers/create_trip_provider.dart';
@@ -226,15 +228,23 @@ class RoutesManager {
         return _page(
           settings,
           ChangeNotifierProvider(
-            create: (context) => PlanReviewProvider(
-              context.read<TripsRepository>(),
-              args.planId,
-            )..load(),
+            create: (context) =>
+                PlanReviewProvider(context.read<TripsRepository>(), args.planId)
+                  ..load(),
             child: const PlanReviewScreen(),
           ),
         );
       case activeTrip:
-        return _placeholder(settings, 'Active trip');
+        final args = settings.arguments as TripArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                ActiveTripProvider(context.read<TripsRepository>(), args.tripId)
+                  ..load(),
+            child: const ActiveTripScreen(),
+          ),
+        );
       case editTrip:
         return _placeholder(settings, 'Edit trip');
       case memories:

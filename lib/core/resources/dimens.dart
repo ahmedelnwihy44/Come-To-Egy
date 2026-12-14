@@ -36,7 +36,10 @@ class AppRadius {
   static const double md = 12;
   static const double lg = 16;
   static const double iconBadge = 20;
-  static const double tripCard = 20; // Active trip card (46:2964)
+  static const double tripCard = 20; // Active trip card (46:2964), Fund Tracker
+  static const double fundBox =
+      14; // Fund row inside the Fund Tracker (45:3054)
+  static const double optionIcon = 10; // midnight prompt option icons (49:5020)
   static const double xl = 24;
   static const double sheet = 28;
   static const double full = 999;
@@ -175,6 +178,20 @@ class AppSizes {
   static const double manualPriceWidth = 132;
   static const double manualPriceHeight = 36;
   static const double replaceThumb = 52;
+
+  // Smart Trip: Active trip (49:3879 … 49:5046)
+  static const double trackThumb = 48;
+  static const double trackField = 40;
+  static const double trackEditButton = 32;
+  static const double iconLockSm = 12;
+  static const double fundIconBox = 40;
+  static const double amountField = 56;
+  static const double dialogIcon = 56;
+  static const double iconDialog = 28;
+  static const double optionIcon = 36;
+  static const double chipIcon = 18;
+  static const double moveArrow = 12;
+  static const double fundDiffMaxWidth = 120;
 
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;

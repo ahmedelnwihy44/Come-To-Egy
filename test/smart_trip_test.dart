@@ -279,10 +279,7 @@ void main() {
     expect(find.text(AppStrings.yourPlan), findsOneWidget);
     expect(find.text(AppStrings.withinBudget), findsOneWidget);
     expect(find.text('EGP 46,850'), findsOneWidget);
-    expect(
-      find.text(AppStrings.leftInBudget('EGP 3,150')),
-      findsOneWidget,
-    );
+    expect(find.text(AppStrings.leftInBudget('EGP 3,150')), findsOneWidget);
   });
 
   testWidgets('Specific places: search, pick, then Generate my plan', (
@@ -311,7 +308,7 @@ void main() {
 
   group('PlanReviewProvider', () {
     test('over budget: replace, remove + undo, manual price', () async {
-      final repo = _fastRepo();
+      final repo = _fastRepo(fitToBudget: false);
       final provider = PlanReviewProvider(repo, await _makePlan(repo, 40000));
       await provider.load();
       var plan = provider.plan!;
@@ -356,6 +353,47 @@ void main() {
       expect(provider.plan!.unpricedCount, 1);
     });
 
+    test('the planner fits the plan to the budget', () async {
+      final repo = _fastRepo();
+      final provider = PlanReviewProvider(repo, await _makePlan(repo, 40000));
+      await provider.load();
+      final plan = provider.plan!;
+
+      // Abu Simbel (17,750) is swapped for the next cheaper Aswan place.
+      expect(plan.budgetStatus, PlanBudgetStatus.within);
+      expect(plan.expectedCostEgp, 46850 - 17750 + 550);
+      expect(plan.placeCount, 12);
+      expect(plan.days[4].places.single.name, 'Philae Temple');
+      expect(plan.days[4].places.single.startMinutes, 540);
+
+      // A budget that already covers the plan changes nothing.
+      final roomy = PlanReviewProvider(repo, await _makePlan(repo, 50000));
+      await roomy.load();
+      expect(roomy.plan!.expectedCostEgp, 46850);
+      expect(
+        roomy.plan!.places.map((p) => p.name),
+        contains('Abu Simbel Day Trip'),
+      );
+    });
+
+    test('a budget too small for any plan stays over budget', () async {
+      final repo = _fastRepo();
+      final provider = PlanReviewProvider(repo, await _makePlan(repo, 1000));
+      await provider.load();
+      final plan = provider.plan!;
+      expect(plan.budgetStatus, PlanBudgetStatus.over);
+      expect(plan.expectedCostEgp, lessThan(46850));
+      expect(plan.days.every((d) => d.places.isNotEmpty), isTrue);
+    });
+
+    test('open budget is not changed', () async {
+      final repo = _fastRepo();
+      final provider = PlanReviewProvider(repo, await _makePlan(repo, null));
+      await provider.load();
+      expect(provider.plan!.budgetStatus, PlanBudgetStatus.openBudget);
+      expect(provider.plan!.expectedCostEgp, 46850);
+    });
+
     test('specific places: no budget, places spread over the days', () async {
       final repo = _fastRepo();
       final id = await _makePlan(
@@ -392,7 +430,7 @@ void main() {
   testWidgets('Plan review over budget: replace a place from the sheet', (
     tester,
   ) async {
-    final repo = _fastRepo();
+    final repo = _fastRepo(fitToBudget: false);
     final id = (await tester.runAsync(() => _makePlan(repo, 40000)))!;
     await tester.pumpWidget(
       _app(
@@ -404,10 +442,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text(AppStrings.overBudget), findsOneWidget);
-    expect(
-      find.text(AppStrings.overYourBudget('EGP 6,850')),
-      findsOneWidget,
-    );
+    expect(find.text(AppStrings.overYourBudget('EGP 6,850')), findsOneWidget);
     expect(find.text(AppStrings.lowerTheCost), findsOneWidget);
     expect(find.text(AppStrings.unpricedNote(1, hasBudget: true)), findsOne);
     expect(find.text('Day 1 · Thu 12 Mar'), findsOneWidget);
@@ -496,8 +531,12 @@ void main() {
   });
 }
 
-MockTripsRepository _fastRepo() =>
-    MockTripsRepository(delay: Duration.zero, stepDelay: Duration.zero);
+/// [fitToBudget] false keeps plans over the budget (the fallback state).
+MockTripsRepository _fastRepo({bool fitToBudget = true}) => MockTripsRepository(
+  delay: Duration.zero,
+  stepDelay: Duration.zero,
+  fitPlansToBudget: fitToBudget,
+);
 
 /// Runs the mock AI planner and returns the new plan id.
 Future<String> _makePlan(

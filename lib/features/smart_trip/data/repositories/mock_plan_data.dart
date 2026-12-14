@@ -2,7 +2,8 @@ import '../../../../core/resources/images.dart';
 import '../models/create_trip_request.dart';
 import '../models/trip_plan.dart';
 
-/// Sample data for the mock AI planner (Plan review, Figma section 8).
+/// Sample data for the mock trip planner (Plan review, Figma section 8).
+/// The real plans come from the team's ML model behind the backend.
 /// Prices are tourist ticket prices in EGP; null = no price found.
 class MockPlanPlace {
   const MockPlanPlace(
@@ -273,8 +274,16 @@ List<MockPlanPlace> get searchablePlaces => [
     if (!replacementPool.any((r) => r.id == p.id)) p,
 ];
 
-/// Builds the plan the mock AI returns for [request].
-TripPlan buildMockPlan(String planId, CreateTripRequest request) {
+/// Builds the plan the mock planner returns for [request].
+///
+/// Like the real model, a plan with a set budget is fitted to cost at most
+/// that budget (see [_fitToBudget]). [fitToBudget] false skips that step, to
+/// show the Over budget fallback (Figma 47:3506).
+TripPlan buildMockPlan(
+  String planId,
+  CreateTripRequest request, {
+  bool fitToBudget = true,
+}) {
   final start = DateTime(
     request.startDate.year,
     request.startDate.month,
@@ -282,14 +291,17 @@ TripPlan buildMockPlan(String planId, CreateTripRequest request) {
   );
   DateTime dateOf(int i) => DateTime(start.year, start.month, start.day + i);
 
-  final List<PlanDay> days;
-  if (request.interestMode == InterestMode.specificPlaces) {
-    days = _specificDays(request, dateOf);
-  } else {
-    days = [
-      for (var i = 0; i < request.days; i++)
-        _templateDay(i, _dayTemplates[i % _dayTemplates.length], dateOf(i)),
-    ];
+  var days = request.interestMode == InterestMode.specificPlaces
+      ? _specificDays(request, dateOf)
+      : [
+          for (var i = 0; i < request.days; i++)
+            _templateDay(i, _dayTemplates[i % _dayTemplates.length], dateOf(i)),
+        ];
+  final budget = request.budgetEgp;
+  if (fitToBudget &&
+      budget != null &&
+      request.interestMode != InterestMode.specificPlaces) {
+    days = _fitToBudget(days, budget);
   }
   return TripPlan(
     id: planId,
@@ -301,6 +313,83 @@ TripPlan buildMockPlan(String planId, CreateTripRequest request) {
     days: days,
   );
 }
+
+/// Lowers the cost until it is at most [budget]: the most expensive priced
+/// place is swapped for the next cheaper place in the same area that isn't
+/// in the plan yet, or dropped when there is none (a day keeps at least one
+/// place). Unpriced places don't count, like on Plan review. If nothing
+/// more can be changed the plan stays over budget (budget too small).
+List<PlanDay> _fitToBudget(List<PlanDay> days, int budget) {
+  var result = days;
+  final fixed = <String>{};
+  int cost() => result.fold(0, (sum, d) => sum + d.totalEgp);
+
+  while (cost() > budget) {
+    PlanPlace? top;
+    var topDay = 0;
+    for (var i = 0; i < result.length; i++) {
+      for (final p in result[i].places) {
+        final price = p.priceEgp ?? 0;
+        if (price > 0 &&
+            !fixed.contains(p.id) &&
+            price > (top?.priceEgp ?? 0)) {
+          top = p;
+          topDay = i;
+        }
+      }
+    }
+    if (top == null) break;
+    final target = top;
+    final topPrice = target.priceEgp!;
+
+    final day = result[topDay];
+    final region = _regionOf(_allPlaces[target.placeId]?.city ?? day.city);
+    final used = {for (final p in result.expand((d) => d.places)) p.placeId};
+    final cheaper =
+        _allPlaces.values
+            .where(
+              (p) =>
+                  !used.contains(p.id) &&
+                  p.priceEgp != null &&
+                  p.priceEgp! < topPrice &&
+                  _regionOf(p.city) == region,
+            )
+            .toList()
+          ..sort((a, b) => b.priceEgp!.compareTo(a.priceEgp!));
+
+    final List<PlanPlace> places;
+    if (cheaper.isNotEmpty) {
+      // A lone day trip (e.g. Abu Simbel at 05:00) becomes a 9:00 visit.
+      final start = day.places.length == 1 ? 540 : target.startMinutes;
+      final swap = _planPlace(target.id, cheaper.first, start);
+      places = [for (final p in day.places) p.id == target.id ? swap : p];
+    } else if (day.places.length > 1) {
+      places = [
+        for (final p in day.places)
+          if (p.id != target.id) p,
+      ];
+    } else {
+      fixed.add(target.id);
+      continue;
+    }
+    result = [
+      for (var i = 0; i < result.length; i++)
+        i == topDay ? result[i].withPlaces(places) : result[i],
+    ];
+  }
+  return result;
+}
+
+/// Every place the mock planner knows, by id.
+final Map<String, MockPlanPlace> _allPlaces = {
+  for (final p in searchablePlaces) p.id: p,
+};
+
+/// Giza and Old Cairo count as Cairo when looking for a cheaper place.
+String _regionOf(String city) => switch (city) {
+  'Giza' || 'Old Cairo' => 'Cairo',
+  _ => city,
+};
 
 PlanDay _templateDay(int index, List<_Stop> stops, DateTime date) => PlanDay(
   dayNumber: index + 1,

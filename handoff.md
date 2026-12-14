@@ -22,10 +22,15 @@ Wizard → Building your trip… → **Your plan** → Save plan.
   - New methods on `TripsRepository`: `getPlan`, `getReplacementSuggestions`, `searchReplacementPlaces` and `savePlan`.
   - The mock builds the plan while it is being generated, so the counts on "Building your trip…" match the plan.
   - A 5-day plan has 12 places, one without a price, and costs EGP 46,850, as in Figma.
-- **Budget status is worked out, not stored.**
-  - Over budget means the expected cost is above the budget.
-  - A 1000 USD budget (EGP 50,000) gives "Within budget".
-  - 800 USD (EGP 40,000) gives "Over budget".
+- **The plan is made by the team's own ML model** (behind the backend), not Gemini. Gemini is only for Scan.
+- **The planner fits the plan to the budget**: expected cost ≤ budget.
+  - The mock copies this (`_fitToBudget` in `mock_plan_data.dart`): it swaps the most expensive place for the next cheaper one in the same area, or drops it, until the plan fits.
+  - EGP 50,000 keeps the Figma plan (EGP 46,850). EGP 40,000 swaps Abu Simbel for Philae (EGP 29,650).
+- **Over budget stays as a fallback** (Figma `47:3506`). It shows when:
+  - the user replaces a place with a pricier one or types a manual price;
+  - the budget is too small for any plan (e.g. EGP 1,000).
+  - To see it with the mock, use `MockTripsRepository(fitPlansToBudget: false)` with a budget under EGP 46,850.
+- **Budget status is worked out, not stored**: over budget means the expected cost is above the budget.
 - **Open budget** (no budget set in the wizard) shows an "Open budget" badge and the cost only. There's no Figma frame for this.
 - **Day tabs:** the selected day shows its places. Below them, the *next* day is shown collapsed, as in Figma; tapping it opens that day.
 - **Replace a place / Remove a place** (on the "Lower the cost" card) act on the most expensive place in the plan.

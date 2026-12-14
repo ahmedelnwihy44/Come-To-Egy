@@ -11,12 +11,15 @@ import 'trips_repository.dart';
 /// Fake Smart Trip API with network-like delays, built around "today" so the
 /// active trip is always on day 2 (sample data from Figma 46:2941).
 /// [failNextRequests] makes the next N calls fail with a network error.
+/// [fitPlansToBudget] false returns plans as built, even over the budget,
+/// to show the Over budget fallback.
 /// Every response is round-tripped through JSON like a real one.
 class MockTripsRepository implements TripsRepository {
   MockTripsRepository({
     this.delay = const Duration(milliseconds: 700),
     this.stepDelay = const Duration(milliseconds: 1100),
     this.failNextRequests = 0,
+    this.fitPlansToBudget = true,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
@@ -25,6 +28,9 @@ class MockTripsRepository implements TripsRepository {
   /// Time each AI step takes on "Building your trip…".
   final Duration stepDelay;
   int failNextRequests;
+
+  /// Whether generated plans are fitted to the budget, like the real model.
+  final bool fitPlansToBudget;
   final DateTime Function() _clock;
 
   int _planCounter = 0;
@@ -123,7 +129,7 @@ class MockTripsRepository implements TripsRepository {
     // Round-trip the request like a real POST body.
     request.toJson();
     final planId = 'plan_${++_planCounter}';
-    final plan = buildMockPlan(planId, request);
+    final plan = buildMockPlan(planId, request, fitToBudget: fitPlansToBudget);
     final placeCount = plan.placeCount;
     final pricedCount = plan.places.where((p) => !p.isUnavailable).length;
 

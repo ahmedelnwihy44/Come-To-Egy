@@ -22,12 +22,14 @@ import '../../features/smart_trip/data/repositories/trips_repository.dart';
 import '../../features/smart_trip/presentation/screens/create_trip_screen.dart';
 import '../../features/smart_trip/presentation/screens/generating_plan_screen.dart';
 import '../../features/smart_trip/presentation/screens/my_trips_screen.dart';
+import '../../features/smart_trip/presentation/screens/plan_review_screen.dart';
 import '../../features/smart_trip/presentation/smart_trip_navigation.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/category_details_provider.dart';
 import '../../providers/create_trip_provider.dart';
 import '../../providers/plan_generation_provider.dart';
 import '../../providers/place_details_provider.dart';
+import '../../providers/plan_review_provider.dart';
 import '../../providers/search_provider.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
@@ -220,7 +222,17 @@ class RoutesManager {
           ),
         );
       case planReview:
-        return _placeholder(settings, 'Plan review');
+        final args = settings.arguments as PlanReviewArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => PlanReviewProvider(
+              context.read<TripsRepository>(),
+              args.planId,
+            )..load(),
+            child: const PlanReviewScreen(),
+          ),
+        );
       case activeTrip:
         return _placeholder(settings, 'Active trip');
       case editTrip:

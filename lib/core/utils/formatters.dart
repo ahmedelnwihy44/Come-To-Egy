@@ -95,6 +95,25 @@ class Formatters {
     return '$hour:$minute ${d.hour < 12 ? 'AM' : 'PM'}';
   }
 
+  /// Day title date: "Thu 12 Mar".
+  static String weekdayDayMonth(DateTime d) =>
+      '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+
+  /// Plan times from minutes after midnight: 540 → "09:00".
+  static String time24(int minutes) {
+    final h = (minutes ~/ 60) % 24;
+    final m = minutes % 60;
+    return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
+  }
+
+  /// Short durations: 180 → "3h", 90 → "1h 30m", 45 → "45m".
+  static String duration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    if (h == 0) return '${m}m';
+    return m == 0 ? '${h}h' : '${h}h ${m}m';
+  }
+
   /// Exchange rate with two decimals: "50.00".
   static String rate(double value) => value.toStringAsFixed(2);
 

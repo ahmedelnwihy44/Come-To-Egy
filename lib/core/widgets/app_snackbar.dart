@@ -5,8 +5,15 @@ import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
 
 /// Floating message (bg/inverse, radius md) for confirmations and errors that
-/// don't belong to a single field (e.g. offline).
-void showAppSnackBar(BuildContext context, String message, {String? title}) {
+/// don't belong to a single field (e.g. offline). [actionLabel] adds a
+/// text action such as Undo.
+void showAppSnackBar(
+  BuildContext context,
+  String message, {
+  String? title,
+  String? actionLabel,
+  VoidCallback? onAction,
+}) {
   final messenger = ScaffoldMessenger.of(context);
   messenger.hideCurrentSnackBar();
   messenger.showSnackBar(
@@ -17,6 +24,14 @@ void showAppSnackBar(BuildContext context, String message, {String? title}) {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
+      action: actionLabel == null
+          ? null
+          : SnackBarAction(
+              label: actionLabel,
+              // bg/inverse is the dark surface, so use the dark text/brand.
+              textColor: AppColors.darkTextBrand,
+              onPressed: onAction ?? () {},
+            ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

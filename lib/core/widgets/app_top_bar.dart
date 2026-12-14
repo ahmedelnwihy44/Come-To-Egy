@@ -8,11 +8,13 @@ import 'app_icon.dart';
 
 /// Top Bar, Default (Figma 6:134): 64 dp, back Icon Button on the start side,
 /// centred Heading/20 SemiBold title. The back arrow flips in Arabic.
+/// [action] fills the end slot (e.g. the "more" Icon Button on Plan review).
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
-  const AppTopBar({super.key, required this.title, this.onBack});
+  const AppTopBar({super.key, required this.title, this.onBack, this.action});
 
   final String title;
   final VoidCallback? onBack;
+  final Widget? action;
 
   @override
   Size get preferredSize => const Size.fromHeight(AppSizes.topBar);
@@ -45,8 +47,9 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
               ),
-              // Invisible slot keeps the title centred (Figma: opacity 0).
-              const SizedBox(width: AppSizes.iconButton),
+              // Without an action an empty slot keeps the title centred
+              // (Figma: opacity 0).
+              action ?? const SizedBox(width: AppSizes.iconButton),
             ],
           ),
         ),

@@ -4,7 +4,7 @@ import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
 
-enum AppBadgeType { accent, neutral, success, brand }
+enum AppBadgeType { accent, neutral, success, error, brand }
 
 /// Badge: small status pill, Caption/12 SemiBold, px 8 py 2
 /// ("Pharaonic · Landmark", "4th Dynasty", "Open now", "Next door").
@@ -32,6 +32,10 @@ class AppBadge extends StatelessWidget {
       AppBadgeType.success => (
         AppColors.lightBgSuccessSubtle,
         AppColors.lightTextSuccess,
+      ),
+      AppBadgeType.error => (
+        AppColors.lightBgErrorSubtle,
+        AppColors.lightTextError,
       ),
       AppBadgeType.brand => (
         AppColors.lightBgBrand,

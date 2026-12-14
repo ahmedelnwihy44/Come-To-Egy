@@ -392,4 +392,88 @@ class AppStrings {
   static const String addedUpCost = 'Added up the expected cost';
   static const String cancel = 'Cancel';
   static const String generateErrorTitle = 'Couldn’t build your trip';
+
+  // Smart Trip: Plan review (47:3278, 47:3506, 47:3751)
+  static const String yourPlan = 'Your plan';
+  static const String moreOptions = 'More options';
+  static String placesYouPicked(int count) => count == 1
+      ? '1 place you picked'
+      : '$count places you picked';
+  static const String withinBudget = 'Within budget';
+  static const String overBudget = 'Over budget';
+  static const String noBudget = 'No budget';
+  static const String openBudgetBadge = 'Open budget';
+  static const String expectedCost = 'Expected cost';
+  static const String totalCostOfPlaces = 'Total cost of your places';
+  static String leftInBudget(String amount) => '$amount left in your budget';
+  static String overYourBudget(String amount) => '$amount over your budget';
+  static String unpricedNote(int count, {required bool hasBudget}) {
+    final where = hasBudget ? 'your budget' : 'your total';
+    return count == 1
+        ? '1 place has no price, so it isn’t counted in $where. Review it before you save the plan.'
+        : '$count places have no price, so they aren’t counted in $where. Review them before you save the plan.';
+  }
+
+  static const String lowerTheCost = 'Lower the cost';
+  static const String lowerTheCostBody =
+      'Replace an expensive place with a cheaper AI suggestion, or remove a place you don’t need.';
+  static const String happyWithTotal = 'Happy with this total?';
+  static const String happyWithTotalBody =
+      'If it’s too much, replace an expensive place or remove one to bring the total down.';
+  static const String replaceAPlace = 'Replace a place';
+  static const String removeAPlace = 'Remove a place';
+  static String dayTab(int day) => 'Day $day';
+  static String dayTitle(int day, String date) => 'Day $day · $date';
+  static String dayCityLine(String city, String detail) =>
+      city.isEmpty ? detail : '$city · $detail';
+  static const String dayTotal = 'Day total';
+  static const String noPlacesThisDay = 'No places on this day yet.';
+  static const String expected = 'Expected';
+  static const String unavailable = 'Unavailable';
+  static const String notInBudget = 'Not in budget';
+  static const String unavailableBody =
+      'We couldn’t find a price for this place, so it isn’t counted in your budget. Add it yourself if you know it.';
+  static const String enterPriceManually = 'Enter price manually';
+  static const String amount = 'Amount';
+  static const String egpCode = 'EGP';
+  static const String replace = 'Replace';
+  static const String remove = 'Remove';
+  static String mostExpensivePlace(String name) =>
+      '$name is the most expensive place in your plan';
+  static const String savePlan = 'Save plan';
+  static const String savePlanAnyway = 'Save plan anyway';
+  static const String planSaved = 'Plan saved';
+  static String planSavedBody(String name) => '$name is in My trips.';
+  static String placeRemoved(String name) => '$name removed from your plan';
+  static const String undo = 'Undo';
+  static const String savePlanError =
+      'Couldn’t save your plan. Please try again.';
+
+  // Smart Trip: Replace place sheet (47:3909, 115:9648)
+  static String replacePlaceTitle(String name) => 'Replace $name';
+  static String replaceBodyPriced(String price, String partOfDay) =>
+      'It costs $price. Pick a cheaper place suggested by AI for the same $partOfDay.';
+  static String replaceBodyUnpriced(String partOfDay) =>
+      'Pick another place suggested by AI for the same $partOfDay.';
+  static const String morning = 'morning';
+  static const String afternoon = 'afternoon';
+  static const String evening = 'evening';
+  static const String searchYourself = 'Or search for a place yourself';
+  static const String searchAnyPlaceHint =
+      'Search any place, e.g. Khan el-Khalili';
+  static const String aiSuggestions = 'AI suggestions';
+  static String resultsFor(int count, String query) => count == 1
+      ? '1 result for “$query”'
+      : '$count results for “$query”';
+  static String noResultsFor(String query) => 'No places found for “$query”';
+  static const String noSuggestions =
+      'No cheaper places found. Try searching for one.';
+  static const String suggestionsError = 'Couldn’t load suggestions.';
+  static String saves(String amount) => 'Saves $amount';
+  static String costsMore(String amount) => '$amount more';
+  static String newCostWithin(String amount) =>
+      'New expected cost: $amount · within your budget';
+  static String newCostOver(String amount, String over) =>
+      'New expected cost: $amount · still $over over your budget';
+  static String newTotal(String amount) => 'New total: $amount';
 }

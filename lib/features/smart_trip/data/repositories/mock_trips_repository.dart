@@ -4,6 +4,8 @@ import '../models/exchange_rates.dart';
 import '../models/plan_generation.dart';
 import '../models/ticket_category.dart';
 import '../models/trip_model.dart';
+import '../models/trip_plan.dart';
+import 'mock_plan_data.dart';
 import 'trips_repository.dart';
 
 /// Fake Smart Trip API with network-like delays, built around "today" so the
@@ -26,6 +28,12 @@ class MockTripsRepository implements TripsRepository {
   final DateTime Function() _clock;
 
   int _planCounter = 0;
+
+  /// Plans made by [generatePlan], by id.
+  final Map<String, TripPlan> _plans = {};
+
+  /// Trips created with [savePlan], shown after the active trip.
+  final List<TripModel> _savedTrips = [];
 
   Future<void> _request(Duration wait) async {
     await Future<void>.delayed(wait);
@@ -88,6 +96,7 @@ class MockTripsRepository implements TripsRepository {
         memoriesCount: 18,
       ),
     ];
+    trips.insertAll(1, _savedTrips);
     return trips.map((t) => TripModel.fromJson(t.toJson())).toList();
   }
 
@@ -113,10 +122,10 @@ class MockTripsRepository implements TripsRepository {
   Stream<PlanGenerationUpdate> generatePlan(CreateTripRequest request) async* {
     // Round-trip the request like a real POST body.
     request.toJson();
-    final placeCount = request.interestMode == InterestMode.specificPlaces
-        ? request.placeIds.length
-        : (request.days * 2 + 2).clamp(3, 20);
-    final pricedCount = placeCount > 1 ? placeCount - 1 : placeCount;
+    final planId = 'plan_${++_planCounter}';
+    final plan = buildMockPlan(planId, request);
+    final placeCount = plan.placeCount;
+    final pricedCount = plan.places.where((p) => !p.isUnavailable).length;
 
     PlanGenerationUpdate send(PlanGenerationUpdate u) =>
         PlanGenerationUpdate.fromJson(u.toJson());
@@ -140,14 +149,86 @@ class MockTripsRepository implements TripsRepository {
       ),
     );
     await _request(stepDelay);
-    _planCounter++;
+    _plans[planId] = plan;
     yield send(
       PlanGenerationUpdate(
         completedSteps: GenerationStep.values.length,
         placeCount: placeCount,
         pricedCount: pricedCount,
-        planId: 'plan_$_planCounter',
+        planId: planId,
       ),
     );
+  }
+
+  TripPlan _plan(String planId) {
+    final plan = _plans[planId];
+    if (plan == null) throw const TripsException(TripsErrorKind.server);
+    return plan;
+  }
+
+  @override
+  Future<TripPlan> getPlan(String planId) async {
+    await _request(delay);
+    return TripPlan.fromJson(_plan(planId).toJson());
+  }
+
+  @override
+  Future<List<ReplacementOption>> getReplacementSuggestions(
+    String planId,
+    String planPlaceId,
+  ) async {
+    await _request(delay);
+    final plan = _plan(planId);
+    final inPlan = plan.places.map((p) => p.placeId).toSet();
+    PlanPlace? current;
+    for (final p in plan.places) {
+      if (p.id == planPlaceId) current = p;
+    }
+    final cost = current?.costEgp;
+    return replacementPool
+        .where((p) => !inPlan.contains(p.id))
+        .where((p) => cost == null || (p.priceEgp ?? 0) < cost)
+        .take(3)
+        .map((p) => ReplacementOption.fromJson(p.toOption().toJson()))
+        .toList();
+  }
+
+  @override
+  Future<List<ReplacementOption>> searchReplacementPlaces(
+    String planId,
+    String query,
+  ) async {
+    await _request(delay);
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    final inPlan = _plan(planId).places.map((p) => p.placeId).toSet();
+    return searchablePlaces
+        .where((p) => !inPlan.contains(p.id))
+        .where((p) => p.name.toLowerCase().contains(q))
+        .map((p) => ReplacementOption.fromJson(p.toOption().toJson()))
+        .toList();
+  }
+
+  @override
+  Future<String> savePlan(TripPlan plan) async {
+    await _request(delay);
+    final saved = TripPlan.fromJson(plan.toJson());
+    _plans[saved.id] = saved;
+    final tripId = 'trip_${saved.id}';
+    _savedTrips.removeWhere((t) => t.id == tripId);
+    _savedTrips.add(
+      TripModel(
+        id: tripId,
+        name: saved.name,
+        startDate: saved.startDate,
+        days: saved.days.length,
+        ticketCategory: saved.ticketCategory,
+        status: TripStatus.upcoming,
+        coverUrl: saved.places.isEmpty ? null : saved.places.first.imageUrl,
+        placeCount: saved.placeCount,
+        budgetEgp: saved.budgetEgp,
+      ),
+    );
+    return tripId;
   }
 }

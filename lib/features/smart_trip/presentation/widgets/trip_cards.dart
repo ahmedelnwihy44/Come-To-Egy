@@ -393,36 +393,58 @@ class MemoriesRow extends StatelessWidget {
   }
 }
 
+/// Colour of a [TripNote]: neutral bg/subtle (46:3048), brand (46:3472),
+/// warning (47:3328 unpriced places) or success (47:4017 new cost).
+enum TripNoteTone { neutral, brand, warning, success }
+
 /// Info note (46:3048, 46:3564): icon + Caption/12 on a tinted box.
-/// [brand] = brand-subtle with brand text (46:3472), else bg/subtle.
 class TripNote extends StatelessWidget {
   const TripNote({
     super.key,
     required this.text,
     this.icon = AppIcons.info,
-    this.brand = false,
+    this.tone = TripNoteTone.neutral,
   });
 
   final String text;
   final String icon;
-  final bool brand;
+  final TripNoteTone tone;
 
   @override
   Widget build(BuildContext context) {
-    final color = brand
-        ? AppColors.lightTextBrand
-        : AppColors.lightTextSecondary;
+    final (background, color, iconColor) = switch (tone) {
+      TripNoteTone.neutral => (
+        AppColors.lightBgSubtle,
+        AppColors.lightTextSecondary,
+        AppColors.lightTextSecondary,
+      ),
+      TripNoteTone.brand => (
+        AppColors.lightBgBrandSubtle,
+        AppColors.lightTextBrand,
+        AppColors.lightTextBrand,
+      ),
+      TripNoteTone.warning => (
+        AppColors.lightBgWarningSubtle,
+        AppColors.lightTextWarning,
+        AppColors.lightIconWarning,
+      ),
+      TripNoteTone.success => (
+        AppColors.lightBgSuccessSubtle,
+        AppColors.lightTextSuccess,
+        AppColors.lightIconSuccess,
+      ),
+    };
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s12),
       decoration: BoxDecoration(
-        color: brand ? AppColors.lightBgBrandSubtle : AppColors.lightBgSubtle,
+        color: background,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.s10,
         children: [
-          AppIcon(icon, size: AppSizes.iconSave, color: color),
+          AppIcon(icon, size: AppSizes.iconSave, color: iconColor),
           Expanded(
             child: Text(
               text,

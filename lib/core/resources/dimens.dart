@@ -169,6 +169,13 @@ class AppSizes {
   static const double generatingCore = 80;
   static const double iconGenerating = 40;
 
+  // Smart Trip: Plan review (47:3278) and Replace sheet (47:3909)
+  static const double planThumb = 56;
+  static const double planBar = 8;
+  static const double manualPriceWidth = 132;
+  static const double manualPriceHeight = 36;
+  static const double replaceThumb = 52;
+
   // Loading skeleton text lines
   static const double skeletonTextShort = 160;
   static const double skeletonTextLong = 200;

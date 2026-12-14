@@ -83,7 +83,7 @@ class _InterestsStepState extends State<InterestsStep> {
           const TripNote(
             text: AppStrings.noBudgetStepNote,
             icon: AppIcons.wallet,
-            brand: true,
+            tone: TripNoteTone.brand,
           ),
       ],
     );

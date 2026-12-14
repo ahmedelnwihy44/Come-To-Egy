@@ -95,6 +95,9 @@ class AppIcons {
   static const String minus = 'assets/svg/icons/minus.svg';
   static const String plus = 'assets/svg/icons/plus.svg';
   static const String circleCheck = 'assets/svg/icons/circle_check.svg';
+  static const String trash = 'assets/svg/icons/trash.svg';
+  static const String moreVertical = 'assets/svg/icons/more_vertical.svg';
+  static const String triangleAlert = 'assets/svg/icons/triangle_alert.svg';
 
   // Brand marks: keep original colours.
   static const String google = 'assets/svg/icons/google.svg';

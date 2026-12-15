@@ -79,6 +79,7 @@ class AppIcons {
   static const String arrowRight = 'assets/svg/icons/arrow_right.svg';
   static const String bell = 'assets/svg/icons/bell.svg';
   static const String bookmark = 'assets/svg/icons/bookmark.svg';
+  static const String bookmarkFilled = 'assets/svg/icons/bookmark_filled.svg';
   static const String chevronRight = 'assets/svg/icons/chevron_right.svg';
   static const String clock = 'assets/svg/icons/clock.svg';
   static const String externalLink = 'assets/svg/icons/external_link.svg';
@@ -150,6 +151,11 @@ class AppIcons {
 
   // Hotels (section 12)
   static const String utensils = 'assets/svg/icons/utensils.svg';
+  static const String route = 'assets/svg/icons/route.svg';
+  static const String scrollText = 'assets/svg/icons/scroll_text.svg';
+  static const String logOut = 'assets/svg/icons/log_out.svg';
+  static const String camera = 'assets/svg/icons/camera.svg';
+  static const String phone = 'assets/svg/icons/phone.svg';
   static const String creditCard = 'assets/svg/icons/credit_card.svg';
   static const String images = 'assets/svg/icons/images.svg';
 

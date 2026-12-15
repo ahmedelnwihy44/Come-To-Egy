@@ -127,6 +127,8 @@ class AppColors {
   static const Color lightBorderStrong = neutral300;
   static const Color lightBorderFocus = turquoise600;
   static const Color lightBorderError = red600;
+  static const Color lightBorderAccent =
+      sand200; // My Discoveries summary card (88:7577)
 
   // Icons
   static const Color lightIconPrimary = neutral900;

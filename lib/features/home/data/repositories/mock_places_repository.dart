@@ -19,7 +19,9 @@ class MockPlacesRepository implements PlacesRepository {
     this.delay = const Duration(milliseconds: 700),
     this.failNextRequests = 0,
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+    Set<String> savedIds = const {},
+  }) : _clock = clock ?? DateTime.now,
+       _savedIds = {...savedIds};
 
   static const int topRatedCount = 5;
   static const int mostSearchedCount = 5;
@@ -30,7 +32,7 @@ class MockPlacesRepository implements PlacesRepository {
   int failNextRequests;
   final DateTime Function() _clock;
 
-  final Set<String> _savedIds = {};
+  final Set<String> _savedIds;
   final Set<String> _readNotificationIds = {};
   List<NotificationModel>? _notifications;
 

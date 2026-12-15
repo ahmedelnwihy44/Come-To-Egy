@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'config/theme_manager.dart';
@@ -14,7 +15,11 @@ import 'features/home/data/repositories/mock_places_repository.dart';
 import 'features/home/data/repositories/places_repository.dart';
 import 'features/hotels/data/repositories/hotels_repository.dart';
 import 'features/hotels/data/repositories/mock_hotels_repository.dart';
+import 'features/interests/data/repositories/interests_repository.dart';
 import 'features/interests/data/repositories/mock_interests_repository.dart';
+import 'features/profile/data/repositories/mock_profile_data.dart';
+import 'features/profile/data/repositories/mock_profile_repository.dart';
+import 'features/profile/data/repositories/profile_repository.dart';
 import 'features/scan/data/repositories/mock_scan_repository.dart';
 import 'features/scan/data/repositories/scan_repository.dart';
 import 'features/smart_trip/data/repositories/mock_trips_repository.dart';
@@ -27,6 +32,7 @@ import 'providers/interests_provider.dart';
 import 'providers/main_nav_provider.dart';
 import 'providers/my_trips_provider.dart';
 import 'providers/notifications_provider.dart';
+import 'providers/profile_provider.dart';
 import 'providers/saved_places_provider.dart';
 
 void main() {
@@ -44,12 +50,16 @@ class ComeToEgyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => AuthProvider(MockAuthRepository()),
         ),
+        Provider<InterestsRepository>(create: (_) => MockInterestsRepository()),
         ChangeNotifierProvider(
-          create: (_) => InterestsProvider(MockInterestsRepository()),
+          create: (c) => InterestsProvider(c.read<InterestsRepository>()),
         ),
         // One places repository for Home, Search, Categories, Place details
         // and Notifications. Route-scoped providers read it from here too.
-        Provider<PlacesRepository>(create: (_) => MockPlacesRepository()),
+        Provider<PlacesRepository>(
+          create: (_) =>
+              MockPlacesRepository(savedIds: MockProfileData.savedIds),
+        ),
         ChangeNotifierProvider(create: (_) => MainNavProvider()),
         ChangeNotifierProvider(
           create: (c) => HomeProvider(c.read<PlacesRepository>()),
@@ -89,17 +99,30 @@ class ComeToEgyApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (c) => HotelsListProvider(c.read<HotelsRepository>()),
         ),
+        // Profile: account, settings, my reviews, discoveries, help centre.
+        Provider<ProfileRepository>(create: (_) => MockProfileRepository()),
+        ChangeNotifierProvider(
+          create: (c) => ProfileProvider(c.read<ProfileRepository>()),
+        ),
         Provider<ScanRepository>(
           create: (c) =>
               MockScanRepository(recognizer: c.read<LandmarkRecognizer>()),
         ),
       ],
-      child: MaterialApp(
-        title: 'ComeToEgy',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeManager.light,
-        initialRoute: RoutesManager.splash,
-        onGenerateRoute: RoutesManager.onGenerateRoute,
+      // Profile › Language switches the locale; Arabic lays the app out
+      // right to left. UI strings move to ARB files later (CLAUDE.md §7).
+      child: Selector<ProfileProvider, Locale>(
+        selector: (_, p) => p.locale,
+        builder: (context, locale, _) => MaterialApp(
+          title: 'ComeToEgy',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeManager.light,
+          locale: locale,
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          initialRoute: RoutesManager.splash,
+          onGenerateRoute: RoutesManager.onGenerateRoute,
+        ),
       ),
     );
   }

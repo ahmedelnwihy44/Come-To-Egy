@@ -1,41 +1,65 @@
-# Handoff: Hotels, section 12
+# Handoff: Profile, section 13
 
 ## Current task
-Section 12, **Hotels**, on branch `hotels` (made from `developmenet` at `9921afa`, which has sections 1 to 11 and 14). Nothing is committed for section 12 yet. Nothing is pushed; the repo has no remote.
+Section 13, **Profile** (first Figma version only: 12 frames), on branch `profile`. The branch was made from `developmenet` at `c63d363`, which has sections 1 to 12 and 14. Nothing for section 13 is committed yet. Nothing is pushed (the repo has no remote).
 
 Frames:
-- List `82:6389`, Search `95:7997`, Filters sheet `95:8162`;
-- Hotel details `83:6546`;
-- Write a review `85:6694`, Review posted `85:6865`;
-- Booking.com `86:6823` (external page, opened in the browser).
+- Profile `87:6854`, Edit profile `88:7041`, Saved `88:7142`, My reviews `88:7304`;
+- My interests `88:7485`, My Discoveries `88:7577`;
+- Notification settings `89:7600`, Change password `89:7713`, Privacy `89:7798`, Help center `89:7918`;
+- Delete account `98:8379` (centered dialog), Log out `98:8519` (bottom sheet).
 
-## Status: section 12 built, not committed
-- All frames are built. The Hotels tab has its own navigator; details, write review and review posted open above the bottom nav.
-- `flutter analyze` is clean. All 136 tests pass; 10 are new in `test/hotels_test.dart`:
-  - repository: city, search words, sheet filters and sort; recent searches; a posted review counts in the rating; unknown hotel;
-  - providers: live count in the filters sheet; details error + retry, review filters, Helpful; write review rules and the 10-photo limit;
-  - screens: list + city chips + filters sheet; search → list → clear; details → write a review → posted → back to the hotel.
-- `test/main_screen_test.dart` now expects the Hotels list instead of the placeholder.
-- Checked in a web preview at 375x812 against Figma: list, filters sheet, search, details (all sections), write a review, review posted.
+Later Figma edits and the Arabic-version frames were left out, as asked. They are for a later pass.
+
+## Status: section 13 built, not committed
+- All 12 frames are built. The Profile tab now has its own navigator (root route `RoutesManager.profile`).
+  - Saved and Memories open inside the tab, so the bottom nav stays visible.
+  - The other pages open above the nav.
+- Data comes from `MockProfileRepository` / `MockProfileData` behind `ProfileRepository`. State lives in `providers/profile_provider.dart`.
+- New shared widgets: `AppToggle` (`core/widgets/app_toggle.dart`) and `AppButtonType.danger` (red button).
+- New icons: route, scroll-text, log-out, camera, phone, bookmark-filled.
+- Language switch: EN | عربي sets `MaterialApp.locale`, and the `flutter_localizations` delegates are added. Arabic flips the whole app to RTL, but texts stay English until ARB files exist.
+- `flutter analyze` is clean. All 153 tests pass; 17 are new in `test/profile_test.dart`:
+  - providers: profile, edit profile, my reviews, interests, discoveries, settings, change password, help;
+  - screens: Profile tab, My reviews delete + Undo, Notification toggle, Delete account (type DELETE), Log out → Log in.
+- `test/main_screen_test.dart` now expects the real Profile tab.
+- Checked every frame in a web preview at 375x812 against Figma, plus RTL.
 
 ## Flow
-- List: the search bar opens Search. A popular city chosen there selects its city chip; other text becomes the list query, shown in the bar with a clear (x) button.
-- The filter button and the "Recommended" sort link both open the Filters sheet (sort lives in the sheet). The sheet counts results live; Reset keeps the city chip.
-- Details: address → Google Maps; nearby landmark → Place details; heart saves the hotel in Saved; "Book on Booking.com" → booking.com search for the hotel name and city.
-- Write a review → Post → Review posted (replaces the form). "Back to hotel" reloads details with the new review first; "See my reviews" opens the My reviews route (placeholder until section 13).
-
-## Decisions (section 12)
-- "See all N" amenities and "See all" reviews expand in place, with "Show less".
-- "N hotels found" is the real number of results.
-- Rating words: 4.5+ Excellent, 4+ Very good, 3.5+ Good, 2.5+ Fair, else Poor. Review stars: 1 Poor … 5 Excellent.
-- A review needs overall stars, "You travelled as", a title (80 max) and text (500 max). Detail ratings and photos (10 max) are optional.
-- Reused: `DashedBorderPainter` (now public, with a colour), `FiltersTitleRow` and `FilterChipGroup` from the Home filters sheet.
+- Profile menu:
+  - My Trips → Smart Trip tab.
+  - Memories / Saved → inside the tab.
+  - My reviews, My interests, Notifications, Change password, Privacy, Help → full pages.
+  - Delete account → dialog. Logout → sheet. Both go to Log in and reset the tab to Home.
+- Edit profile:
+  - Change photo → gallery.
+  - Country → country picker; Date of birth → date picker.
+  - Name and email are validated on Save. Save updates the Profile header.
+- Saved:
+  - Places / Hotels tabs, city chips.
+  - The bookmark removes the item, with Undo. A card opens Place / Hotel details.
+- My reviews:
+  - Totals, then All / Landmarks / Hotels.
+  - Delete removes the review, with Undo. The ⋮ menu offers Open place/hotel, Edit and Delete.
+  - Tapping a photo opens the viewer.
+- My interests: same tiles as onboarding, minimum 3. "Save interests" saves and goes back.
+- My Discoveries:
+  - Sort Newest / By place / By city.
+  - A tile opens the photo viewer. "Scan a new place" opens the camera.
+- Change password:
+  - Live rules (8 chars, number, symbol).
+  - A wrong current password shows an error under that field.
+  - "Forgot your current password?" opens Forgot password.
+- Help: search filters the FAQs, and one answer is open at a time. Email → mailto, hotline → tel:126.
 
 ## What's left
-- Still a placeholder: section 13 Profile (My reviews, Saved hotels tab).
-- **Questions for the designer (section 12):**
-  - The list has no sort UI of its own; is opening the Filters sheet right?
-  - The Booking.com link has no dates or guests, because the app has no date picker. Add one?
-  - States with no frame: list loading / empty / error, no reviews, no reviews in a filter, post failed.
-- **Real API:** replace `MockHotelsRepository` (hotels, details, recent searches, recently viewed, reviews with photo upload, helpful votes).
-- **Localization:** strings are still in `AppStrings` (English only). They should move to ARB files for Arabic/RTL.
+- **Questions for the designer (section 13):**
+  - Pages with no frame, still placeholders: About ComeToEgy, Terms & Policies, Terms of use, Privacy policy.
+  - My reviews "Edit": there is no edit-review frame, so it shows "Coming soon". Reuse the Write a review screen?
+  - "Download my data" and the Discoveries share button: there is no frame, so they show "Coming soon".
+  - The Profile frame shows "Ali mohamed"; the other frames use Sara Ahmed. The app uses Sara Ahmed.
+  - States with no frame: loading / empty / error for Saved, My reviews and My Discoveries; failed saves.
+- **Real API:** replace `MockProfileRepository`:
+  - profile and photo upload, password, settings, interests, my reviews, discoveries, help, logout and delete account.
+  - Hotel reviews posted in section 12 should also appear in My reviews (backend should unify).
+- **Localization:** strings are still in `AppStrings` (English only). They should move to `app_en.arb` / `app_ar.arb` so the Arabic switch translates texts as well as layout.

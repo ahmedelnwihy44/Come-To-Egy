@@ -27,8 +27,6 @@ class FakePhotoPicker implements PhotoPicker {
   @override
   Future<PickedPhoto?> pickPhoto() async {
     calls++;
-    return count == 0
-        ? null
-        : PickedPhoto(bytes: fakePng, name: 'photo.png');
+    return count == 0 ? null : PickedPhoto(bytes: fakePng, name: 'photo.png');
   }
 }

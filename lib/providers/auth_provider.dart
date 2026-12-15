@@ -75,6 +75,13 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Forgets the signed-in user (Profile › Log out / Delete account).
+  void logout() {
+    _user = null;
+    _error = null;
+    notifyListeners();
+  }
+
   void setRememberMe(bool value) {
     _rememberMe = value;
     notifyListeners();

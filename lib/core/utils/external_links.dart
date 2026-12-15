@@ -79,6 +79,10 @@ class ExternalLinks {
       await _open(careemApp, LaunchMode.externalApplication) ||
       await _open(careemStore, LaunchMode.externalApplication);
 
+  /// Mail and phone links (Help centre: support email, hotline 126).
+  static Future<bool> openUri(Uri uri) =>
+      _open(uri, LaunchMode.externalApplication);
+
   static Future<bool> openWebPage(String url) {
     final uri = Uri.tryParse(url);
     if (uri == null) return Future.value(false);

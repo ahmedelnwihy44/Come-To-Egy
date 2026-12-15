@@ -61,6 +61,18 @@ import '../../features/hotels/presentation/screens/hotels_screen.dart';
 import '../../features/hotels/presentation/screens/review_posted_screen.dart';
 import '../../features/hotels/presentation/screens/write_review_screen.dart';
 import '../../providers/hotels_provider.dart';
+import '../../features/interests/data/repositories/interests_repository.dart';
+import '../../features/profile/data/repositories/profile_repository.dart';
+import '../../features/profile/presentation/screens/change_password_screen.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
+import '../../features/profile/presentation/screens/help_center_screen.dart';
+import '../../features/profile/presentation/screens/my_discoveries_screen.dart';
+import '../../features/profile/presentation/screens/my_interests_screen.dart';
+import '../../features/profile/presentation/screens/my_reviews_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/saved_screen.dart';
+import '../../features/profile/presentation/screens/settings_screens.dart';
+import '../../providers/profile_provider.dart';
 
 /// Route names for every screen in CLAUDE.md §6, plus [onGenerateRoute].
 ///
@@ -433,25 +445,103 @@ class RoutesManager {
 
       // Profile
       case profile:
-        return _placeholder(settings, 'Profile');
+        return _page(settings, const ProfileScreen());
       case editProfile:
-        return _placeholder(settings, 'Edit profile');
+        return _page(
+          settings,
+          Builder(
+            builder: (context) {
+              final profile = context.read<ProfileProvider>().profile;
+              if (profile == null) {
+                return const ProfileScreen();
+              }
+              return ChangeNotifierProvider(
+                create: (context) => EditProfileProvider(
+                  context.read<ProfileRepository>(),
+                  context.read<PhotoPicker>(),
+                  profile,
+                ),
+                child: const EditProfileScreen(),
+              );
+            },
+          ),
+        );
       case saved:
-        return _placeholder(settings, 'Saved');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => SavedProvider(
+              context.read<PlacesRepository>(),
+              context.read<HotelsRepository>(),
+            )..load(),
+            child: const SavedScreen(),
+          ),
+        );
       case myReviews:
-        return _placeholder(settings, 'My reviews');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                MyReviewsProvider(context.read<ProfileRepository>())..load(),
+            child: const MyReviewsScreen(),
+          ),
+        );
       case myInterests:
-        return _placeholder(settings, 'My interests');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => MyInterestsProvider(
+              context.read<InterestsRepository>(),
+              context.read<ProfileRepository>(),
+            )..load(),
+            child: const MyInterestsScreen(),
+          ),
+        );
       case myDiscoveries:
-        return _placeholder(settings, 'My Discoveries');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                DiscoveriesProvider(context.read<ProfileRepository>())..load(),
+            child: const MyDiscoveriesScreen(),
+          ),
+        );
       case notificationSettings:
-        return _placeholder(settings, 'Notification settings');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                SettingsProvider(context.read<ProfileRepository>())..load(),
+            child: const NotificationSettingsScreen(),
+          ),
+        );
       case changePassword:
-        return _placeholder(settings, 'Change password');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                ChangePasswordProvider(context.read<ProfileRepository>()),
+            child: const ChangePasswordScreen(),
+          ),
+        );
       case privacy:
-        return _placeholder(settings, 'Privacy');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                SettingsProvider(context.read<ProfileRepository>())..load(),
+            child: const PrivacyScreen(),
+          ),
+        );
       case helpCenter:
-        return _placeholder(settings, 'Help center');
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                HelpCenterProvider(context.read<ProfileRepository>())..load(),
+            child: const HelpCenterScreen(),
+          ),
+        );
       case aboutApp:
         return _placeholder(settings, 'About ComeToEgy');
       case termsAndPolicies:

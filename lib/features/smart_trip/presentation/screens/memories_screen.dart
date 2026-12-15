@@ -43,8 +43,10 @@ class MemoriesScreen extends StatelessWidget {
           children: [
             DiscoveriesCard(
               count: overview!.discoveriesCount,
-              onTap: () =>
-                  Navigator.of(context).pushNamed(RoutesManager.myDiscoveries),
+              onTap: () => Navigator.of(
+                context,
+                rootNavigator: true,
+              ).pushNamed(RoutesManager.myDiscoveries),
             ),
             const SizedBox(height: AppSpacing.s20),
             const SectionHeader(title: AppStrings.tripMemories),

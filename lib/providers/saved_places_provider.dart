@@ -14,6 +14,10 @@ class SavedPlacesProvider extends ChangeNotifier {
 
   bool isSaved(String id) => _ids.contains(id);
 
+  /// Every saved place and hotel id (Profile › Saved).
+  Set<String> get ids => Set.unmodifiable(_ids);
+  bool get isLoaded => _loaded;
+
   Future<void> ensureLoaded() async {
     if (_loaded) return;
     try {

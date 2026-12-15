@@ -238,6 +238,30 @@ class AppSizes {
   static const double scanBlur = 6;
   static const double sheetShadowBlur = 24;
 
+  // Profile (section 13)
+  static const double profileAvatar = 96;
+  static const double iconProfileAvatar = 36;
+  static const double menuIcon = 48; // menu row icon circle
+  static const double iconMenu = 22;
+  static const double languageSegmentWidth = 40;
+  static const double languageSegmentHeight = 28;
+  static const double languageSwitchPadding = 3;
+  static const double editAvatar = 104;
+  static const double editAvatarRing = 4;
+  static const double settingsIconBox = 36;
+  static const double iconSettings = 18;
+  static const double toggleWidth = 44;
+  static const double toggleHeight = 26;
+  static const double toggleKnob = 20;
+  static const double togglePadding = 3;
+  static const double savedThumb = 72;
+  static const double reviewTargetThumb = 36;
+  static const double discoveryImage = 150;
+  static const double sheetIconCircle = 56;
+  static const double dialogIconCircle = 64;
+  static const double reviewCardSkeleton = 220;
+  static const double iconSheet = 26;
+
   // Hotels (section 12)
   static const double hotelCardImage = 176;
   static const double hotelHero = 340;

@@ -1000,4 +1000,208 @@ class AppStrings {
       'Your $stars-star review of $hotel is now live. Other travellers can read it and see your photos.';
   static const String backToHotel = 'Back to hotel';
   static const String seeMyReviews = 'See my reviews';
+
+  // Profile (section 13)
+  static const String profileEditButton = 'Edit Profile';
+  static const String menuSaved = 'Saved';
+  static const String menuMyReviews = 'My Reviews';
+  static const String menuMyInterests = 'My Interests';
+  static const String menuLanguage = 'Language';
+  static const String languageEnglish = 'EN';
+  static const String languageArabic = 'عربي';
+  static const String languageEnglishLabel = 'English';
+  static const String languageArabicLabel = 'Arabic';
+  static const String menuChangePassword = 'Change Password';
+  static const String menuPrivacy = 'Privacy';
+  static const String menuHelpCenter = 'Help Center';
+  static const String menuAbout = 'About ComeToEgy';
+  static const String menuTerms = 'Terms & Policies';
+  static const String menuDeleteAccount = 'Delete Account';
+  static const String menuLogout = 'Logout';
+  static const String profileLoadFailed = 'Couldn’t load your profile';
+
+  // Edit profile (88:7041)
+  static const String editProfileTitle = 'Edit profile';
+  static const String changePhoto = 'Change photo';
+  static const String fullNameLabel = 'Full name';
+  static const String phoneLabel = 'Phone';
+  static const String profilePhoneHint = 'Add a phone number';
+  static const String countryLabel = 'Country';
+  static const String countryHint = 'Choose your country';
+  static const String dateOfBirthLabel = 'Date of birth';
+  static const String dateOfBirthHint = 'DD / MM / YYYY';
+  static String dateOfBirthValue(int d, int m, int y) =>
+      '${d.toString().padLeft(2, '0')} / ${m.toString().padLeft(2, '0')} / $y';
+  static const String profilePrivacyNote =
+      'Your name and country show on the reviews you write. Your email and phone stay private.';
+  static const String profileSaved = 'Profile updated';
+  static const String profileSaveFailed =
+      'Couldn’t save your profile. Please try again.';
+
+  // Saved (88:7142)
+  static const String savedTitle = 'Saved';
+  static String savedPlacesTab(int n) => 'Places ($n)';
+  static String savedHotelsTab(int n) => 'Hotels ($n)';
+  static const String removeFromSaved = 'Remove from saved';
+  static const String removedFromSaved = 'Removed from Saved';
+  static const String savedPlacesEmptyTitle = 'No saved places yet';
+  static const String savedPlacesEmptyBody =
+      'Tap the heart on a landmark to keep it here.';
+  static const String savedHotelsEmptyTitle = 'No saved hotels yet';
+  static const String savedHotelsEmptyBody =
+      'Tap the heart on a hotel to keep it here.';
+  static String placeMeta(String city, String category) =>
+      category.isEmpty ? city : '$city · $category';
+
+  // My reviews (88:7304)
+  static const String myReviewsTitle = 'My reviews';
+  static const String statReviews = 'Reviews';
+  static const String statPhotos = 'Photos';
+  static const String statHelpfulVotes = 'Helpful votes';
+  static const String filterLandmarks = 'Landmarks';
+  static const String filterHotels = 'Hotels';
+  static const String tagHotel = 'Hotel';
+  static const String tagLandmark = 'Landmark';
+  static String reviewDaysAgo(int days) => switch (days) {
+    0 => 'Today',
+    1 => 'Yesterday',
+    _ => '$days days ago',
+  };
+  static String foundHelpful(int n) => '$n found it helpful';
+  static const String edit = 'Edit';
+  static const String delete = 'Delete';
+  static const String reviewOptions = 'Review options';
+  static String openTarget(String name) => 'Open $name';
+  static const String reviewDeleted = 'Review deleted';
+  static const String reviewDeleteFailed =
+      'Couldn’t delete your review. Please try again.';
+  static const String myReviewsEmptyTitle = 'No reviews yet';
+  static const String myReviewsEmptyBody =
+      'Reviews you write for landmarks and hotels show here.';
+  static const String myReviewsFilterEmpty = 'No reviews in this filter.';
+
+  // My interests (88:7485)
+  static const String myInterestsTitle = 'My interests';
+  static const String myInterestsIntro =
+      'Pick what you love. We use it to suggest places on Home and to plan your Smart Trips.';
+  static String interestsSelectedNote(int n) =>
+      '$n selected · your Home suggestions update when you save';
+  static const String interestsMinNote = 'Pick at least 3 interests';
+  static const String saveInterests = 'Save interests';
+  static const String interestsSaved = 'Interests saved';
+  static const String interestsSaveFailed =
+      'Couldn’t save your interests. Please try again.';
+
+  // My Discoveries (88:7577)
+  static String discoveriesSummary(int photos, int places) =>
+      'Photos you scanned at places that aren’t in any of your trips. '
+      '${photos == 1 ? '1 photo' : '$photos photos'} · '
+      '${places == 1 ? '1 place' : '$places places'}';
+  static const String sortNewest = 'Newest';
+  static const String sortByPlace = 'By place';
+  static const String sortByCity = 'By city';
+  static String discoveryMeta(String date, String city) => '$date · $city';
+  static const String scanNewPlace = 'Scan a new place';
+  static const String discoveriesEmptyTitle = 'No discoveries yet';
+  static const String discoveriesEmptyBody =
+      'Scan a landmark outside your trips and save it here.';
+
+  // Notification settings (89:7600)
+  static const String notificationsTitle = 'Notifications';
+  static const String groupSmartTrip = 'SMART TRIP';
+  static const String groupCommunity = 'COMMUNITY';
+  static const String groupOther = 'OTHER';
+  static const String setTripReminders = 'Trip reminders';
+  static const String setTripRemindersBody =
+      'Next place and start time for each day';
+  static const String setBudgetAlerts = 'Budget alerts';
+  static const String setBudgetAlertsBody =
+      'When you spend more than the day’s budget';
+  static const String setMidnightSummary = 'Midnight day summary';
+  static const String setMidnightSummaryBody =
+      'Asks about unvisited places at 12:00 AM';
+  static const String setReviewReplies = 'Replies to my reviews';
+  static const String setReviewRepliesBody = 'Helpful votes and comments';
+  static const String setSavedPlaces = 'Saved places';
+  static const String setSavedPlacesBody =
+      'New photos and reviews on places I saved';
+  static const String setHotelDeals = 'Hotel deals';
+  static const String setHotelDealsBody = 'Price drops on hotels I saved';
+  static const String setEmailUpdates = 'Email updates';
+  static const String setEmailUpdatesBody =
+      'News and tips about travelling in Egypt';
+  static const String settingSaveFailed =
+      'Couldn’t save this setting. Please try again.';
+
+  // Change password (89:7713)
+  static const String changePasswordTitle = 'Change password';
+  static const String changePasswordIntro =
+      'Use at least 8 characters with a number and a symbol.';
+  static const String currentPassword = 'Current password';
+  static const String currentPasswordHint = 'Enter your current password';
+  static const String newPasswordHint = 'Enter a new password';
+  static const String retypeNewPassword = 'Re-type new password';
+  static const String ruleMinLength = 'At least 8 characters';
+  static const String ruleNumber = 'Contains a number';
+  static const String ruleSymbol = 'Contains a symbol (! @ # …)';
+  static const String wrongCurrentPassword =
+      'Your current password is incorrect';
+  static const String forgotCurrentPassword = 'Forgot your current password?';
+  static const String updatePassword = 'Update password';
+  static const String passwordChanged = 'Password updated';
+  static const String passwordChangeFailed =
+      'Couldn’t update your password. Please try again.';
+
+  // Privacy (89:7798)
+  static const String privacyTitle = 'Privacy';
+  static const String groupMyProfile = 'MY PROFILE';
+  static const String groupDataPermissions = 'DATA & PERMISSIONS';
+  static const String groupYourData = 'YOUR DATA';
+  static const String setShowName = 'Show my name on reviews';
+  static const String setShowNameBody =
+      'Off shows you as “ComeToEgy traveller”';
+  static const String setShowCountry = 'Show my country';
+  static const String setPublicPhotos = 'Public review photos';
+  static const String setPublicPhotosBody =
+      'Others can see photos you add to reviews';
+  static const String setLocation = 'Location access';
+  static const String setLocationBody = 'Used for navigation and nearby places';
+  static const String setCamera = 'Camera access';
+  static const String setCameraBody = 'Needed for landmark recognition';
+  static const String setScanHistory = 'Keep scan history';
+  static const String setScanHistoryBody = 'Shows in Recent scans';
+  static const String downloadMyData = 'Download my data';
+  static const String downloadMyDataBody =
+      'Trips, reviews and photos as a file';
+  static const String privacyPolicy = 'Privacy policy';
+
+  // Help center (89:7918)
+  static const String helpCenterTitle = 'Help center';
+  static const String helpSearchHint = 'Search help articles';
+  static const String groupFaq = 'FREQUENT QUESTIONS';
+  static const String groupContact = 'CONTACT US';
+  static const String groupAbout = 'ABOUT';
+  static const String emailSupport = 'Email support';
+  static String emailSupportBody(String email) => '$email · reply within 24 h';
+  static const String touristHotline = 'Tourist police hotline';
+  static String touristHotlineBody(String number) => '$number · free, 24 hours';
+  static String appVersion(String version) => 'Version $version';
+  static const String termsOfUse = 'Terms of use';
+  static const String noHelpResults = 'No answers match your search.';
+
+  // Delete account (98:8379)
+  static const String deleteAccountTitle = 'Delete your account?';
+  static const String deleteAccountBody =
+      'This removes your trips, memories, saved places and reviews for good. You can’t undo this.';
+  static const String typeDeleteToConfirm = 'Type DELETE to confirm';
+  static const String deleteAccountButton = 'Delete account';
+  static const String deleteAccountFailed =
+      'Couldn’t delete your account. Please try again.';
+
+  // Log out (98:8519)
+  static const String logoutTitle = 'Log out of ComeToEgy?';
+  static const String logoutBody =
+      'Your trips, memories and reviews stay saved. Log in again any time to pick up where you left off.';
+  static const String logoutButton = 'Log out';
+  static const String logoutFailed = 'Couldn’t log out. Please try again.';
 }

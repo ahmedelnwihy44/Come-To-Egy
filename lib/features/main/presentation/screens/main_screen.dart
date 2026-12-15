@@ -6,7 +6,6 @@ import '../../../../core/resources/strings.dart';
 import '../../../../core/routes/routes_manager.dart';
 import '../../../../core/widgets/app_bottom_nav.dart';
 import '../../../../providers/main_nav_provider.dart';
-import 'tab_placeholder_screen.dart';
 
 /// Main shell with the bottom nav (Figma 6:363). Tabs live in an
 /// [IndexedStack] so each keeps its state. Home and Smart Trip have their own
@@ -34,6 +33,7 @@ class _MainScreenState extends State<MainScreen> {
     MainTab.home: RoutesManager.home,
     MainTab.smartTrip: RoutesManager.myTrips,
     MainTab.hotels: RoutesManager.hotels,
+    MainTab.profile: RoutesManager.profile,
   };
 
   final Map<MainTab, GlobalKey<NavigatorState>> _navigators = {
@@ -86,10 +86,7 @@ class _MainScreenState extends State<MainScreen> {
             _tabNavigator(MainTab.home, tab),
             _tabNavigator(MainTab.smartTrip, tab),
             _tabNavigator(MainTab.hotels, tab),
-            const TabPlaceholderScreen(
-              icon: AppIcons.user,
-              title: AppStrings.navProfile,
-            ),
+            _tabNavigator(MainTab.profile, tab),
           ],
         ),
         bottomNavigationBar: AppBottomNav(

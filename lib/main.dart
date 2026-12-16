@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import 'config/theme_manager.dart';
 import 'core/resources/strings.dart';
+import 'core/storage/app_preferences.dart';
+import 'core/storage/local_database.dart';
 import 'core/widgets/locale_refresh.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'core/routes/routes_manager.dart';
@@ -38,12 +40,21 @@ import 'providers/notifications_provider.dart';
 import 'providers/profile_provider.dart';
 import 'providers/saved_places_provider.dart';
 
-void main() {
-  runApp(const ComeToEgyApp());
+/// Opens the device storage, then starts the app: shared_preferences for
+/// small settings (language, session, …) and Hive for trips and scans.
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await AppPreferences.load();
+  final db = await LocalDatabase.open();
+  runApp(ComeToEgyApp(prefs: prefs, db: db));
 }
 
 class ComeToEgyApp extends StatelessWidget {
-  const ComeToEgyApp({super.key});
+  /// Without [prefs] and [db] nothing is saved on the device (tests).
+  const ComeToEgyApp({super.key, this.prefs, this.db});
+
+  final AppPreferences? prefs;
+  final LocalDatabase? db;
 
   @override
   Widget build(BuildContext context) {
@@ -51,17 +62,21 @@ class ComeToEgyApp extends StatelessWidget {
       providers: [
         // Swap the mocks for the real API repositories here; nothing else changes.
         ChangeNotifierProvider(
-          create: (_) => AuthProvider(MockAuthRepository()),
+          create: (_) => AuthProvider(MockAuthRepository(), prefs: prefs),
         ),
-        Provider<InterestsRepository>(create: (_) => MockInterestsRepository()),
+        Provider<InterestsRepository>(
+          create: (_) => MockInterestsRepository(prefs: prefs),
+        ),
         ChangeNotifierProvider(
           create: (c) => InterestsProvider(c.read<InterestsRepository>()),
         ),
         // One places repository for Home, Search, Categories, Place details
         // and Notifications. Route-scoped providers read it from here too.
         Provider<PlacesRepository>(
-          create: (_) =>
-              MockPlacesRepository(savedIds: MockProfileData.savedIds),
+          create: (_) => MockPlacesRepository(
+            savedIds: MockProfileData.savedIds,
+            prefs: prefs,
+          ),
         ),
         ChangeNotifierProvider(create: (_) => MainNavProvider()),
         ChangeNotifierProvider(
@@ -77,7 +92,9 @@ class ComeToEgyApp extends StatelessWidget {
           create: (c) => SavedPlacesProvider(c.read<PlacesRepository>()),
         ),
         // Smart Trip: trips, exchange rates and the AI planner.
-        Provider<TripsRepository>(create: (_) => MockTripsRepository()),
+        Provider<TripsRepository>(
+          create: (_) => MockTripsRepository(store: db?.trips),
+        ),
         Provider<PhotoPicker>(create: (_) => GalleryPhotoPicker()),
         Provider<ReportsRepository>(create: (_) => MockReportsRepository()),
         Provider<LocationService>(create: (_) => MockLocationService()),
@@ -99,18 +116,28 @@ class ComeToEgyApp extends StatelessWidget {
                 ),
         ),
         // Hotels: list, search, details and reviews (booking is on Booking.com).
-        Provider<HotelsRepository>(create: (_) => MockHotelsRepository()),
+        Provider<HotelsRepository>(
+          create: (_) => MockHotelsRepository(prefs: prefs),
+        ),
         ChangeNotifierProvider(
           create: (c) => HotelsListProvider(c.read<HotelsRepository>()),
         ),
         // Profile: account, settings, my reviews, discoveries, help centre.
-        Provider<ProfileRepository>(create: (_) => MockProfileRepository()),
+        Provider<ProfileRepository>(
+          create: (_) => MockProfileRepository(prefs: prefs),
+        ),
         ChangeNotifierProvider(
-          create: (c) => ProfileProvider(c.read<ProfileRepository>()),
+          create: (c) => ProfileProvider(
+            c.read<ProfileRepository>(),
+            prefs: prefs,
+            db: db,
+          ),
         ),
         Provider<ScanRepository>(
-          create: (c) =>
-              MockScanRepository(recognizer: c.read<LandmarkRecognizer>()),
+          create: (c) => MockScanRepository(
+            recognizer: c.read<LandmarkRecognizer>(),
+            store: db?.scans,
+          ),
         ),
       ],
       // Profile › Language switches the locale: every text comes from the

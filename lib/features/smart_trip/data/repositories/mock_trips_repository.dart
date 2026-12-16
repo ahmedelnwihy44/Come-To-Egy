@@ -1,5 +1,6 @@
 import '../../../../core/resources/images.dart';
 import '../../../../core/services/photo_picker.dart';
+import '../../../../core/storage/local_database.dart';
 import '../models/active_trip.dart';
 import '../models/create_trip_request.dart';
 import '../models/exchange_rates.dart';
@@ -20,6 +21,9 @@ import '../../../../core/utils/data_text.dart';
 /// [fitPlansToBudget] false returns plans as built, even over the budget,
 /// to show the Over budget fallback.
 /// Every response is round-tripped through JSON like a real one.
+///
+/// With [store] (Hive), plans, saved trips, tracker amounts and memory
+/// photos are kept on the device, so they come back after a restart.
 class MockTripsRepository implements TripsRepository {
   MockTripsRepository({
     this.delay = const Duration(milliseconds: 700),
@@ -27,7 +31,93 @@ class MockTripsRepository implements TripsRepository {
     this.failNextRequests = 0,
     this.fitPlansToBudget = true,
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+    JsonStore? store,
+  }) : _clock = clock ?? DateTime.now,
+       _store = store {
+    _restore();
+  }
+
+  final JsonStore? _store;
+
+  static const _plansKey = 'plans';
+  static const _savedTripsKey = 'saved_trips';
+  static const _tracksKey = 'tracks';
+  static const _photosKey = 'photos';
+  static const _countersKey = 'counters';
+
+  /// Loads what an earlier launch saved. Unreadable data is skipped.
+  void _restore() {
+    final store = _store;
+    if (store == null) return;
+    T? read<T>(T Function() parse) {
+      try {
+        return parse();
+      } catch (_) {
+        return null;
+      }
+    }
+
+    final plans = store.readMap(_plansKey) ?? const {};
+    for (final e in plans.entries) {
+      final plan = read(
+        () => TripPlan.fromJson(e.value as Map<String, dynamic>),
+      );
+      if (plan != null) _plans[e.key] = plan;
+    }
+    for (final t in store.readList(_savedTripsKey) ?? const []) {
+      final trip = read(() => TripModel.fromJson(t as Map<String, dynamic>));
+      if (trip != null) _savedTrips.add(trip);
+    }
+    final tracks = store.readMap(_tracksKey) ?? const {};
+    for (final e in tracks.entries) {
+      final track = read(
+        () => ActiveTrip.fromJson(e.value as Map<String, dynamic>),
+      );
+      if (track != null) _tracks[e.key] = track;
+    }
+    final photos = store.readMap(_photosKey) ?? const {};
+    for (final trip in photos.entries) {
+      final byPlace = read(
+        () => {
+          for (final place in (trip.value as Map<String, dynamic>).entries)
+            place.key: [
+              for (final p in place.value as List)
+                MemoryPhoto.fromJson(p as Map<String, dynamic>),
+            ],
+        },
+      );
+      if (byPlace != null) _photos[trip.key] = byPlace;
+    }
+    final counters = store.readMap(_countersKey) ?? const {};
+    _planCounter = (counters['plan'] as num?)?.toInt() ?? 0;
+    _photoCounter = (counters['photo'] as num?)?.toInt() ?? 0;
+  }
+
+  /// Saves the whole state; it is small enough to write in one go.
+  Future<void> _persist() async {
+    final store = _store;
+    if (store == null) return;
+    await store.write(_plansKey, {
+      for (final e in _plans.entries) e.key: e.value.toJson(),
+    });
+    await store.write(_savedTripsKey, [
+      for (final t in _savedTrips) t.toJson(),
+    ]);
+    await store.write(_tracksKey, {
+      for (final e in _tracks.entries) e.key: e.value.toJson(),
+    });
+    await store.write(_photosKey, {
+      for (final trip in _photos.entries)
+        trip.key: {
+          for (final place in trip.value.entries)
+            place.key: [for (final p in place.value) p.toJson()],
+        },
+    });
+    await store.write(_countersKey, {
+      'plan': _planCounter,
+      'photo': _photoCounter,
+    });
+  }
 
   final Duration delay;
 
@@ -142,6 +232,7 @@ class MockTripsRepository implements TripsRepository {
     await _request(delay);
     final updated = change(_track(tripId));
     _tracks[tripId] = updated;
+    await _persist();
     return ActiveTrip.fromJson(updated.toJson());
   }
 
@@ -275,6 +366,7 @@ class MockTripsRepository implements TripsRepository {
           fromScan: fromScan,
         ),
     ];
+    await _persist();
     return TripMemories.fromJson(_memories(tripId).toJson());
   }
 
@@ -328,6 +420,7 @@ class MockTripsRepository implements TripsRepository {
     );
     await _request(stepDelay);
     _plans[planId] = plan;
+    await _persist();
     yield send(
       PlanGenerationUpdate(
         completedSteps: GenerationStep.values.length,
@@ -407,6 +500,7 @@ class MockTripsRepository implements TripsRepository {
         budgetEgp: saved.budgetEgp,
       ),
     );
+    await _persist();
     return tripId;
   }
 }

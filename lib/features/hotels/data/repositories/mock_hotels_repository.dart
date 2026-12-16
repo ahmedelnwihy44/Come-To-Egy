@@ -1,9 +1,13 @@
+import '../../../../core/storage/app_preferences.dart';
 import '../models/hotel_model.dart';
 import 'hotels_repository.dart';
 import 'mock_hotels_data.dart';
 
 /// In-memory [HotelsRepository] over [MockHotelsData]. Every answer goes
 /// through JSON, like a real response would.
+///
+/// With [prefs], recent searches and recently viewed hotels are kept on the
+/// device across launches.
 class MockHotelsRepository implements HotelsRepository {
   MockHotelsRepository({
     this.delay = const Duration(milliseconds: 300),
@@ -11,7 +15,17 @@ class MockHotelsRepository implements HotelsRepository {
     DateTime Function()? clock,
     this.authorName = 'Sara A.',
     this.authorCountry = 'Egypt',
-  }) : _clock = clock ?? DateTime.now;
+    AppPreferences? prefs,
+  }) : _clock = clock ?? DateTime.now,
+       _prefs = prefs,
+       _recent = [
+         ...prefs?.hotelRecentSearches ?? MockHotelsData.recentSearches,
+       ],
+       _viewed = [
+         ...prefs?.hotelRecentlyViewed ?? MockHotelsData.recentlyViewed,
+       ];
+
+  final AppPreferences? _prefs;
 
   final Duration delay;
   final DateTime Function() _clock;
@@ -23,8 +37,11 @@ class MockHotelsRepository implements HotelsRepository {
   /// Fails the next n requests with a network error.
   int failNextRequests;
 
-  final List<String> _recent = [...MockHotelsData.recentSearches];
-  final List<String> _viewed = [...MockHotelsData.recentlyViewed];
+  final List<String> _recent;
+  final List<String> _viewed;
+
+  Future<void> _saveRecent() async =>
+      _prefs?.setHotelRecentSearches(List.of(_recent));
 
   /// Reviews the user posted, per hotel, newest first.
   final Map<String, List<Review>> _posted = {};
@@ -149,18 +166,21 @@ class MockHotelsRepository implements HotelsRepository {
       ..removeWhere((r) => r.toLowerCase() == q.toLowerCase())
       ..insert(0, q);
     if (_recent.length > 10) _recent.removeRange(10, _recent.length);
+    await _saveRecent();
   }
 
   @override
   Future<void> removeRecentSearch(String query) async {
     await _request();
     _recent.remove(query);
+    await _saveRecent();
   }
 
   @override
   Future<void> clearRecentSearches() async {
     await _request();
     _recent.clear();
+    await _saveRecent();
   }
 
   @override
@@ -177,6 +197,7 @@ class MockHotelsRepository implements HotelsRepository {
       ..remove(hotelId)
       ..insert(0, hotelId);
     if (_viewed.length > 6) _viewed.removeRange(6, _viewed.length);
+    await _prefs?.setHotelRecentlyViewed(List.of(_viewed));
   }
 
   @override

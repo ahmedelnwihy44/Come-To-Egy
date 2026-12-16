@@ -1,5 +1,6 @@
 import '../../../../core/services/landmark_recognizer.dart';
 import '../../../../core/services/photo_picker.dart';
+import '../../../../core/storage/local_database.dart';
 import '../../../home/data/models/place_details_model.dart';
 import '../../../home/data/models/place_model.dart';
 import '../../../home/data/repositories/mock_places_data.dart';
@@ -19,9 +20,16 @@ class MockScanRepository implements ScanRepository {
     this.failNextRequests = 0,
     this.minConfidence = 0.6,
     DateTime Function()? clock,
+    JsonStore? store,
   }) : recognizer = recognizer ?? MockLandmarkRecognizer(),
        _places = places ?? MockPlacesRepository(delay: Duration.zero),
-       _clock = clock ?? DateTime.now;
+       _clock = clock ?? DateTime.now,
+       _store = store;
+
+  /// With a store (Hive), recent scans and their photos survive a restart.
+  final JsonStore? _store;
+  static const _scansKey = 'recent';
+  static const _counterKey = 'counter';
 
   final LandmarkRecognizer recognizer;
   final PlacesRepository _places;
@@ -39,7 +47,34 @@ class MockScanRepository implements ScanRepository {
   List<ScanRecord>? _scans;
   int _counter = 0;
 
-  List<ScanRecord> get _all => _scans ??= mockRecentScans(_clock());
+  List<ScanRecord> get _all =>
+      _scans ??= _restore() ?? mockRecentScans(_clock());
+
+  /// Scans saved by an earlier launch, or null on the first one.
+  List<ScanRecord>? _restore() {
+    final saved = _store?.readList(_scansKey);
+    if (saved == null) return null;
+    _counter = (_store?.read(_counterKey) as num?)?.toInt() ?? 0;
+    final scans = <ScanRecord>[];
+    for (final s in saved) {
+      try {
+        scans.add(ScanRecord.fromJson(s as Map<String, dynamic>));
+      } catch (_) {
+        // Skip a scan that no longer reads after an app update.
+      }
+    }
+    return scans;
+  }
+
+  /// Saves the scans kept for [keepFor]; older ones are dropped.
+  Future<void> _persist() async {
+    final store = _store;
+    if (store == null) return;
+    final since = _clock().subtract(keepFor);
+    _all.removeWhere((s) => !s.scannedAt.isAfter(since));
+    await store.write(_scansKey, [for (final s in _all) s.toJson()]);
+    await store.write(_counterKey, _counter);
+  }
 
   Future<void> _request() async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
@@ -108,6 +143,8 @@ class MockScanRepository implements ScanRepository {
     final place = match(name);
     if (place == null) return null;
     final artifact = mockArtifacts[place.id];
+    // Load saved scans first, so the id counter continues from them.
+    final all = _all;
     final scan = ScanRecord(
       id: 'scan_${++_counter}',
       placeId: place.id,
@@ -123,7 +160,8 @@ class MockScanRepository implements ScanRepository {
       scannedAt: _clock(),
       hostPlaceId: artifact?.hostPlaceId,
     );
-    _all.insert(0, scan);
+    all.insert(0, scan);
+    await _persist();
     return _copy(scan);
   }
 
@@ -180,6 +218,7 @@ class MockScanRepository implements ScanRepository {
       tripName: tripName,
       dayNumber: dayNumber,
     );
+    await _persist();
     return _copy(_all[i]);
   }
 
@@ -187,5 +226,6 @@ class MockScanRepository implements ScanRepository {
   Future<void> clearRecent() async {
     await _request();
     _all.clear();
+    await _persist();
   }
 }

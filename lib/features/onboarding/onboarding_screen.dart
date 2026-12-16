@@ -12,6 +12,7 @@ import '../../core/routes/routes_manager.dart';
 import '../../core/widgets/app_button.dart';
 import '../../core/widgets/page_dots.dart';
 import '../../core/widgets/photo_overlays.dart';
+import '../../core/utils/data_text.dart';
 
 class _OnboardingItem {
   const _OnboardingItem(this.image, this.title, this.body);
@@ -20,7 +21,7 @@ class _OnboardingItem {
   final String body;
 }
 
-const _items = [
+List<_OnboardingItem> get _items => [
   _OnboardingItem(
     AppImages.onboarding1,
     AppStrings.onboarding1Title,
@@ -196,14 +197,14 @@ class _HeroSlide extends StatelessWidget {
             children: [
               const PageDots(count: _dotCount, activeIndex: 0),
               Text(
-                item.title,
+                tr(item.title),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.display32Bold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                item.body,
+                tr(item.body),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body16Regular.copyWith(
                   color: AppColors.lightTextSecondary,
@@ -275,14 +276,14 @@ class _CardSlide extends StatelessWidget {
               children: [
                 PageDots(count: _dotCount, activeIndex: index),
                 Text(
-                  item.title,
+                  tr(item.title),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.heading24Bold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
                 Text(
-                  item.body,
+                  tr(item.body),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.body16Regular.copyWith(
                     color: AppColors.lightTextSecondary,

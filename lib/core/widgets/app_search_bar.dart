@@ -6,6 +6,7 @@ import '../resources/images.dart';
 import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Search Bar (Figma 35:804), Default: bg/subtle pill with the placeholder
 /// and a brand filter button. Tapping the bar opens search. With a [query]
@@ -15,14 +16,16 @@ class AppSearchBar extends StatelessWidget {
     super.key,
     required this.onTap,
     required this.onFilterTap,
-    this.hint = AppStrings.searchHint,
+    this.hint,
     this.query,
     this.onClear,
   });
 
   final VoidCallback onTap;
   final VoidCallback onFilterTap;
-  final String hint;
+
+  /// Placeholder; defaults to "Search landmarks or categories".
+  final String? hint;
   final String? query;
   final VoidCallback? onClear;
 
@@ -53,7 +56,7 @@ class AppSearchBar extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    hasQuery ? query! : hint,
+                    tr(hasQuery ? query! : hint ?? AppStrings.searchHint),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.body14Regular.copyWith(
@@ -98,10 +101,11 @@ class AppSearchField extends StatelessWidget {
     required this.onClear,
     this.focusNode,
     this.autofocus = false,
-    this.hint = AppStrings.searchHint,
+    this.hint,
   });
 
-  final String hint;
+  /// Placeholder; defaults to "Search landmarks or categories".
+  final String? hint;
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
@@ -146,7 +150,7 @@ class AppSearchField extends StatelessWidget {
               decoration: InputDecoration(
                 isCollapsed: true,
                 border: InputBorder.none,
-                hintText: hint,
+                hintText: hint ?? AppStrings.searchHint,
                 hintStyle: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextTertiary,
                 ),

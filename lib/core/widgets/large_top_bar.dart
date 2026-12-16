@@ -9,6 +9,7 @@ import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import '../routes/routes_manager.dart';
 import 'app_top_bar.dart';
+import '../utils/data_text.dart';
 
 /// Top Bar, Large (Figma 6:134): small [subtitle] over a Heading/24 [title],
 /// bell (→ Notifications) and avatar (→ Profile tab). Used by Home
@@ -40,7 +41,7 @@ class LargeTopBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  subtitle,
+                  tr(subtitle),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.body14Regular.copyWith(
@@ -48,7 +49,7 @@ class LargeTopBar extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  title,
+                  tr(title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.heading24Bold.copyWith(

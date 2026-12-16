@@ -7,6 +7,7 @@ import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import 'app_button.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Empty / error / offline state (styled like Figma 106:11426): 72 dp icon
 /// tile on bg/subtle, Heading/20 title, Body/14 message, optional
@@ -56,14 +57,14 @@ class StateMessage extends StatelessWidget {
                 ),
               ),
               Text(
-                title,
+                tr(title),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.heading20SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                message,
+                tr(message),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,

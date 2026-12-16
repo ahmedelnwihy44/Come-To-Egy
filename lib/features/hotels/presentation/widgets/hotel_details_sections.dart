@@ -13,6 +13,7 @@ import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/rating_summary.dart';
 import '../../data/models/hotel_model.dart';
 import '../hotel_labels.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Swipeable hero gallery with the top/bottom shade and "1 / 24 photos".
 class HotelGallery extends StatefulWidget {
@@ -89,7 +90,7 @@ class _HotelGalleryState extends State<HotelGallery> {
                         color: AppColors.lightTextInverse,
                       ),
                       Text(
-                        AppStrings.photosCounter(_index + 1, photos.length),
+                        tr(AppStrings.photosCounter(_index + 1, photos.length)),
                         style: AppTextStyles.caption12SemiBold.copyWith(
                           color: AppColors.lightTextInverse,
                         ),
@@ -136,7 +137,7 @@ class HotelTitleBlock extends StatelessWidget {
           ],
         ),
         Text(
-          hotel.name,
+          tr(hotel.name),
           style: AppTextStyles.heading24Bold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
@@ -158,7 +159,7 @@ class HotelTitleBlock extends StatelessWidget {
                 ),
                 Flexible(
                   child: Text(
-                    details.address,
+                    tr(details.address),
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextBrand,
                     ),
@@ -227,7 +228,7 @@ class AmenityGrid extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        item.label,
+                        tr(item.label),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.body14Regular.copyWith(
@@ -304,7 +305,7 @@ class NearbyCard extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  items[i].name,
+                                  tr(items[i].name),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.body14SemiBold.copyWith(
@@ -312,7 +313,7 @@ class NearbyCard extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  items[i].line,
+                                  tr(items[i].line),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: AppTextStyles.caption12Regular
@@ -324,7 +325,7 @@ class NearbyCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            AppStrings.distanceKm(items[i].distanceKm),
+                            tr(AppStrings.distanceKm(items[i].distanceKm)),
                             style: AppTextStyles.caption12SemiBold.copyWith(
                               color: AppColors.lightTextBrand,
                             ),

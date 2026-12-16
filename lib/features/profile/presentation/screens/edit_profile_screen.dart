@@ -15,6 +15,7 @@ import '../../../../providers/profile_provider.dart';
 import '../../../auth/data/models/countries.dart';
 import '../../../auth/presentation/widgets/country_picker.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Edit profile (Figma 88:7041): photo, full name, email, phone, country
 /// and date of birth.
@@ -27,7 +28,7 @@ class EditProfileScreen extends StatefulWidget {
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
   late final EditProfileProvider _form = context.read<EditProfileProvider>();
-  late final _name = TextEditingController(text: _form.initial.fullName);
+  late final _name = TextEditingController(text: tr(_form.initial.fullName));
   late final _email = TextEditingController(text: _form.initial.email);
   late final _phone = TextEditingController(text: _form.initial.phone ?? '');
 
@@ -42,7 +43,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   String? _countryName(String? code) {
     if (code == null) return null;
     for (final c in kCountries) {
-      if (c.code == code) return c.name;
+      if (c.code == code) return tr(c.name);
     }
     return code;
   }
@@ -93,7 +94,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.editProfileTitle),
+      appBar: AppTopBar(title: AppStrings.editProfileTitle),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -177,7 +178,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             onTap: _pickDate,
           ),
           const SizedBox(height: AppSpacing.s20),
-          const ProfileNote(text: AppStrings.profilePrivacyNote),
+          ProfileNote(text: AppStrings.profilePrivacyNote),
         ],
       ),
       bottomNavigationBar: ProfileBottomBar(

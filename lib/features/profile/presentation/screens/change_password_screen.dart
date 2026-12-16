@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../providers/profile_provider.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Change password (Figma 89:7713): current, new with live rule checks,
 /// confirm.
@@ -40,7 +41,7 @@ class ChangePasswordScreen extends StatelessWidget {
     final form = context.watch<ChangePasswordProvider>();
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.changePasswordTitle),
+      appBar: AppTopBar(title: AppStrings.changePasswordTitle),
       body: AutofillGroup(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
@@ -169,7 +170,7 @@ class _Rule extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            label,
+            tr(label),
             style: AppTextStyles.caption12Regular.copyWith(color: color),
           ),
         ),

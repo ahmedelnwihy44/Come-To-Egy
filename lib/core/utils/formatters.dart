@@ -14,7 +14,7 @@ class Formatters {
     final text = thousands == thousands.roundToDouble()
         ? thousands.toStringAsFixed(0)
         : thousands.toStringAsFixed(1);
-    return '${text}k';
+    return AppStrings.compactThousands(text);
   }
 
   /// Notification age: "10 min", "1 h", "Yesterday", "2 days".
@@ -27,29 +27,9 @@ class Formatters {
     return days <= 1 ? AppStrings.yesterday : AppStrings.daysAgo(days);
   }
 
-  static const List<String> _weekdays = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun',
-  ];
-  static const List<String> _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
+  // Weekday and month names in the current language.
+  static List<String> get _weekdays => AppStrings.weekdaysShort;
+  static List<String> get _months => AppStrings.monthsShort;
 
   /// Thousands separators: 50000 → "50,000", -500 → "-500".
   static String thousands(int value) {
@@ -62,8 +42,8 @@ class Formatters {
     return buffer.toString();
   }
 
-  /// Prices (CLAUDE.md §7): "EGP 2,200".
-  static String egp(int value) => 'EGP ${thousands(value)}';
+  /// Prices (CLAUDE.md §7): "EGP 2,200"; Arabic "2,200 ج.م".
+  static String egp(int value) => AppStrings.egpAmount(thousands(value));
 
   /// Fund amounts with a sign: "+EGP 500", "−EGP 500", "EGP 0".
   static String signedEgp(int value) {
@@ -72,8 +52,12 @@ class Formatters {
   }
 
   /// Dates (CLAUDE.md §7): "Thu, 12 Mar 2026".
-  static String fullDate(DateTime d) =>
-      '${_weekdays[d.weekday - 1]}, ${d.day} ${_months[d.month - 1]} ${d.year}';
+  static String fullDate(DateTime d) => AppStrings.dateFull(
+    _weekdays[d.weekday - 1],
+    d.day,
+    _months[d.month - 1],
+    d.year,
+  );
 
   /// "Jan 2026".
   static String monthYear(DateTime d) => '${_months[d.month - 1]} ${d.year}';
@@ -95,12 +79,15 @@ class Formatters {
   static String time12h(DateTime d) {
     final hour = d.hour % 12 == 0 ? 12 : d.hour % 12;
     final minute = d.minute.toString().padLeft(2, '0');
-    return '$hour:$minute ${d.hour < 12 ? 'AM' : 'PM'}';
+    return '$hour:$minute ${d.hour < 12 ? AppStrings.timeAm : AppStrings.timePm}';
   }
 
   /// Day title date: "Thu 12 Mar".
-  static String weekdayDayMonth(DateTime d) =>
-      '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+  static String weekdayDayMonth(DateTime d) => AppStrings.dateWeekdayDayMonth(
+    _weekdays[d.weekday - 1],
+    d.day,
+    _months[d.month - 1],
+  );
 
   /// Plan times from minutes after midnight: 540 → "09:00".
   static String time24(int minutes) {
@@ -113,8 +100,10 @@ class Formatters {
   static String duration(int minutes) {
     final h = minutes ~/ 60;
     final m = minutes % 60;
-    if (h == 0) return '${m}m';
-    return m == 0 ? '${h}h' : '${h}h ${m}m';
+    if (h == 0) return AppStrings.shortMinutes(m);
+    return m == 0
+        ? AppStrings.shortHours(h)
+        : AppStrings.shortHoursMinutes(h, m);
   }
 
   /// Exchange rate with two decimals: "50.00".

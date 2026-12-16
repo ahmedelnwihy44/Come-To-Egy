@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
+import '../utils/data_text.dart';
 
 /// Segmented Tab (Figma 18:377): pill track (bg/subtle, 1 dp border/default,
 /// 4 dp padding) with a white selected pill (Shadow/sm) that slides.
@@ -69,7 +70,7 @@ class SegmentedTab extends StatelessWidget {
                                 ? AppColors.lightTextBrand
                                 : AppColors.lightTextSecondary,
                           ),
-                          child: Text(labels[i]),
+                          child: Text(tr(labels[i])),
                         ),
                       ),
                     ),

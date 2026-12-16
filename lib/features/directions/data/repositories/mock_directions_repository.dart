@@ -4,6 +4,7 @@ import '../../../../core/services/location_service.dart';
 import '../models/directions.dart';
 import 'directions_repository.dart';
 import 'mock_directions_data.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Mock backend for Get directions until the API is ready. Metro routes
 /// are found on the sample network; car times come from the distance.
@@ -66,13 +67,13 @@ class MockDirectionsRepository implements DirectionsRepository {
     String? city,
   }) async {
     await _wait();
-    final q = query.trim().toLowerCase();
+    final q = searchQuery(query);
     final region = city == null ? null : regionOf(city);
     final results = [
       for (final p in mockPoints.values)
         if ((q.isEmpty ||
-                p.name.toLowerCase().contains(q) ||
-                p.address.toLowerCase().contains(q)) &&
+                searchText(p.name).contains(q) ||
+                searchText(p.address).contains(q)) &&
             (region == null || regionOf(p.city) == region))
           p,
     ]..sort((a, b) => a.name.compareTo(b.name));

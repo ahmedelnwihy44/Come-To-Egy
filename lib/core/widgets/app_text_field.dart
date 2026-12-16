@@ -7,6 +7,7 @@ import '../resources/images.dart';
 import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Input component (Figma 5:58): label above a 52 dp field, optional leading
 /// icon and helper/error text. States: Default, Focused (2 dp border/focus),
@@ -183,7 +184,7 @@ class _AppTextFieldState extends State<AppTextField> {
       spacing: AppSpacing.s8,
       children: [
         Text(
-          widget.label,
+          tr(widget.label),
           style: AppTextStyles.body14SemiBold.copyWith(
             color: enabled
                 ? AppColors.lightTextPrimary
@@ -193,7 +194,7 @@ class _AppTextFieldState extends State<AppTextField> {
         field,
         if (message != null)
           Text(
-            message,
+            tr(message),
             style: AppTextStyles.caption12Regular.copyWith(
               color: hasError
                   ? AppColors.lightTextError

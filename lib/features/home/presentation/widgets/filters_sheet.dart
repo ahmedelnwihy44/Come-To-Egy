@@ -16,6 +16,7 @@ import '../../../../providers/filters_provider.dart';
 import '../../data/models/place_filters.dart';
 import '../../data/models/place_model.dart';
 import '../../data/repositories/places_repository.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Opens the Filters bottom sheet (Figma 110:11989) over the whole app.
 /// Returns the chosen filters, or null if the sheet was closed.
@@ -254,7 +255,7 @@ class FilterChipGroup extends StatelessWidget {
       spacing: AppSpacing.s10,
       children: [
         Text(
-          title,
+          tr(title),
           style: AppTextStyles.body14SemiBold.copyWith(
             color: AppColors.lightTextPrimary,
           ),

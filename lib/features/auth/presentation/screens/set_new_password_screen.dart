@@ -78,7 +78,7 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.newPasswordTitle),
+      appBar: AppTopBar(title: AppStrings.newPasswordTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -91,7 +91,7 @@ class _SetNewPasswordScreenState extends State<SetNewPasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s24,
             children: [
-              const AuthIntro(
+              AuthIntro(
                 icon: AppIcons.lock,
                 title: AppStrings.newPasswordHeading,
                 body: AppStrings.newPasswordBody,

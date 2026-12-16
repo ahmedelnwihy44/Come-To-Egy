@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/directions.dart';
 import 'directions_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 BoxDecoration get _card => BoxDecoration(
   color: AppColors.lightBgSurface,
@@ -55,18 +56,18 @@ class RouteSummaryCard extends StatelessWidget {
                   spacing: AppSpacing.s2,
                   children: [
                     if (recommended)
-                      const AppBadge(
+                      AppBadge(
                         label: AppStrings.recommendedBadge,
                         type: AppBadgeType.accent,
                       ),
                     Text(
-                      duration,
+                      tr(duration),
                       style: AppTextStyles.heading24Bold.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
                     ),
                     Text(
-                      subtitle,
+                      tr(subtitle),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextSecondary,
                       ),
@@ -121,7 +122,7 @@ class _EndRow extends StatelessWidget {
         SizedBox(
           width: AppSizes.summaryLabelWidth,
           child: Text(
-            label,
+            tr(label),
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.lightTextTertiary,
             ),
@@ -129,7 +130,7 @@ class _EndRow extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            value,
+            tr(value),
             style: AppTextStyles.body14SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
             ),
@@ -149,7 +150,7 @@ class RouteSectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      text,
+      tr(text),
       style: AppTextStyles.body16SemiBold.copyWith(
         color: AppColors.lightTextPrimary,
       ),
@@ -267,20 +268,20 @@ class MetroStepsCard extends StatelessWidget {
                       if (step.kind == MetroStepKind.ride)
                         _LinePill(line: step.line!),
                       Text(
-                        title,
+                        tr(title),
                         style: AppTextStyles.body14SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        detail,
+                        tr(detail),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
                       ),
                       if (step.kind == MetroStepKind.ride)
                         Text(
-                          AppStrings.stopsList(step.stops),
+                          tr(AppStrings.stopsList(step.stops)),
                           style: AppTextStyles.caption12Regular.copyWith(
                             color: AppColors.lightTextTertiary,
                           ),
@@ -322,7 +323,7 @@ class _LinePill extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.full),
       ),
       child: Text(
-        AppStrings.lineLabel(line),
+        tr(AppStrings.lineLabel(line)),
         style: AppTextStyles.caption12SemiBold.copyWith(
           color: metroLineTextColor(line),
         ),
@@ -363,7 +364,7 @@ class DetailRowsCard extends StatelessWidget {
                   SizedBox(
                     width: AppSizes.detailLabelWidth,
                     child: Text(
-                      rows[i].$1,
+                      tr(rows[i].$1),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextSecondary,
                       ),
@@ -371,7 +372,7 @@ class DetailRowsCard extends StatelessWidget {
                   ),
                   Expanded(
                     child: Text(
-                      rows[i].$2,
+                      tr(rows[i].$2),
                       style: AppTextStyles.body14Regular.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
@@ -428,7 +429,7 @@ class DriverAddressCard extends StatelessWidget {
             ],
           ),
           Text(
-            arabic,
+            tr(arabic),
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
             style: AppTextStyles.heading24Bold.copyWith(
@@ -436,7 +437,7 @@ class DriverAddressCard extends StatelessWidget {
             ),
           ),
           Text(
-            english,
+            tr(english),
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),
@@ -475,7 +476,7 @@ class NumberedStepsCard extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: Text(
-                    '${i + 1}',
+                    tr('${i + 1}'),
                     style: AppTextStyles.caption12SemiBold.copyWith(
                       color: AppColors.lightTextOnBrand,
                     ),
@@ -483,7 +484,7 @@ class NumberedStepsCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    steps[i],
+                    tr(steps[i]),
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
@@ -550,13 +551,13 @@ class RideAppCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        title,
+                        tr(title),
                         style: AppTextStyles.body14SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        body,
+                        tr(body),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),

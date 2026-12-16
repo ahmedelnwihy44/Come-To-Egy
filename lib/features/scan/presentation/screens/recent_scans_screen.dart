@@ -20,6 +20,7 @@ import '../../../../core/widgets/state_message.dart';
 import '../../../../providers/scan_provider.dart';
 import '../../data/models/scan_record.dart';
 import '../scan_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Recent scans (76:6167): filter chips, Today / Yesterday / Earlier
 /// groups, a 30-day note. Tapping a scan opens its result page.
@@ -56,7 +57,7 @@ class RecentScansScreen extends StatelessWidget {
               foregroundColor: AppColors.lightTextSecondary,
               textStyle: AppTextStyles.body14SemiBold,
             ),
-            child: const Text(AppStrings.cancel),
+            child: Text(AppStrings.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
@@ -64,7 +65,7 @@ class RecentScansScreen extends StatelessWidget {
               foregroundColor: AppColors.lightTextError,
               textStyle: AppTextStyles.body14SemiBold,
             ),
-            child: const Text(AppStrings.clear),
+            child: Text(AppStrings.clear),
           ),
         ],
       ),
@@ -91,7 +92,7 @@ class RecentScansScreen extends StatelessWidget {
         isNetworkError: provider.isNetworkError,
         onRetry: provider.load,
       ),
-      LoadState.empty => const CenteredState(
+      LoadState.empty => CenteredState(
         child: StateMessage(
           icon: AppIcons.scanLine,
           title: AppStrings.noScansTitle,
@@ -169,7 +170,7 @@ class _List extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.s20),
         if (groups.isEmpty)
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(AppSpacing.s24),
             child: StateMessage(
               icon: AppIcons.search,
@@ -187,7 +188,7 @@ class _List extends StatelessWidget {
                 Semantics(
                   header: true,
                   child: Text(
-                    _groupLabel(group),
+                    tr(_groupLabel(group)),
                     style: AppTextStyles.body14SemiBold.copyWith(
                       color: AppColors.lightTextSecondary,
                     ),
@@ -307,7 +308,7 @@ class _ScanRow extends StatelessWidget {
                 spacing: AppSpacing.s2,
                 children: [
                   Text(
-                    scan.name,
+                    tr(scan.name),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.body14SemiBold.copyWith(
@@ -315,7 +316,7 @@ class _ScanRow extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    AppStrings.scanRowLine(scan.locationLabel, when),
+                    tr(AppStrings.scanRowLine(scan.locationLabel, when)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.caption12Regular.copyWith(

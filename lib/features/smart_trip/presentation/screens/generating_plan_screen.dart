@@ -14,6 +14,7 @@ import '../../../../providers/plan_generation_provider.dart';
 import '../../data/models/create_trip_request.dart';
 import '../../data/models/plan_generation.dart';
 import '../smart_trip_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// "Building your trip…" (Figma 46:3583): the AI steps tick off one by one,
 /// then Plan review opens in place of this screen. Cancel stops the planner
@@ -92,7 +93,9 @@ class _GeneratingPlanScreenState extends State<GeneratingPlanScreen> {
                     ),
                   ),
                   Text(
-                    AppStrings.buildingTripBody(request.ticketCategory.label),
+                    tr(
+                      AppStrings.buildingTripBody(request.ticketCategory.label),
+                    ),
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextSecondary,
@@ -311,7 +314,7 @@ class _StepRow extends StatelessWidget {
             child: AnimatedDefaultTextStyle(
               duration: AppDurations.fast,
               style: AppTextStyles.body14Regular.copyWith(color: textColor),
-              child: Text(label),
+              child: Text(tr(label)),
             ),
           ),
         ],

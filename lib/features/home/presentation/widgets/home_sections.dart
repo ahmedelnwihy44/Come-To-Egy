@@ -29,7 +29,7 @@ class TopRatedSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.s12,
         children: [
-          const SectionHeader(title: AppStrings.topRatedTitle),
+          SectionHeader(title: AppStrings.topRatedTitle),
           TopRatedCarousel(places: places),
         ],
       ),

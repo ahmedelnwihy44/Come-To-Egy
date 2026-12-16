@@ -68,7 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 const _Header(),
                 SegmentedTab(
-                  labels: const [AppStrings.logIn, AppStrings.signUp],
+                  labels: [AppStrings.logIn, AppStrings.signUp],
                   selectedIndex: _tab.index,
                   onChanged: _select,
                 ),

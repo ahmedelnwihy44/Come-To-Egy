@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/directions.dart';
+import '../../../../core/utils/data_text.dart';
 
 // ---------------------------------------------------------------------------
 // Labels shared by the list and the route screens.
@@ -48,7 +49,7 @@ String optionSubtitle(RouteOption option) {
   final trip = option.longTrip;
   return switch (option.mode) {
     TravelMode.metro => AppStrings.metroOptionLine(
-      option.lines.map(AppStrings.lineLabel).join(' → '),
+      option.lines.map(AppStrings.lineLabel).join(' ${AppStrings.routeArrow} '),
       option.stopCount,
     ),
     TravelMode.ride => AppStrings.rideOptionLine,
@@ -274,13 +275,13 @@ class _PointRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      label,
+                      tr(label),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextTertiary,
                       ),
                     ),
                     Text(
-                      name,
+                      tr(name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body14SemiBold.copyWith(
@@ -289,7 +290,7 @@ class _PointRow extends StatelessWidget {
                     ),
                     if (subtitle.isNotEmpty)
                       Text(
-                        subtitle,
+                        tr(subtitle),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.caption12Regular.copyWith(
@@ -365,18 +366,18 @@ class RouteOptionCard extends StatelessWidget {
                     spacing: option.recommended ? AppSpacing.s2 : 0,
                     children: [
                       if (option.recommended)
-                        const AppBadge(
+                        AppBadge(
                           label: AppStrings.recommendedBadge,
                           type: AppBadgeType.accent,
                         ),
                       Text(
-                        title,
+                        tr(title),
                         style: AppTextStyles.body16SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        subtitle,
+                        tr(subtitle),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
@@ -385,7 +386,7 @@ class RouteOptionCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  duration,
+                  tr(duration),
                   style: AppTextStyles.body16SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
@@ -444,13 +445,13 @@ class OptionsHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          title,
+          tr(title),
           style: AppTextStyles.body16SemiBold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
         ),
         Text(
-          subtitle,
+          tr(subtitle),
           style: AppTextStyles.caption12Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),
@@ -534,14 +535,14 @@ class DirectionsStateBlock extends StatelessWidget {
                 ),
               ),
               Text(
-                title,
+                tr(title),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.heading20SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                body,
+                tr(body),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,

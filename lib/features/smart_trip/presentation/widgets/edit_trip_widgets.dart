@@ -15,6 +15,7 @@ import '../../data/models/ticket_category.dart';
 import '../smart_trip_navigation.dart';
 import 'budget_step.dart';
 import 'wizard_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Budget amount row of Edit trip (50:5196): currency picker + amount in
 /// that currency. An empty amount means an open budget.
@@ -174,7 +175,7 @@ class EditInterests extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: WizardLabel(AppStrings.interests)),
+            Expanded(child: WizardLabel(AppStrings.interests)),
             if (onChange != null)
               Semantics(
                 button: true,
@@ -223,7 +224,7 @@ class TicketCategoryField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.s8,
       children: [
-        const WizardLabel(AppStrings.ticketCategory),
+        WizardLabel(AppStrings.ticketCategory),
         Semantics(
           button: true,
           label: AppStrings.ticketCategory,
@@ -253,7 +254,7 @@ class TicketCategoryField extends StatelessWidget {
                     ),
                     Expanded(
                       child: Text(
-                        category.label,
+                        tr(category.label),
                         style: AppTextStyles.body16Regular.copyWith(
                           color: enabled
                               ? AppColors.lightTextPrimary
@@ -335,14 +336,14 @@ class _SheetFrame extends StatelessWidget {
               spacing: AppSpacing.s4,
               children: [
                 Text(
-                  title,
+                  tr(title),
                   style: AppTextStyles.heading20SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
                 if (body != null)
                   Text(
-                    body!,
+                    tr(body!),
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextSecondary,
                     ),
@@ -421,7 +422,7 @@ class _InterestsSheetState extends State<_InterestsSheet> {
           ],
         ),
         Text(
-          AppStrings.selectedCount(_ids.length),
+          tr(AppStrings.selectedCount(_ids.length)),
           style: AppTextStyles.caption12SemiBold.copyWith(
             color: AppColors.lightTextBrand,
           ),

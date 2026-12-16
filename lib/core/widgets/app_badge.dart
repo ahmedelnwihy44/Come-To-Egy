@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
+import '../utils/data_text.dart';
 
 enum AppBadgeType { accent, neutral, success, error, warning, brand }
 
@@ -57,7 +58,7 @@ class AppBadge extends StatelessWidget {
           vertical: AppSpacing.s2,
         ),
         child: Text(
-          label,
+          tr(label),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.caption12SemiBold.copyWith(color: foreground),

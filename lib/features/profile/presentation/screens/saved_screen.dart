@@ -21,6 +21,7 @@ import '../../../../providers/saved_places_provider.dart';
 import '../../../home/presentation/home_navigation.dart';
 import '../../../hotels/presentation/hotels_navigation.dart';
 import '../../../hotels/presentation/widgets/hotel_card.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Saved (Figma 88:7142): Places / Hotels tabs, city chips and cards with
 /// a bookmark to remove. Bottom nav visible.
@@ -81,7 +82,7 @@ class _SavedScreenState extends State<SavedScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.savedTitle),
+      appBar: AppTopBar(title: AppStrings.savedTitle),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -249,7 +250,7 @@ class _SavedCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      tr(title),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -257,7 +258,7 @@ class _SavedCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      meta,
+                      tr(meta),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(

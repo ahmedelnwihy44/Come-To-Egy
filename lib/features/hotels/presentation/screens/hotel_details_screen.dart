@@ -58,7 +58,7 @@ class HotelDetailsScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: AppSizes.heroTopBarHeight),
           child: provider.isNotFound
-              ? const CenteredState(
+              ? CenteredState(
                   child: StateMessage(
                     icon: AppIcons.search,
                     title: AppStrings.errorNotFoundTitle,
@@ -161,7 +161,7 @@ class _Content extends StatelessWidget {
               children: [
                 HotelTitleBlock(details: details, onAddressTap: onAddressTap),
                 _Section(
-                  header: const SectionHeader(title: AppStrings.aboutThisHotel),
+                  header: SectionHeader(title: AppStrings.aboutThisHotel),
                   child: OverviewCard(
                     text: details.about,
                     expanded: provider.aboutExpanded,
@@ -185,9 +185,7 @@ class _Content extends StatelessWidget {
                   ),
                 if (details.nearby.isNotEmpty)
                   _Section(
-                    header: const SectionHeader(
-                      title: AppStrings.nearbyLandmarks,
-                    ),
+                    header: SectionHeader(title: AppStrings.nearbyLandmarks),
                     child: NearbyCard(
                       items: details.nearby,
                       onTap: (n) => openPlaceDetails(context, n.placeId!),

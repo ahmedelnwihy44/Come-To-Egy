@@ -192,7 +192,8 @@ class AppSizes {
   static const double optionIcon = 36;
   static const double chipIcon = 18;
   static const double moveArrow = 12;
-  static const double fundDiffMaxWidth = 120;
+  static const double fundDiffMaxWidth =
+      132; // Arabic "+200 للرصيد الاحتياطي" (233:16557)
 
   // Memories (50:5396, 50:5510)
   static const double discoveriesIcon = 52;

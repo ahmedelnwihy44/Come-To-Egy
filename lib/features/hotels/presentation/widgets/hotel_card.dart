@@ -16,6 +16,7 @@ import '../../../../providers/saved_places_provider.dart';
 import '../../../home/presentation/widgets/place_cards.dart';
 import '../../data/models/hotel_model.dart';
 import '../hotel_labels.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Hotel Card (Figma 82:6389): photo with badge and heart, name + rating,
 /// location, tags, divider and "View details".
@@ -92,7 +93,7 @@ class HotelCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            hotel.name,
+                            tr(hotel.name),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.body16SemiBold.copyWith(
@@ -116,7 +117,7 @@ class HotelCard extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            hotel.locationLine,
+                            tr(hotel.locationLine),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.caption12Regular.copyWith(
@@ -196,10 +197,16 @@ class HotelRating extends StatelessWidget {
             color: AppColors.lightTextPrimary,
           ),
         ),
-        Text(
-          AppStrings.countInBrackets(Formatters.compactCount(reviewCount)),
-          style: AppTextStyles.caption12Regular.copyWith(
-            color: AppColors.lightTextTertiary,
+        Flexible(
+          child: Text(
+            tr(
+              AppStrings.countInBrackets(Formatters.compactCount(reviewCount)),
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.caption12Regular.copyWith(
+              color: AppColors.lightTextTertiary,
+            ),
           ),
         ),
       ],
@@ -226,7 +233,7 @@ class HotelTag extends StatelessWidget {
           vertical: AppSpacing.s2,
         ),
         child: Text(
-          label,
+          tr(label),
           style: AppTextStyles.caption12Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),

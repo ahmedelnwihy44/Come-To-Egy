@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/app_image.dart';
 import '../../../../providers/scan_provider.dart';
 import '../../../smart_trip/data/models/trip_model.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// "Recognized · 98% match" pill on the hero (67:5577).
 class RecognizedPill extends StatelessWidget {
@@ -47,7 +48,7 @@ class RecognizedPill extends StatelessWidget {
           ),
           Flexible(
             child: Text(
-              label,
+              tr(label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.caption12SemiBold.copyWith(
@@ -194,7 +195,9 @@ class ScanSaveCard extends StatelessWidget {
                       type: inTrip ? AppBadgeType.brand : AppBadgeType.neutral,
                     ),
                     Text(
-                      inTrip ? trip.tripName : AppStrings.saveItToDiscoveries,
+                      tr(
+                        inTrip ? trip.tripName : AppStrings.saveItToDiscoveries,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -202,13 +205,15 @@ class ScanSaveCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      inTrip
-                          ? AppStrings.tripStopLine(
-                              trip.dayNumber,
-                              Formatters.weekdayDayMonth(trip.date),
-                              trip.stopName,
-                            )
-                          : AppStrings.personalCollection,
+                      tr(
+                        inTrip
+                            ? AppStrings.tripStopLine(
+                                trip.dayNumber,
+                                Formatters.weekdayDayMonth(trip.date),
+                                trip.stopName,
+                              )
+                            : AppStrings.personalCollection,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(
@@ -222,7 +227,7 @@ class ScanSaveCard extends StatelessWidget {
           ),
           if (!saved)
             Text(
-              inTrip ? AppStrings.keepWithTrip : AppStrings.notInTripBody,
+              tr(inTrip ? AppStrings.keepWithTrip : AppStrings.notInTripBody),
               style: AppTextStyles.body14Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
@@ -249,7 +254,7 @@ class _LinkButton extends StatelessWidget {
         foregroundColor: AppColors.lightTextBrand,
         textStyle: AppTextStyles.body14SemiBold,
       ),
-      child: Text(label),
+      child: Text(tr(label)),
     );
   }
 }
@@ -286,7 +291,7 @@ class SavedNote extends StatelessWidget {
             child: Semantics(
               liveRegion: true,
               child: Text(
-                label,
+                tr(label),
                 style: AppTextStyles.body14SemiBold.copyWith(
                   color: AppColors.lightTextSuccess,
                 ),
@@ -303,7 +308,7 @@ class SavedNote extends StatelessWidget {
               foregroundColor: AppColors.lightTextBrand,
               textStyle: AppTextStyles.body14SemiBold,
             ),
-            child: const Text(AppStrings.view),
+            child: Text(AppStrings.view),
           ),
         ],
       ),
@@ -389,7 +394,7 @@ class ScanToast extends StatelessWidget {
               child: Semantics(
                 liveRegion: true,
                 child: Text(
-                  message,
+                  tr(message),
                   style: AppTextStyles.body14SemiBold.copyWith(
                     color: AppColors.white,
                   ),
@@ -406,7 +411,7 @@ class ScanToast extends StatelessWidget {
                 foregroundColor: AppColors.toastLink,
                 textStyle: AppTextStyles.body14SemiBold,
               ),
-              child: const Text(AppStrings.view),
+              child: Text(AppStrings.view),
             ),
           ],
         ),
@@ -457,7 +462,7 @@ Future<SaveDestination?> showAddToTripSheet(
           trip.dayNumber,
         ),
       ),
-      const _Option(
+      _Option(
         destination: SaveDestination.discoveries,
         icon: AppIcons.scan,
         title: AppStrings.myDiscoveries,
@@ -486,7 +491,7 @@ Future<SaveDestination?> showSaveToDiscoveriesSheet(
     body: AppStrings.discoveriesSheetBody(placeName),
     photoUrl: photoUrl,
     placeName: placeName,
-    options: const [
+    options: [
       _Option(
         destination: SaveDestination.discoveries,
         icon: AppIcons.scan,
@@ -582,14 +587,14 @@ class _SaveSheetState extends State<_SaveSheet> {
               Semantics(
                 header: true,
                 child: Text(
-                  widget.title,
+                  tr(widget.title),
                   style: AppTextStyles.heading20SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
               ),
               Text(
-                widget.body,
+                tr(widget.body),
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -705,13 +710,13 @@ class _OptionCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        option.title,
+                        tr(option.title),
                         style: AppTextStyles.body14SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        option.subtitle,
+                        tr(option.subtitle),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),

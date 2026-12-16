@@ -46,7 +46,7 @@ class ReportOptions {
   ReportOptions._();
 
   /// Report this review (272:10861).
-  static const List<ReportOption<ReviewReportReason>> review = [
+  static List<ReportOption<ReviewReportReason>> get review => [
     ReportOption(
       ReviewReportReason.offensive,
       AppIcons.triangleAlert,
@@ -74,7 +74,7 @@ class ReportOptions {
   ];
 
   /// Report this photo (272:11152).
-  static const List<ReportOption<PhotoReportReason>> photo = [
+  static List<ReportOption<PhotoReportReason>> get photo => [
     ReportOption(
       PhotoReportReason.notThisPlace,
       AppIcons.mapPin,

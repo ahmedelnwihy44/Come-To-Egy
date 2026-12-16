@@ -60,7 +60,7 @@ class _DetailsStepState extends State<DetailsStep> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.s20,
       children: [
-        const WizardHeading(
+        WizardHeading(
           title: AppStrings.planYourTrip,
           body: AppStrings.planYourTripBody,
         ),
@@ -83,7 +83,7 @@ class _DetailsStepState extends State<DetailsStep> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.s8,
           children: [
-            const WizardLabel(AppStrings.numberOfDays),
+            WizardLabel(AppStrings.numberOfDays),
             DaysStepper(
               days: provider.days,
               rangeLabel: Formatters.dateRange(
@@ -101,16 +101,16 @@ class _DetailsStepState extends State<DetailsStep> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.s8,
           children: [
-            const WizardLabel(AppStrings.nationality),
+            WizardLabel(AppStrings.nationality),
             SegmentedTab(
-              labels: const [AppStrings.egyptian, AppStrings.foreign],
+              labels: [AppStrings.egyptian, AppStrings.foreign],
               selectedIndex: provider.travellerType.index,
               onChanged: (i) =>
                   provider.setTravellerType(TravellerType.values[i]),
             ),
           ],
         ),
-        const WizardLabel(
+        WizardLabel(
           AppStrings.ticketCategory,
           hint: AppStrings.ticketCategoryBody,
         ),

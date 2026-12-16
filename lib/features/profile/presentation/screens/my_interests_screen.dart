@@ -15,6 +15,7 @@ import '../../../../core/widgets/error_state_view.dart';
 import '../../../../providers/profile_provider.dart';
 import '../../../interests/presentation/widgets/interests_grid.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// My interests (Figma 88:7485): the onboarding Interest Tiles, at least 3.
 class MyInterestsScreen extends StatelessWidget {
@@ -38,7 +39,7 @@ class MyInterestsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.myInterestsTitle),
+      appBar: AppTopBar(title: AppStrings.myInterestsTitle),
       body: provider.state == LoadState.error
           ? ErrorStateView(
               isNetworkError: provider.isNetworkError,
@@ -117,9 +118,11 @@ class _SelectionNote extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                enough
-                    ? AppStrings.interestsSelectedNote(count)
-                    : AppStrings.interestsMinNote,
+                tr(
+                  enough
+                      ? AppStrings.interestsSelectedNote(count)
+                      : AppStrings.interestsMinNote,
+                ),
                 style: AppTextStyles.caption12SemiBold.copyWith(color: color),
               ),
             ),

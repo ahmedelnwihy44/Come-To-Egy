@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../resources/colors.dart';
 import '../resources/dimens.dart';
+import '../resources/images.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 enum AppButtonType { primary, secondary, ghost, accent, danger }
 
@@ -16,6 +18,12 @@ enum AppButtonSize { large, small }
 /// Danger (red, white text: "Delete account" 98:8379, "Log out" 98:8519).
 /// [isLoading] shows a spinner and blocks taps; [onPressed] null = Disabled.
 class AppButton extends StatelessWidget {
+  static const Set<String> _directionalIcons = {
+    AppIcons.arrowRight,
+    AppIcons.arrowLeft,
+    AppIcons.chevronRight,
+  };
+
   const AppButton({
     super.key,
     required this.label,
@@ -137,11 +145,13 @@ class AppButton extends StatelessWidget {
                 AppIcon(
                   leadingIcon!,
                   size: isSmall ? AppSizes.iconSmallButton : AppSizes.iconMd,
+                  // Arrows point the other way in Arabic (RTL).
+                  mirrorInRtl: _directionalIcons.contains(leadingIcon),
                   color: onPressed == null
                       ? AppColors.lightTextDisabled
                       : foreground,
                 ),
-              Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+              Flexible(child: Text(tr(label), overflow: TextOverflow.ellipsis)),
             ],
           );
 

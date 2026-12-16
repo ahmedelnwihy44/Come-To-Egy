@@ -29,7 +29,7 @@ class GetDirectionsScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppTopBar(title: AppStrings.getDirections),
+            AppTopBar(title: AppStrings.getDirections),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -169,7 +169,7 @@ class _Body extends StatelessWidget {
         secondaryIcon: AppIcons.externalLink,
         onSecondary: maps,
       ),
-      DirectionsIssue.samePlace => const TripNote(
+      DirectionsIssue.samePlace => TripNote(
         text: AppStrings.samePlaceNote,
         icon: AppIcons.triangleAlert,
         tone: TripNoteTone.error,
@@ -220,10 +220,7 @@ class _Options extends StatelessWidget {
             tone: TripNoteTone.accent,
           ),
         if (best?.mode == TravelMode.flight)
-          const TripNote(
-            text: AppStrings.flightTimeOnly,
-            tone: TripNoteTone.plain,
-          ),
+          TripNote(text: AppStrings.flightTimeOnly, tone: TripNoteTone.plain),
         AppButton(
           label: AppStrings.openInGoogleMaps,
           leadingIcon: AppIcons.externalLink,

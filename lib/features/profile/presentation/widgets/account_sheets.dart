@@ -12,6 +12,7 @@ import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../providers/profile_provider.dart';
 import '../profile_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Delete account (Figma 98:8379): a centred dialog; the red button
 /// unlocks when DELETE is typed.
@@ -76,7 +77,7 @@ class _Intro extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            title,
+            tr(title),
             textAlign: TextAlign.center,
             style: AppTextStyles.heading20SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
@@ -84,7 +85,7 @@ class _Intro extends StatelessWidget {
           ),
         ),
         Text(
-          body,
+          tr(body),
           textAlign: TextAlign.center,
           style: AppTextStyles.body14Regular.copyWith(
             color: AppColors.lightTextSecondary,
@@ -140,7 +141,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _Intro(
+            _Intro(
               icon: AppIcons.triangleAlert,
               circle: AppSizes.dialogIconCircle,
               iconSize: AppSizes.iconDialog,
@@ -217,7 +218,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _Intro(
+            _Intro(
               icon: AppIcons.logOut,
               circle: AppSizes.sheetIconCircle,
               iconSize: AppSizes.iconSheet,

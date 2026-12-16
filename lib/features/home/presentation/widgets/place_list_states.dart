@@ -20,7 +20,7 @@ Widget? placeListState({
     isNetworkError: isNetworkError,
     onRetry: onRetry,
   ),
-  LoadState.empty => const StateMessage(
+  LoadState.empty => StateMessage(
     icon: AppIcons.search,
     title: AppStrings.categoryEmptyTitle,
     message: AppStrings.noPlacesListBody,

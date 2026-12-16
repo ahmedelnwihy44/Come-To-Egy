@@ -19,6 +19,7 @@ import '../../data/models/trip_plan.dart';
 import '../../data/repositories/trips_repository.dart';
 import 'plan_review_widgets.dart';
 import 'trip_cards.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Opens the Replace place sheet (47:3909) for [place]. Returns the picked
 /// place, or null if the sheet was closed.
@@ -93,20 +94,22 @@ class ReplacePlaceSheet extends StatelessWidget {
             spacing: AppSpacing.s4,
             children: [
               Text(
-                AppStrings.replacePlaceTitle(place.name),
+                tr(AppStrings.replacePlaceTitle(place.name)),
                 style: AppTextStyles.heading20SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                cost == null
-                    ? AppStrings.replaceBodyUnpriced(
-                        partOfDay(place.startMinutes),
-                      )
-                    : AppStrings.replaceBodyPriced(
-                        planPrice(cost),
-                        partOfDay(place.startMinutes),
-                      ),
+                tr(
+                  cost == null
+                      ? AppStrings.replaceBodyUnpriced(
+                          partOfDay(place.startMinutes),
+                        )
+                      : AppStrings.replaceBodyPriced(
+                          planPrice(cost),
+                          partOfDay(place.startMinutes),
+                        ),
+                ),
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -208,7 +211,7 @@ class _OptionsSection extends StatelessWidget {
       spacing: AppSpacing.s14,
       children: [
         Text(
-          label,
+          tr(label),
           style: AppTextStyles.caption12SemiBold.copyWith(
             color: AppColors.lightTextSecondary,
           ),
@@ -239,7 +242,7 @@ class _InlineMessage extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            text,
+            tr(text),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),
@@ -317,14 +320,16 @@ class _OptionTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        option.name,
+                        tr(option.name),
                         style: AppTextStyles.body14SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        '${option.area} · '
-                        '${Formatters.duration(option.durationMinutes)}',
+                        tr(
+                          '${option.area} · '
+                          '${Formatters.duration(option.durationMinutes)}',
+                        ),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
@@ -333,21 +338,25 @@ class _OptionTile extends StatelessWidget {
                         spacing: AppSpacing.s6,
                         children: [
                           Text(
-                            planPrice(option.priceEgp),
+                            tr(planPrice(option.priceEgp)),
                             style: AppTextStyles.caption12SemiBold.copyWith(
                               color: AppColors.lightTextPrimary,
                             ),
                           ),
                           if (saving != null)
                             Text(
-                              AppStrings.saves(Formatters.egp(saving!)),
+                              tr(AppStrings.saves(Formatters.egp(saving!))),
                               style: AppTextStyles.caption12SemiBold.copyWith(
                                 color: AppColors.lightTextSuccess,
                               ),
                             ),
                           if (extraCost != null)
                             Text(
-                              AppStrings.costsMore(Formatters.egp(extraCost!)),
+                              tr(
+                                AppStrings.costsMore(
+                                  Formatters.egp(extraCost!),
+                                ),
+                              ),
                               style: AppTextStyles.caption12SemiBold.copyWith(
                                 color: AppColors.lightTextWarning,
                               ),

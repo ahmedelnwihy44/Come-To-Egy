@@ -2,6 +2,8 @@
 /// discoveries and the help centre.
 library;
 
+import '../../../../core/utils/data_text.dart';
+
 /// The signed-in user's profile (Figma 87:6854, Edit profile 88:7041).
 class UserProfile {
   const UserProfile({
@@ -28,14 +30,16 @@ class UserProfile {
   /// Upload URL (a data URI in the mock).
   final String? photoUrl;
 
-  /// "SA" for "Sara Ahmed".
+  /// "SA" for "Sara Ahmed" (from the name as shown, so Arabic in Arabic).
   String get initials {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
+    final parts = tr(fullName).trim().split(RegExp(r'\s+'));
     final letters = parts
         .where((p) => p.isNotEmpty)
         .take(2)
         .map((p) => p[0].toUpperCase());
-    return letters.join();
+    // Arabic initials are spaced, as in the Arabic Figma ("س أ").
+    final arabic = RegExp('[\u0600-\u06FF]').hasMatch(parts.first);
+    return letters.join(arabic ? ' ' : '');
   }
 
   UserProfile copyWith({

@@ -12,6 +12,7 @@ import 'mock_memories_data.dart';
 import 'mock_plan_data.dart';
 import 'mock_trip_edit.dart';
 import 'trips_repository.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Fake Smart Trip API with network-like delays, built around "today" so the
 /// active trip is always on day 2 (sample data from Figma 46:2941).
@@ -376,12 +377,12 @@ class MockTripsRepository implements TripsRepository {
     String query,
   ) async {
     await _request(delay);
-    final q = query.trim().toLowerCase();
+    final q = searchQuery(query);
     if (q.isEmpty) return const [];
     final inPlan = _plan(planId).places.map((p) => p.placeId).toSet();
     return searchablePlaces
         .where((p) => !inPlan.contains(p.id))
-        .where((p) => p.name.toLowerCase().contains(q))
+        .where((p) => searchText(p.name).contains(q))
         .map((p) => ReplacementOption.fromJson(p.toOption().toJson()))
         .toList();
   }

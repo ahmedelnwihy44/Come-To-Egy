@@ -13,6 +13,7 @@ import '../photo_viewer.dart';
 import '../place_image.dart';
 import '../rating_stars.dart';
 import 'review_labels.dart';
+import '../../utils/data_text.dart';
 
 /// Review card (hotel 83:6786, place 270:10771): initials avatar, name,
 /// "Country · Couple · Nov 2026", stars, title, text, photos, "Helpful (24)"
@@ -81,7 +82,7 @@ class ReviewCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Text(
-                  review.initials,
+                  tr(review.initials),
                   style: AppTextStyles.body14SemiBold.copyWith(color: avatarFg),
                 ),
               ),
@@ -94,7 +95,7 @@ class ReviewCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            review.authorName,
+                            tr(review.authorName),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.body14SemiBold.copyWith(
@@ -103,14 +104,14 @@ class ReviewCard extends StatelessWidget {
                           ),
                         ),
                         if (review.isMine)
-                          const AppBadge(
+                          AppBadge(
                             label: AppStrings.yourReviewTag,
                             type: AppBadgeType.accent,
                           ),
                       ],
                     ),
                     Text(
-                      meta,
+                      tr(meta),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(
@@ -124,13 +125,13 @@ class ReviewCard extends StatelessWidget {
             ],
           ),
           Text(
-            review.title,
+            tr(review.title),
             style: AppTextStyles.body16SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
             ),
           ),
           Text(
-            review.text,
+            tr(review.text),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),
@@ -193,7 +194,7 @@ class ReviewCard extends StatelessWidget {
                               : AppColors.lightIconSecondary,
                         ),
                         Text(
-                          AppStrings.helpfulCount(helpfulCount),
+                          tr(AppStrings.helpfulCount(helpfulCount)),
                           style: AppTextStyles.caption12SemiBold.copyWith(
                             color: AppColors.lightTextSecondary,
                           ),

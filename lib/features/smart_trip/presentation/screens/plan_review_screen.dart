@@ -55,7 +55,7 @@ class PlanReviewScreen extends StatelessWidget {
               child: AppTopBar(
                 title: AppStrings.yourPlan,
                 // Figma shows a "more" button but no menu for it yet.
-                action: const AppIconButton(
+                action: AppIconButton(
                   icon: AppIcons.moreVertical,
                   semanticLabel: AppStrings.moreOptions,
                   onPressed: null,

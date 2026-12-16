@@ -18,6 +18,7 @@ import '../../../../providers/interests_provider.dart';
 import '../../data/models/otp_models.dart';
 import '../auth_navigation.dart';
 import '../widgets/auth_intro.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Verify OTP (Figma 21:720): 6 OTP cells (auto-advance, backspace, paste,
 /// SMS autofill), resend countdown, Verify. Submits automatically when the
@@ -127,7 +128,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.verificationTitle),
+      appBar: AppTopBar(title: AppStrings.verificationTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -144,9 +145,11 @@ class _OtpScreenState extends State<OtpScreen> {
               title: AppStrings.verifyHeading,
               bodySpan: TextSpan(
                 children: [
-                  TextSpan(text: AppStrings.otpSentTo(AuthProvider.otpLength)),
                   TextSpan(
-                    text: auth.otpDestination ?? '',
+                    text: tr(AppStrings.otpSentTo(AuthProvider.otpLength)),
+                  ),
+                  TextSpan(
+                    text: tr(auth.otpDestination ?? ''),
                     style: AppTextStyles.body16SemiBold.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
@@ -171,7 +174,7 @@ class _OtpScreenState extends State<OtpScreen> {
                 ),
                 if (error != null)
                   Text(
-                    error,
+                    tr(error),
                     textAlign: TextAlign.center,
                     style: AppTextStyles.caption12Regular.copyWith(
                       color: AppColors.lightTextError,
@@ -183,7 +186,7 @@ class _OtpScreenState extends State<OtpScreen> {
               child: Text.rich(
                 TextSpan(
                   children: [
-                    const TextSpan(text: AppStrings.didntGetCode),
+                    TextSpan(text: AppStrings.didntGetCode),
                     WidgetSpan(
                       alignment: PlaceholderAlignment.baseline,
                       baseline: TextBaseline.alphabetic,
@@ -192,9 +195,11 @@ class _OtpScreenState extends State<OtpScreen> {
                         child: GestureDetector(
                           onTap: canResend ? _resend : null,
                           child: Text(
-                            canResend
-                                ? AppStrings.resendCode
-                                : AppStrings.resendIn(_countdownLabel),
+                            tr(
+                              canResend
+                                  ? AppStrings.resendCode
+                                  : AppStrings.resendIn(_countdownLabel),
+                            ),
                             style: AppTextStyles.body14SemiBold.copyWith(
                               color: AppColors.lightTextBrand,
                             ),

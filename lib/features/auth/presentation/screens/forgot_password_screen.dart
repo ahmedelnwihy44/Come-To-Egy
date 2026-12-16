@@ -60,7 +60,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.forgotPasswordTitle),
+      appBar: AppTopBar(title: AppStrings.forgotPasswordTitle),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -72,7 +72,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.s24,
           children: [
-            const AuthIntro(
+            AuthIntro(
               icon: AppIcons.lock,
               title: AppStrings.forgotPasswordHeading,
               body: AppStrings.forgotPasswordBody,

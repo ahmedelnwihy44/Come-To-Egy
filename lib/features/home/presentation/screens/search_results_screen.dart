@@ -18,6 +18,7 @@ import '../../../../providers/search_provider.dart';
 import '../../data/models/search_result_model.dart';
 import '../home_navigation.dart';
 import '../widgets/place_cards.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Search results (Figma 37:979): active search bar, "Showing results for",
 /// matching categories and landmarks. Also lists Filters sheet results.
@@ -138,7 +139,7 @@ class _Results extends StatelessWidget {
     switch (provider.state) {
       case LoadState.initial:
         return message(
-          const StateMessage(
+          StateMessage(
             icon: AppIcons.search,
             title: AppStrings.searchPromptTitle,
             message: AppStrings.searchPromptBody,
@@ -193,14 +194,14 @@ class _Results extends StatelessWidget {
       ),
       children: [
         Text(
-          summary,
+          tr(summary),
           style: AppTextStyles.body14Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),
         ),
         if (provider.categories.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.s20),
-          const SectionHeader(title: AppStrings.categories),
+          SectionHeader(title: AppStrings.categories),
           const SizedBox(height: AppSpacing.s12),
           for (final match in provider.categories)
             Padding(
@@ -271,7 +272,7 @@ class _CategoryResultRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      c.name,
+                      tr(c.name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -279,7 +280,7 @@ class _CategoryResultRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      subtitle,
+                      tr(subtitle),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(

@@ -10,6 +10,7 @@ import '../../../../core/resources/text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/app_image.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Frosted circle over the camera (Close, Flash, Recent): black 38%,
 /// white 18% border, 6 dp blur.
@@ -136,7 +137,7 @@ class CameraTopBar extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Text(
-              title,
+              tr(title),
               style: AppTextStyles.body16SemiBold.copyWith(
                 color: AppColors.white,
               ),
@@ -385,7 +386,7 @@ class CameraControls extends StatelessWidget {
         spacing: AppSpacing.s8,
         children: [
           button,
-          Text(text, style: label),
+          Text(tr(text), style: label),
         ],
       ),
     );
@@ -524,14 +525,14 @@ class CameraMessage extends StatelessWidget {
             color: AppColors.white,
           ),
           Text(
-            title,
+            tr(title),
             textAlign: TextAlign.center,
             style: AppTextStyles.body16SemiBold.copyWith(
               color: AppColors.white,
             ),
           ),
           Text(
-            body,
+            tr(body),
             textAlign: TextAlign.center,
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.overlayWhite85,
@@ -693,7 +694,7 @@ class NotRecognizedSheet extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            text,
+            tr(text),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextPrimary,
             ),

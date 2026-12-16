@@ -7,6 +7,7 @@ import '../../../../core/resources/text_styles.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/notification_model.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Notification Item (Figma 109:11874): unread rows are tinted
 /// (bg/brand-subtle) and show a gold dot.
@@ -74,7 +75,7 @@ class NotificationItem extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            notification.title,
+                            tr(notification.title),
                             style: AppTextStyles.body14SemiBold.copyWith(
                               color: AppColors.lightTextPrimary,
                             ),
@@ -89,7 +90,7 @@ class NotificationItem extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      notification.body,
+                      tr(notification.body),
                       style: AppTextStyles.body14Regular.copyWith(
                         color: AppColors.lightTextSecondary,
                       ),

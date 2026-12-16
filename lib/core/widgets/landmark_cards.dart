@@ -11,6 +11,7 @@ import 'app_icon.dart';
 import 'app_top_bar.dart';
 import 'place_image.dart';
 import 'rating_summary.dart';
+import '../utils/data_text.dart';
 
 /// Card data, so the cards don't depend on a feature's model.
 class LandmarkCardData {
@@ -59,7 +60,11 @@ class _SearchesRow extends StatelessWidget {
         ),
         Flexible(
           child: Text(
-            AppStrings.searchesCount(Formatters.compactCount(data.searchCount)),
+            tr(
+              AppStrings.searchesCount(
+                Formatters.compactCount(data.searchCount),
+              ),
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption12Regular.copyWith(
@@ -178,7 +183,7 @@ class LandmarkCardCompact extends StatelessWidget {
                     spacing: AppSpacing.s2,
                     children: [
                       Text(
-                        data.name,
+                        tr(data.name),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.body16SemiBold.copyWith(
@@ -206,8 +211,10 @@ class LandmarkCardCompact extends StatelessWidget {
                           ),
                           Flexible(
                             child: Text(
-                              AppStrings.searchesCount(
-                                Formatters.compactCount(data.searchCount),
+                              tr(
+                                AppStrings.searchesCount(
+                                  Formatters.compactCount(data.searchCount),
+                                ),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -286,7 +293,7 @@ class LandmarkCardHorizontal extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              data.name,
+                              tr(data.name),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.body16SemiBold.copyWith(
@@ -421,7 +428,7 @@ class LandmarkCardVertical extends StatelessWidget {
                   spacing: AppSpacing.s8,
                   children: [
                     Text(
-                      data.name,
+                      tr(data.name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -448,7 +455,7 @@ class LandmarkCardVertical extends StatelessWidget {
                         ),
                         if (priceLabel != null)
                           Text(
-                            priceLabel!,
+                            tr(priceLabel!),
                             style: AppTextStyles.body14SemiBold.copyWith(
                               color: AppColors.lightTextBrand,
                             ),
@@ -486,7 +493,7 @@ class _IconText extends StatelessWidget {
         AppIcon(icon, size: iconSize, color: AppColors.lightIconSecondary),
         Expanded(
           child: Text(
-            text,
+            tr(text),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption12Regular.copyWith(

@@ -6,6 +6,7 @@ import '../../resources/strings.dart';
 import '../../resources/text_styles.dart';
 import '../../utils/formatters.dart';
 import '../rating_stars.dart';
+import '../../utils/data_text.dart';
 
 /// "4.7 ★★★★☆ 312 reviews" next to the 5→1 distribution bars.
 class RatingSummaryCard extends StatelessWidget {
@@ -45,7 +46,7 @@ class RatingSummaryCard extends StatelessWidget {
               ),
               RatingStars(value: rating.floor()),
               Text(
-                AppStrings.reviewsTotal(reviewCount),
+                tr(AppStrings.reviewsTotal(reviewCount)),
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextTertiary,
                 ),
@@ -84,7 +85,7 @@ class _ShareBar extends StatelessWidget {
         spacing: AppSpacing.s8,
         children: [
           Text(
-            '$stars',
+            tr('$stars'),
             style: AppTextStyles.caption12SemiBold.copyWith(
               color: AppColors.lightTextSecondary,
             ),
@@ -118,7 +119,7 @@ class _ShareBar extends StatelessWidget {
           SizedBox(
             width: AppSizes.ratingShareWidth,
             child: Text(
-              AppStrings.percent(percent),
+              tr(AppStrings.percent(percent)),
               textAlign: TextAlign.end,
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextTertiary,

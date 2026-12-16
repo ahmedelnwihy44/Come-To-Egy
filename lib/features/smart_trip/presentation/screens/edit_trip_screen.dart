@@ -20,6 +20,7 @@ import '../widgets/edit_trip_widgets.dart';
 import '../widgets/track_sheets.dart';
 import '../widgets/trip_cards.dart';
 import '../widgets/wizard_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Edit trip (Figma 50:5124 raise budget, 50:5240 lower budget). Opens on
 /// the root navigator (no bottom nav) and pops `true` once saved.
@@ -43,7 +44,7 @@ class EditTripScreen extends StatelessWidget {
       backgroundColor: AppColors.lightBgSurface,
       body: Column(
         children: [
-          const SafeArea(
+          SafeArea(
             bottom: false,
             child: ColoredBox(
               color: AppColors.lightBgCanvas,
@@ -97,7 +98,7 @@ class _EditForm extends StatefulWidget {
 
 class _EditFormState extends State<_EditForm> {
   late final _name = TextEditingController(
-    text: context.read<EditTripProvider>().name,
+    text: tr(context.read<EditTripProvider>().name),
   );
   final _date = TextEditingController();
 
@@ -199,7 +200,7 @@ class _EditFormState extends State<_EditForm> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s8,
             children: [
-              const WizardLabel(AppStrings.numberOfDays),
+              WizardLabel(AppStrings.numberOfDays),
               DaysStepper(
                 days: provider.days,
                 rangeLabel: Formatters.dateRange(
@@ -265,7 +266,7 @@ class _EditFormState extends State<_EditForm> {
       return AppStrings.budgetWas(Formatters.egp(egp));
     }
     return AppStrings.budgetWasConverted(
-      '${Formatters.thousands(amount)} ${trip.budgetCurrency}',
+      '${Formatters.thousands(amount)} ${tr(trip.budgetCurrency)}',
       Formatters.egp(egp),
     );
   }
@@ -282,7 +283,7 @@ class _BudgetNote {
         ? '$sign$egp'
         : AppStrings.aboutEgp(
             '$sign${Formatters.thousands(provider.budgetDeltaAmount.abs())} '
-            '${provider.currency}',
+            '${tr(provider.currency)}',
             egp,
           );
 

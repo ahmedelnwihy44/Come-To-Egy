@@ -21,6 +21,7 @@ import '../../../../core/widgets/reviews/review_labels.dart';
 import '../../../../providers/reviews_provider.dart';
 import '../../../smart_trip/presentation/widgets/memories_widgets.dart';
 import '../reviews_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Write a review: hotel (Figma 85:6694) or place (271:10909). The place or
 /// hotel, overall stars with a word, detail ratings (hotels only), "You
@@ -38,7 +39,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
   final _text = TextEditingController();
   final _textFocus = FocusNode();
 
-  static const Map<String, String> _detailLabels = {
+  static Map<String, String> get _detailLabels => {
     'cleanliness': AppStrings.detailCleanliness,
     'location': AppStrings.detailLocation,
     'staff': AppStrings.detailStaff,
@@ -95,7 +96,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.writeReview),
+      appBar: AppTopBar(title: AppStrings.writeReview),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -115,7 +116,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
           ),
           if (provider.hasDetailRatings) ...[
             const SizedBox(height: AppSpacing.s24),
-            const _Title(AppStrings.rateTheDetails),
+            _Title(AppStrings.rateTheDetails),
             const SizedBox(height: AppSpacing.s12),
             _Card(
               padding: const EdgeInsets.symmetric(
@@ -129,7 +130,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            _detailLabels[key]!,
+                            tr(_detailLabels[key]!),
                             style: AppTextStyles.body14Regular.copyWith(
                               color: AppColors.lightTextSecondary,
                             ),
@@ -225,7 +226,7 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      text,
+      tr(text),
       style: AppTextStyles.body16SemiBold.copyWith(
         color: AppColors.lightTextPrimary,
       ),
@@ -281,7 +282,7 @@ class _SubjectRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  subject.name,
+                  tr(subject.name),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.body16SemiBold.copyWith(
@@ -289,7 +290,7 @@ class _SubjectRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  subject.subtitle,
+                  tr(subject.subtitle),
                   style: AppTextStyles.caption12Regular.copyWith(
                     color: AppColors.lightTextTertiary,
                   ),
@@ -327,7 +328,7 @@ class _OverallCard extends StatelessWidget {
         children: [
           const SizedBox(height: AppSpacing.s10),
           Text(
-            question,
+            tr(question),
             textAlign: TextAlign.center,
             style: AppTextStyles.heading20SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
@@ -335,7 +336,7 @@ class _OverallCard extends StatelessWidget {
           ),
           RatingStars.input(value: rating, onChanged: onChanged),
           Text(
-            ReviewLabels.starsWord(rating),
+            tr(ReviewLabels.starsWord(rating)),
             style: AppTextStyles.body14SemiBold.copyWith(
               color: rating == 0
                   ? AppColors.lightTextTertiary
@@ -423,7 +424,12 @@ class _ReviewTextArea extends StatelessWidget {
                 ),
               ),
               Text(
-                AppStrings.charCount(length, WriteReviewProvider.maxTextLength),
+                tr(
+                  AppStrings.charCount(
+                    length,
+                    WriteReviewProvider.maxTextLength,
+                  ),
+                ),
                 textAlign: TextAlign.end,
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextTertiary,
@@ -465,11 +471,13 @@ class _PhotosSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: _Title(AppStrings.addPhotos)),
+            Expanded(child: _Title(AppStrings.addPhotos)),
             Text(
-              AppStrings.charCount(
-                photos.length,
-                WriteReviewProvider.maxPhotos,
+              tr(
+                AppStrings.charCount(
+                  photos.length,
+                  WriteReviewProvider.maxPhotos,
+                ),
               ),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextTertiary,
@@ -634,7 +642,7 @@ class _Note extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              AppStrings.reviewVisibilityNote(hotel: isHotel),
+              tr(AppStrings.reviewVisibilityNote(hotel: isHotel)),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),

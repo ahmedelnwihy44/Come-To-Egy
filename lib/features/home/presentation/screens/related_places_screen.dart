@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../providers/place_lists_provider.dart';
 import '../widgets/place_cards.dart';
 import '../widgets/place_list_states.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Related places (Figma 345:11550): "Places near Pyramids of Giza and
 /// similar spots you may like." and a list of landmark cards.
@@ -27,7 +28,7 @@ class RelatedPlacesScreen extends StatelessWidget {
     );
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.relatedPlaces),
+      appBar: AppTopBar(title: AppStrings.relatedPlaces),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -37,7 +38,7 @@ class RelatedPlacesScreen extends StatelessWidget {
         ),
         children: [
           Text(
-            AppStrings.relatedPlacesIntro(placeName),
+            tr(AppStrings.relatedPlacesIntro(placeName)),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),

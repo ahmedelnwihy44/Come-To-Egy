@@ -11,6 +11,7 @@ import '../../../../providers/place_lists_provider.dart';
 import '../../data/repositories/places_repository.dart';
 import '../widgets/place_cards.dart';
 import '../widgets/place_list_states.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Most searched (Figma 220:10481): intro, This week / This month / All time
 /// chips, and the top 10 ranked; 1 to 3 in gold.
@@ -37,7 +38,7 @@ class MostSearchedScreen extends StatelessWidget {
     final places = provider.places;
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.mostSearched),
+      appBar: AppTopBar(title: AppStrings.mostSearched),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -80,7 +81,7 @@ class MostSearchedScreen extends StatelessWidget {
                             label: AppStrings.rankLabel(i + 1),
                             excludeSemantics: true,
                             child: Text(
-                              '${i + 1}',
+                              tr('${i + 1}'),
                               textAlign: TextAlign.center,
                               style: AppTextStyles.heading20SemiBold.copyWith(
                                 color: i < _goldRanks

@@ -14,6 +14,7 @@ import '../../../../core/widgets/skeleton_box.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../providers/categories_provider.dart';
 import '../home_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// All categories (Figma 109:11875): intro line + 2-column Category Tiles.
 class AllCategoriesScreen extends StatefulWidget {
@@ -84,7 +85,7 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
             ),
             sliver: SliverToBoxAdapter(
               child: Text(
-                AppStrings.allCategoriesIntro(provider.categories.length),
+                tr(AppStrings.allCategoriesIntro(provider.categories.length)),
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -120,7 +121,7 @@ class _AllCategoriesScreenState extends State<AllCategoriesScreen> {
       backgroundColor: AppColors.lightBgSurface,
       body: Column(
         children: [
-          const AppTopBar(title: AppStrings.allCategories),
+          AppTopBar(title: AppStrings.allCategories),
           Expanded(child: body),
         ],
       ),

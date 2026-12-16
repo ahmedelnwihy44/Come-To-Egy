@@ -16,6 +16,7 @@ import '../../../../core/widgets/place_image.dart';
 import '../../../../providers/hotels_provider.dart';
 import '../../data/models/hotel_model.dart';
 import '../hotels_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Hotels Search (Figma 95:7997): focused search field, recent searches
 /// (Clear all), popular cities, recently viewed. Pops with the text to
@@ -180,7 +181,7 @@ class _SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      text,
+      tr(text),
       style: AppTextStyles.body16SemiBold.copyWith(
         color: AppColors.lightTextPrimary,
       ),
@@ -210,7 +211,7 @@ class _RecentSearches extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: _SectionTitle(AppStrings.recentSearches)),
+            Expanded(child: _SectionTitle(AppStrings.recentSearches)),
             if (items.isNotEmpty)
               InkWell(
                 onTap: onClearAll,
@@ -254,7 +255,7 @@ class _RecentSearches extends StatelessWidget {
                       vertical: AppSpacing.s12,
                     ),
                     child: Text(
-                      item,
+                      tr(item),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body14Regular.copyWith(
@@ -362,7 +363,7 @@ class _ViewedCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      hotel.name,
+                      tr(hotel.name),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12SemiBold.copyWith(
@@ -370,7 +371,7 @@ class _ViewedCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      hotel.city,
+                      tr(hotel.city),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(

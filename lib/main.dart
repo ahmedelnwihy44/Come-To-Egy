@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'config/theme_manager.dart';
+import 'core/resources/strings.dart';
+import 'core/widgets/locale_refresh.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'core/routes/routes_manager.dart';
 import 'core/services/camera_source.dart';
 import 'core/services/landmark_recognizer.dart';
@@ -111,20 +113,25 @@ class ComeToEgyApp extends StatelessWidget {
               MockScanRepository(recognizer: c.read<LandmarkRecognizer>()),
         ),
       ],
-      // Profile › Language switches the locale; Arabic lays the app out
-      // right to left. UI strings move to ARB files later (CLAUDE.md §7).
+      // Profile › Language switches the locale: every text comes from the
+      // ARB files (lib/l10n) and Arabic lays the app out right to left.
       child: Selector<ProfileProvider, Locale>(
         selector: (_, p) => p.locale,
-        builder: (context, locale, _) => MaterialApp(
-          title: 'ComeToEgy',
-          debugShowCheckedModeBanner: false,
-          theme: ThemeManager.light,
-          locale: locale,
-          supportedLocales: const [Locale('en'), Locale('ar')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          initialRoute: RoutesManager.splash,
-          onGenerateRoute: RoutesManager.onGenerateRoute,
-        ),
+        builder: (context, locale, _) {
+          AppStrings.setLocale(locale);
+          return MaterialApp(
+            title: 'ComeToEgy',
+            debugShowCheckedModeBanner: false,
+            theme: ThemeManager.light,
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            initialRoute: RoutesManager.splash,
+            onGenerateRoute: RoutesManager.onGenerateRoute,
+            builder: (context, child) =>
+                LocaleRefresh(locale: locale, child: child!),
+          );
+        },
       ),
     );
   }

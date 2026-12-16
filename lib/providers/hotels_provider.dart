@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/models/load_state.dart';
-import '../core/services/photo_picker.dart';
 import '../features/hotels/data/models/hotel_model.dart';
 import '../features/hotels/data/repositories/hotels_repository.dart';
+import '../features/reviews/data/repositories/reports_repository.dart';
+import 'reviews_provider.dart';
 
 bool _isNetwork(Object e) => e is HotelsException && e.isNetwork;
 
@@ -224,15 +225,26 @@ class HotelFiltersProvider extends ChangeNotifier {
   }
 }
 
-/// Review filter chips on Hotel details.
-enum ReviewFilter { all, withPhotos, couples, families }
-
 /// Hotel details (83:6546).
 class HotelDetailsProvider extends ChangeNotifier {
-  HotelDetailsProvider(this._repository, this.hotelId);
+  HotelDetailsProvider(
+    this._repository,
+    this.hotelId, {
+    required ReportsRepository reports,
+  }) {
+    reviews = ReviewsController(
+      reports: reports,
+      sendHelpful: (id, helpful) =>
+          _repository.setHelpful(id, helpful: helpful),
+      reload: refresh,
+    );
+  }
 
   final HotelsRepository _repository;
   final String hotelId;
+
+  /// Ratings & reviews, shared with All reviews (351:11882).
+  late final ReviewsController reviews;
 
   /// Reviews shown before "See all".
   static const int reviewsPreview = 3;
@@ -246,10 +258,6 @@ class HotelDetailsProvider extends ChangeNotifier {
   bool _isNotFound = false;
   bool _aboutExpanded = false;
   bool _amenitiesExpanded = false;
-  bool _allReviews = false;
-  ReviewFilter _reviewFilter = ReviewFilter.all;
-  final Set<String> _helpful = {};
-  final Map<String, int> _helpfulCounts = {};
 
   LoadState get state => _state;
   HotelDetailsModel? get details => _details;
@@ -257,43 +265,12 @@ class HotelDetailsProvider extends ChangeNotifier {
   bool get isNotFound => _isNotFound;
   bool get aboutExpanded => _aboutExpanded;
   bool get amenitiesExpanded => _amenitiesExpanded;
-  bool get showAllReviews => _allReviews;
-  ReviewFilter get reviewFilter => _reviewFilter;
-
-  bool isHelpful(String reviewId) => _helpful.contains(reviewId);
-
-  int helpfulCount(HotelReview review) =>
-      _helpfulCounts[review.id] ?? review.helpfulCount;
-
-  List<HotelReview> get filteredReviews {
-    final all = _details?.reviews ?? const <HotelReview>[];
-    return [
-      for (final r in all)
-        if (switch (_reviewFilter) {
-          ReviewFilter.all => true,
-          ReviewFilter.withPhotos => r.photos.isNotEmpty,
-          ReviewFilter.couples => r.travelType == TravelType.couple,
-          ReviewFilter.families => r.travelType == TravelType.family,
-        })
-          r,
-    ];
-  }
-
-  List<HotelReview> get visibleReviews {
-    final list = filteredReviews;
-    return _allReviews || list.length <= reviewsPreview
-        ? list
-        : list.sublist(0, reviewsPreview);
-  }
-
-  bool get hasMoreReviews =>
-      !_allReviews && filteredReviews.length > reviewsPreview;
-
   Future<void> load() async {
     _state = LoadState.loading;
     notifyListeners();
     try {
       _details = await _repository.getDetails(hotelId);
+      _syncReviews();
       _state = LoadState.loaded;
       _repository.markViewed(hotelId).ignore();
     } on HotelsException catch (e) {
@@ -312,12 +289,38 @@ class HotelDetailsProvider extends ChangeNotifier {
   Future<void> refresh() async {
     try {
       _details = await _repository.getDetails(hotelId);
-      _helpfulCounts.clear();
+      _syncReviews();
       _state = LoadState.loaded;
       notifyListeners();
     } catch (_) {
       // Keep the current page.
     }
+  }
+
+  void _syncReviews() {
+    final d = _details!;
+    final hotel = d.hotel;
+    reviews.update(
+      subject: ReviewSubject(
+        kind: ReviewSubjectKind.hotel,
+        id: hotel.id,
+        name: hotel.name,
+        subtitle: hotel.area == hotel.city
+            ? hotel.city
+            : '${hotel.area} · ${hotel.city}',
+        imageUrl: hotel.imageUrl,
+      ),
+      rating: hotel.rating,
+      reviewCount: hotel.reviewCount,
+      shares: d.ratingShares,
+      reviews: d.reviews,
+    );
+  }
+
+  @override
+  void dispose() {
+    reviews.dispose();
+    super.dispose();
   }
 
   void toggleAbout() {
@@ -328,171 +331,5 @@ class HotelDetailsProvider extends ChangeNotifier {
   void toggleAmenities() {
     _amenitiesExpanded = !_amenitiesExpanded;
     notifyListeners();
-  }
-
-  void toggleAllReviews() {
-    _allReviews = !_allReviews;
-    notifyListeners();
-  }
-
-  void setReviewFilter(ReviewFilter filter) {
-    _reviewFilter = filter;
-    notifyListeners();
-  }
-
-  /// Flips "Helpful" right away; reverts and returns false if it fails.
-  Future<bool> toggleHelpful(HotelReview review) async {
-    final helpful = !_helpful.contains(review.id);
-    final before = helpfulCount(review);
-    helpful ? _helpful.add(review.id) : _helpful.remove(review.id);
-    _helpfulCounts[review.id] = before + (helpful ? 1 : -1);
-    notifyListeners();
-    try {
-      _helpfulCounts[review.id] = await _repository.setHelpful(
-        review.id,
-        helpful: helpful,
-      );
-      notifyListeners();
-      return true;
-    } catch (_) {
-      helpful ? _helpful.remove(review.id) : _helpful.add(review.id);
-      _helpfulCounts[review.id] = before;
-      notifyListeners();
-      return false;
-    }
-  }
-}
-
-/// Write a review (85:6694).
-class WriteReviewProvider extends ChangeNotifier {
-  WriteReviewProvider(this._repository, this._picker, this.hotel);
-
-  final HotelsRepository _repository;
-  final PhotoPicker _picker;
-  final HotelModel hotel;
-
-  static const int maxTextLength = 500;
-  static const int maxTitleLength = 80;
-  static const int maxPhotos = 10;
-
-  /// Detail rating rows, in Figma order.
-  static const List<String> detailKeys = [
-    'cleanliness',
-    'location',
-    'staff',
-    'value',
-  ];
-
-  int _rating = 0;
-  final Map<String, int> _detailRatings = {for (final k in detailKeys) k: 0};
-  TravelType? _travelType;
-  String _title = '';
-  String _text = '';
-  final List<String> _photos = [];
-  bool _isPosting = false;
-  bool _isPicking = false;
-
-  int get rating => _rating;
-  int detailRating(String key) => _detailRatings[key] ?? 0;
-  TravelType? get travelType => _travelType;
-  String get title => _title;
-  String get text => _text;
-  List<String> get photos => List.unmodifiable(_photos);
-  bool get isPosting => _isPosting;
-  bool get canAddPhotos => _photos.length < maxPhotos && !_isPicking;
-
-  /// Overall stars, who they travelled with, a title and some text.
-  bool get canPost =>
-      !_isPosting &&
-      _rating > 0 &&
-      _travelType != null &&
-      _title.trim().isNotEmpty &&
-      _text.trim().isNotEmpty;
-
-  void setRating(int value) {
-    _rating = value.clamp(1, 5);
-    notifyListeners();
-  }
-
-  void setDetailRating(String key, int value) {
-    _detailRatings[key] = value.clamp(1, 5);
-    notifyListeners();
-  }
-
-  void setTravelType(TravelType type) {
-    _travelType = type;
-    notifyListeners();
-  }
-
-  void setTitle(String value) {
-    _title = value;
-    notifyListeners();
-  }
-
-  void setText(String value) {
-    _text = value;
-    notifyListeners();
-  }
-
-  /// Adds photos from the gallery, up to [maxPhotos]. Returns how many were
-  /// left out because of the limit.
-  Future<int> addPhotos() async {
-    if (!canAddPhotos) return 0;
-    _isPicking = true;
-    notifyListeners();
-    var skipped = 0;
-    try {
-      final picked = await _picker.pickPhotos();
-      final room = maxPhotos - _photos.length;
-      skipped = picked.length > room ? picked.length - room : 0;
-      // A real upload returns URLs; the mock keeps the bytes inline.
-      _photos.addAll([
-        for (final p in picked.take(room))
-          Uri.dataFromBytes(p.bytes, mimeType: p.mimeType).toString(),
-      ]);
-    } finally {
-      _isPicking = false;
-      notifyListeners();
-    }
-    return skipped;
-  }
-
-  void removePhoto(int index) {
-    _photos.removeAt(index);
-    notifyListeners();
-  }
-
-  /// Posts the review; null when it fails (the form stays as it is).
-  Future<HotelReview?> post() async {
-    if (!canPost) return null;
-    _isPosting = true;
-    notifyListeners();
-    try {
-      return await _repository.postReview(
-        hotel.id,
-        ReviewDraft(
-          rating: _rating,
-          detailRatings: Map.of(_detailRatings),
-          travelType: _travelType!,
-          title: _title,
-          text: _text,
-          photos: List.of(_photos),
-        ),
-      );
-    } catch (_) {
-      return null;
-    } finally {
-      _isPosting = false;
-      // The screen may already have moved on to Review posted.
-      if (!_disposed) notifyListeners();
-    }
-  }
-
-  bool _disposed = false;
-
-  @override
-  void dispose() {
-    _disposed = true;
-    super.dispose();
   }
 }

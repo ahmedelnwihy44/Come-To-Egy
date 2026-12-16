@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/widgets/radio_dot.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../core/resources/colors.dart';
@@ -12,7 +14,6 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/active_trip.dart';
 import '../../data/models/memories.dart';
 import 'trip_cards.dart';
-import 'wizard_widgets.dart';
 
 /// What the Edit or undo amount sheet returns.
 sealed class AmountSheetResult {

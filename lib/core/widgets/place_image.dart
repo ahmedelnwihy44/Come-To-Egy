@@ -4,7 +4,7 @@ import '../resources/colors.dart';
 import 'app_image.dart';
 
 /// Card photo. Places without a photo get the Figma placeholder: a diagonal
-/// sand/300 → turquoise/400 gradient.
+/// sand/300 → blue/300 gradient.
 class PlaceImage extends StatelessWidget {
   const PlaceImage(
     this.source, {

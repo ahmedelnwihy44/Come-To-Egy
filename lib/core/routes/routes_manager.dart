@@ -58,9 +58,18 @@ import '../../features/hotels/presentation/hotels_navigation.dart';
 import '../../features/hotels/presentation/screens/hotel_details_screen.dart';
 import '../../features/hotels/presentation/screens/hotel_search_screen.dart';
 import '../../features/hotels/presentation/screens/hotels_screen.dart';
-import '../../features/hotels/presentation/screens/review_posted_screen.dart';
-import '../../features/hotels/presentation/screens/write_review_screen.dart';
+import '../../features/reviews/data/repositories/reports_repository.dart';
+import '../../features/reviews/presentation/reviews_navigation.dart';
+import '../../features/reviews/presentation/screens/all_reviews_screen.dart';
+import '../../features/reviews/presentation/screens/review_posted_screen.dart';
+import '../../features/reviews/presentation/screens/visitor_photo_screen.dart';
+import '../../features/reviews/presentation/screens/write_review_screen.dart';
 import '../../providers/hotels_provider.dart';
+import '../../providers/reviews_provider.dart';
+import '../../providers/place_lists_provider.dart';
+import '../../features/home/presentation/screens/most_searched_screen.dart';
+import '../../features/home/presentation/screens/related_places_screen.dart';
+import '../models/review.dart';
 import '../../features/interests/data/repositories/interests_repository.dart';
 import '../../features/profile/data/repositories/profile_repository.dart';
 import '../../features/profile/presentation/screens/change_password_screen.dart';
@@ -106,12 +115,14 @@ class RoutesManager {
   static const String searchResults = '/search-results';
   static const String allCategories = '/all-categories';
   static const String notifications = '/notifications';
+  static const String mostSearched = '/most-searched';
 
   // 6.5 Category details (one template for all categories)
   static const String categoryDetails = '/category-details';
 
   // 6.6 Place details
   static const String placeDetails = '/place-details';
+  static const String relatedPlaces = '/related-places';
 
   // 6.7 Smart Trip
   static const String myTrips = '/my-trips';
@@ -144,8 +155,12 @@ class RoutesManager {
   static const String hotels = '/hotels';
   static const String hotelSearch = '/hotel-search';
   static const String hotelDetails = '/hotel-details';
+
+  // Reviews, places (6c) and hotels
   static const String writeReview = '/write-review';
   static const String reviewPosted = '/review-posted';
+  static const String allReviews = '/all-reviews';
+  static const String visitorPhoto = '/visitor-photo';
 
   // 6.10 Profile
   static const String profile = '/profile';
@@ -229,8 +244,30 @@ class RoutesManager {
             create: (context) => PlaceDetailsProvider(
               context.read<PlacesRepository>(),
               args.placeId,
+              reports: context.read<ReportsRepository>(),
             )..load(),
             child: const PlaceDetailsScreen(),
+          ),
+        );
+      case relatedPlaces:
+        final args = settings.arguments as RelatedPlacesArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) => RelatedPlacesProvider(
+              context.read<PlacesRepository>(),
+              args.placeId,
+            )..load(),
+            child: RelatedPlacesScreen(placeName: args.placeName),
+          ),
+        );
+      case mostSearched:
+        return _page(
+          settings,
+          ChangeNotifierProvider(
+            create: (context) =>
+                MostSearchedProvider(context.read<PlacesRepository>())..load(),
+            child: const MostSearchedScreen(),
           ),
         );
 
@@ -422,6 +459,7 @@ class RoutesManager {
             create: (context) => HotelDetailsProvider(
               context.read<HotelsRepository>(),
               args.hotelId,
+              reports: context.read<ReportsRepository>(),
             )..load(),
             child: const HotelDetailsScreen(),
           ),
@@ -431,17 +469,43 @@ class RoutesManager {
         return _page(
           settings,
           ChangeNotifierProvider(
-            create: (context) => WriteReviewProvider(
-              context.read<HotelsRepository>(),
-              context.read<PhotoPicker>(),
-              args.hotel,
-            ),
+            create: (context) {
+              final subject = args.subject;
+              final hotels = context.read<HotelsRepository>();
+              final places = context.read<PlacesRepository>();
+              return WriteReviewProvider(
+                context.read<PhotoPicker>(),
+                subject,
+                (draft) => switch (subject.kind) {
+                  ReviewSubjectKind.hotel => hotels.postReview(
+                    subject.id,
+                    draft,
+                  ),
+                  ReviewSubjectKind.place => places.postPlaceReview(
+                    subject.id,
+                    draft,
+                  ),
+                },
+              );
+            },
             child: const WriteReviewScreen(),
           ),
         );
       case reviewPosted:
         final args = settings.arguments as ReviewPostedArgs;
         return _page(settings, ReviewPostedScreen(args: args));
+      case allReviews:
+        final args = settings.arguments as AllReviewsArgs;
+        return _page(
+          settings,
+          ChangeNotifierProvider<ReviewsController>.value(
+            value: args.reviews,
+            child: const AllReviewsScreen(),
+          ),
+        );
+      case visitorPhoto:
+        final args = settings.arguments as VisitorPhotoArgs;
+        return _page(settings, VisitorPhotoScreen(args: args));
 
       // Profile
       case profile:

@@ -105,6 +105,9 @@ class AppIcons {
   static const String user = 'assets/svg/icons/user.svg';
   static const String wallet = 'assets/svg/icons/wallet.svg';
   static const String x = 'assets/svg/icons/x.svg';
+  static const String flag = 'assets/svg/icons/flag.svg';
+  static const String ban = 'assets/svg/icons/ban.svg';
+  static const String messageSquare = 'assets/svg/icons/message_square.svg';
   static const String calendar = 'assets/svg/icons/calendar.svg';
   static const String folder = 'assets/svg/icons/folder.svg';
   static const String minus = 'assets/svg/icons/minus.svg';

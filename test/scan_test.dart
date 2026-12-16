@@ -20,6 +20,7 @@ import 'package:come_to_egy/features/smart_trip/data/repositories/trips_reposito
 import 'package:come_to_egy/providers/my_trips_provider.dart';
 import 'package:come_to_egy/providers/saved_places_provider.dart';
 import 'package:come_to_egy/providers/scan_provider.dart';
+import 'package:come_to_egy/features/reviews/data/repositories/reports_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -129,6 +130,9 @@ Widget _app({
     providers: [
       Provider<TripsRepository>.value(value: tripsRepo),
       Provider<PlacesRepository>.value(value: places),
+      Provider<ReportsRepository>.value(
+        value: MockReportsRepository(delay: Duration.zero),
+      ),
       Provider<PhotoPicker>.value(value: picker ?? FakePhotoPicker()),
       Provider<CameraSource>.value(value: cameras ?? _FakeCameraSource()),
       Provider<ScanRepository>.value(value: repo ?? _repo()),

@@ -22,6 +22,7 @@ import 'package:come_to_egy/providers/my_trips_provider.dart';
 import 'package:come_to_egy/providers/notifications_provider.dart';
 import 'package:come_to_egy/providers/profile_provider.dart';
 import 'package:come_to_egy/providers/saved_places_provider.dart';
+import 'package:come_to_egy/features/reviews/data/repositories/reports_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -35,6 +36,9 @@ Widget _app(GlobalKey<NavigatorState> navigatorKey) {
     providers: [
       ChangeNotifierProvider(create: (_) => AuthProvider(MockAuthRepository())),
       Provider<PlacesRepository>.value(value: repo),
+      Provider<ReportsRepository>.value(
+        value: MockReportsRepository(delay: Duration.zero),
+      ),
       ChangeNotifierProvider(create: (_) => MainNavProvider()),
       ChangeNotifierProvider(create: (_) => HomeProvider(repo)),
       ChangeNotifierProvider(create: (_) => CategoriesProvider(repo)),

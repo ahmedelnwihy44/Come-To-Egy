@@ -1,3 +1,4 @@
+import '../../../../core/models/review.dart';
 import '../models/category_model.dart';
 import '../models/home_data.dart';
 import '../models/notification_model.dart';
@@ -5,6 +6,9 @@ import '../models/place_details_model.dart';
 import '../models/place_filters.dart';
 import '../models/place_model.dart';
 import '../models/search_result_model.dart';
+
+/// Period chips on Most searched (220:10481).
+enum SearchPeriod { week, month, allTime }
 
 /// Why a places request failed.
 enum PlacesErrorKind { network, notFound, server }
@@ -46,6 +50,20 @@ abstract class PlacesRepository {
   Future<int> countPlaces(PlaceFilters filters);
 
   Future<PlaceDetailsModel> getPlaceDetails(String placeId);
+
+  /// Related places (345:11550): places near [placeId] and similar spots.
+  Future<List<PlaceModel>> getRelatedPlaces(String placeId);
+
+  /// Most searched (220:10481): the top places for [period], most searched
+  /// first; each place's searchCount is for that period.
+  Future<List<PlaceModel>> getMostSearched(SearchPeriod period);
+
+  /// Posts the signed-in user's review of a place (271:10909).
+  Future<Review> postPlaceReview(String placeId, ReviewDraft draft);
+
+  /// Marks a place review helpful (or takes the vote back). Returns the new
+  /// count.
+  Future<int> setPlaceReviewHelpful(String reviewId, {required bool helpful});
 
   Future<List<NotificationModel>> getNotifications();
 

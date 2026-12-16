@@ -43,7 +43,7 @@ abstract class HotelsRepository {
   Future<void> markViewed(String hotelId);
 
   /// Posts the signed-in user's review and returns it as shown on the page.
-  Future<HotelReview> postReview(String hotelId, ReviewDraft draft);
+  Future<Review> postReview(String hotelId, ReviewDraft draft);
 
   /// Marks a review helpful (or takes the vote back). Returns the new count.
   Future<int> setHelpful(String reviewId, {required bool helpful});

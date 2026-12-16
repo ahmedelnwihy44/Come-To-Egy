@@ -16,14 +16,15 @@ import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/rating_stars.dart';
-import '../../../../providers/hotels_provider.dart';
+import '../../../../core/models/review.dart';
+import '../../../../core/widgets/reviews/review_labels.dart';
+import '../../../../providers/reviews_provider.dart';
 import '../../../smart_trip/presentation/widgets/memories_widgets.dart';
-import '../../data/models/hotel_model.dart';
-import '../hotel_labels.dart';
-import '../hotels_navigation.dart';
+import '../reviews_navigation.dart';
 
-/// Write a review (Figma 85:6694): hotel, overall stars with a word, detail
-/// ratings, "You travelled as", title, review text (500 max), photos
+/// Write a review: hotel (Figma 85:6694) or place (271:10909). The place or
+/// hotel, overall stars with a word, detail ratings (hotels only), "You
+/// travelled as" / "You visited as", title, review text (500 max), photos
 /// (10 max), a note on who sees it, and Post review.
 class WriteReviewScreen extends StatefulWidget {
   const WriteReviewScreen({super.key});
@@ -82,14 +83,15 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
     await Navigator.of(context).pushReplacementNamed(
       RoutesManager.reviewPosted,
       result: true,
-      arguments: ReviewPostedArgs(hotel: provider.hotel, review: review),
+      arguments: ReviewPostedArgs(subject: provider.subject, review: review),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<WriteReviewProvider>();
-    final hotel = provider.hotel;
+    final subject = provider.subject;
+    final isHotel = subject.isHotel;
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
@@ -102,44 +104,52 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
           AppSpacing.s24,
         ),
         children: [
-          _HotelRow(hotel: hotel),
+          _SubjectRow(subject: subject),
           const SizedBox(height: AppSpacing.s24),
-          _OverallCard(rating: provider.rating, onChanged: provider.setRating),
-          const SizedBox(height: AppSpacing.s24),
-          const _Title(AppStrings.rateTheDetails),
-          const SizedBox(height: AppSpacing.s12),
-          _Card(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.s16,
-              vertical: AppSpacing.s10,
-            ),
-            child: Column(
-              children: [
-                for (final key in WriteReviewProvider.detailKeys)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _detailLabels[key]!,
-                          style: AppTextStyles.body14Regular.copyWith(
-                            color: AppColors.lightTextSecondary,
+          _OverallCard(
+            question: isHotel
+                ? AppStrings.howWasYourStay
+                : AppStrings.howWasYourVisit,
+            rating: provider.rating,
+            onChanged: provider.setRating,
+          ),
+          if (provider.hasDetailRatings) ...[
+            const SizedBox(height: AppSpacing.s24),
+            const _Title(AppStrings.rateTheDetails),
+            const SizedBox(height: AppSpacing.s12),
+            _Card(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s16,
+                vertical: AppSpacing.s10,
+              ),
+              child: Column(
+                children: [
+                  for (final key in WriteReviewProvider.detailKeys)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _detailLabels[key]!,
+                            style: AppTextStyles.body14Regular.copyWith(
+                              color: AppColors.lightTextSecondary,
+                            ),
                           ),
                         ),
-                      ),
-                      Semantics(
-                        label: _detailLabels[key],
-                        child: RatingStars(
-                          value: provider.detailRating(key),
-                          onChanged: (v) => provider.setDetailRating(key, v),
+                        Semantics(
+                          label: _detailLabels[key],
+                          child: RatingStars(
+                            value: provider.detailRating(key),
+                            onChanged: (v) => provider.setDetailRating(key, v),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-              ],
+                      ],
+                    ),
+                ],
+              ),
             ),
-          ),
+          ],
           const SizedBox(height: AppSpacing.s24),
-          const _Title(AppStrings.youTravelledAs),
+          _Title(isHotel ? AppStrings.youTravelledAs : AppStrings.youVisitedAs),
           const SizedBox(height: AppSpacing.s12),
           Wrap(
             spacing: AppSpacing.s8,
@@ -147,7 +157,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
             children: [
               for (final type in TravelType.values)
                 AppChip(
-                  label: HotelLabels.travelType(type),
+                  label: ReviewLabels.travelType(type),
                   selected: provider.travelType == type,
                   onTap: () => provider.setTravelType(type),
                 ),
@@ -156,7 +166,9 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
           const SizedBox(height: AppSpacing.s24),
           AppTextField(
             label: AppStrings.reviewTitleLabel,
-            hint: AppStrings.reviewTitleHint,
+            hint: isHotel
+                ? AppStrings.reviewTitleHint
+                : AppStrings.reviewTitleHintVisit,
             controller: _title,
             onChanged: provider.setTitle,
             textInputAction: TextInputAction.next,
@@ -181,7 +193,7 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
             onRemove: provider.removePhoto,
           ),
           const SizedBox(height: AppSpacing.s24),
-          const _Note(),
+          _Note(isHotel: isHotel),
         ],
       ),
       bottomNavigationBar: Container(
@@ -244,11 +256,11 @@ class _Card extends StatelessWidget {
   }
 }
 
-/// The hotel being reviewed: thumb, name, "Garden City · Cairo".
-class _HotelRow extends StatelessWidget {
-  const _HotelRow({required this.hotel});
+/// What is being reviewed: thumb, name, "Giza Plateau · Giza".
+class _SubjectRow extends StatelessWidget {
+  const _SubjectRow({required this.subject});
 
-  final HotelModel hotel;
+  final ReviewSubject subject;
 
   @override
   Widget build(BuildContext context) {
@@ -261,7 +273,7 @@ class _HotelRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadius.md),
             child: SizedBox.square(
               dimension: AppSizes.reviewHotelThumb,
-              child: PlaceImage(hotel.imageUrl),
+              child: PlaceImage(subject.imageUrl),
             ),
           ),
           Expanded(
@@ -269,7 +281,7 @@ class _HotelRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  hotel.name,
+                  subject.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.body16SemiBold.copyWith(
@@ -277,9 +289,7 @@ class _HotelRow extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  hotel.area == hotel.city
-                      ? hotel.city
-                      : '${hotel.area} · ${hotel.city}',
+                  subject.subtitle,
                   style: AppTextStyles.caption12Regular.copyWith(
                     color: AppColors.lightTextTertiary,
                   ),
@@ -293,10 +303,16 @@ class _HotelRow extends StatelessWidget {
   }
 }
 
-/// "How was your stay?", large input stars and the rating word.
+/// "How was your stay?" / "How was your visit?", large input stars and the
+/// rating word.
 class _OverallCard extends StatelessWidget {
-  const _OverallCard({required this.rating, required this.onChanged});
+  const _OverallCard({
+    required this.question,
+    required this.rating,
+    required this.onChanged,
+  });
 
+  final String question;
   final int rating;
   final ValueChanged<int> onChanged;
 
@@ -311,7 +327,7 @@ class _OverallCard extends StatelessWidget {
         children: [
           const SizedBox(height: AppSpacing.s10),
           Text(
-            AppStrings.howWasYourStay,
+            question,
             textAlign: TextAlign.center,
             style: AppTextStyles.heading20SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
@@ -319,7 +335,7 @@ class _OverallCard extends StatelessWidget {
           ),
           RatingStars.input(value: rating, onChanged: onChanged),
           Text(
-            HotelLabels.starsWord(rating),
+            ReviewLabels.starsWord(rating),
             style: AppTextStyles.body14SemiBold.copyWith(
               color: rating == 0
                   ? AppColors.lightTextTertiary
@@ -595,7 +611,9 @@ class _AddPhotoTile extends StatelessWidget {
 
 /// Grey note: the review shows with the user's name and country.
 class _Note extends StatelessWidget {
-  const _Note();
+  const _Note({required this.isHotel});
+
+  final bool isHotel;
 
   @override
   Widget build(BuildContext context) {
@@ -616,7 +634,7 @@ class _Note extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              AppStrings.reviewVisibilityNote,
+              AppStrings.reviewVisibilityNote(hotel: isHotel),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),

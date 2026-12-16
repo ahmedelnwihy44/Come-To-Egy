@@ -34,6 +34,28 @@ Future<void> openPlaceDetails(BuildContext context, String placeId) =>
       arguments: PlaceDetailsArgs(placeId),
     );
 
+/// Arguments for [RoutesManager.relatedPlaces].
+class RelatedPlacesArgs {
+  const RelatedPlacesArgs({required this.placeId, required this.placeName});
+
+  final String placeId;
+  final String placeName;
+}
+
+/// Related places (345:11550) opens over Place details, without the nav.
+Future<void> openRelatedPlaces(
+  BuildContext context, {
+  required String placeId,
+  required String placeName,
+}) => Navigator.of(context, rootNavigator: true).pushNamed(
+  RoutesManager.relatedPlaces,
+  arguments: RelatedPlacesArgs(placeId: placeId, placeName: placeName),
+);
+
+/// Most searched (220:10481) keeps the bottom nav: Home tab navigator.
+Future<void> openMostSearched(BuildContext context) =>
+    Navigator.of(context).pushNamed(RoutesManager.mostSearched);
+
 /// Category, search and the other Home screens keep the bottom nav, so they
 /// open inside the Home tab's navigator.
 Future<void> openCategory(BuildContext context, String categoryId) =>

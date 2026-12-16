@@ -35,6 +35,43 @@ class LandmarkCardData {
   final String? statusLabel;
 }
 
+/// "★ 4.9 · 12.4k searches" (Most searched rows, 220:10481).
+class _SearchesRow extends StatelessWidget {
+  const _SearchesRow({required this.data});
+
+  final LandmarkCardData data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      spacing: AppSpacing.s4,
+      children: [
+        const AppIcon(
+          AppIcons.starFilled,
+          size: AppSizes.iconSm,
+          color: AppColors.lightIconRating,
+        ),
+        Text(
+          Formatters.rating(data.rating),
+          style: AppTextStyles.body14SemiBold.copyWith(
+            color: AppColors.lightTextPrimary,
+          ),
+        ),
+        Flexible(
+          child: Text(
+            AppStrings.searchesCount(Formatters.compactCount(data.searchCount)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.caption12Regular.copyWith(
+              color: AppColors.lightTextSecondary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Heart toggle: filled icon/error heart when saved.
 class _Heart extends StatelessWidget {
   const _Heart({required this.saved, required this.size, required this.color});
@@ -202,12 +239,17 @@ class LandmarkCardHorizontal extends StatelessWidget {
     required this.onTap,
     required this.isSaved,
     required this.onSaveTap,
+    this.showSearches = false,
   });
 
   final LandmarkCardData data;
   final VoidCallback onTap;
   final bool isSaved;
   final VoidCallback onSaveTap;
+
+  /// Most searched (220:10481): "★ 4.9 · 12.4k searches" instead of the
+  /// review count and status badge.
+  final bool showSearches;
 
   @override
   Widget build(BuildContext context) {
@@ -273,22 +315,25 @@ class LandmarkCardHorizontal extends StatelessWidget {
                         iconSize: AppSizes.iconSm,
                         text: data.location,
                       ),
-                      Row(
-                        spacing: AppSpacing.s8,
-                        children: [
-                          Flexible(
-                            child: RatingSummary(
-                              rating: data.rating,
-                              reviewCount: data.reviewCount,
+                      if (showSearches)
+                        _SearchesRow(data: data)
+                      else
+                        Row(
+                          spacing: AppSpacing.s8,
+                          children: [
+                            Flexible(
+                              child: RatingSummary(
+                                rating: data.rating,
+                                reviewCount: data.reviewCount,
+                              ),
                             ),
-                          ),
-                          if (data.statusLabel != null)
-                            AppBadge(
-                              label: data.statusLabel!,
-                              type: AppBadgeType.success,
-                            ),
-                        ],
-                      ),
+                            if (data.statusLabel != null)
+                              AppBadge(
+                                label: data.statusLabel!,
+                                type: AppBadgeType.success,
+                              ),
+                          ],
+                        ),
                     ],
                   ),
                 ),

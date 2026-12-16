@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/radio_dot.dart';
+
 import '../../../../core/resources/colors.dart';
 import '../../../../core/resources/dimens.dart';
 import '../../../../core/resources/images.dart';
@@ -225,44 +227,6 @@ class OptionCard extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// 20 dp radio: brand ring with a dot when selected, border/strong ring
-/// otherwise.
-class RadioDot extends StatelessWidget {
-  const RadioDot({super.key, required this.selected});
-
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: AppDurations.fast,
-      width: AppSizes.radio,
-      height: AppSizes.radio,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: AppColors.lightBgSurface,
-        border: Border.all(
-          color: selected
-              ? AppColors.lightBgBrand
-              : AppColors.lightBorderStrong,
-          width: selected ? AppSizes.borderThick : AppSizes.borderMedium,
-        ),
-      ),
-      child: selected
-          ? Container(
-              width: AppSizes.radioDot,
-              height: AppSizes.radioDot,
-              decoration: const BoxDecoration(
-                color: AppColors.lightBgBrand,
-                shape: BoxShape.circle,
-              ),
-            )
-          : null,
     );
   }
 }

@@ -16,6 +16,7 @@ import '../../../../providers/directions_provider.dart';
 import '../../data/models/directions.dart';
 import '../directions_navigation.dart';
 import '../widgets/directions_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Choose start point (Figma 104:10910) and Where to? (104:11044).
 /// Pops with the picked [DirectionsPoint], or [SwapPoints] for swap.
@@ -93,9 +94,11 @@ class _ChoosePointScreenState extends State<ChoosePointScreen> {
                   ),
                   Flexible(
                     child: Text(
-                      isStart
-                          ? AppStrings.chooseStartPoint
-                          : AppStrings.whereTo,
+                      tr(
+                        isStart
+                            ? AppStrings.chooseStartPoint
+                            : AppStrings.whereTo,
+                      ),
                       style: AppTextStyles.heading20SemiBold.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
@@ -235,7 +238,7 @@ class _InputCard extends StatelessWidget {
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         child: Text(
-          other == null ? AppStrings.locationOff : pointName(other),
+          tr(other == null ? AppStrings.locationOff : pointName(other)),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.body16Regular.copyWith(
@@ -406,7 +409,7 @@ class _Shortcut extends StatelessWidget {
                     : AppColors.lightIconSecondary,
               ),
               Text(
-                label,
+                tr(label),
                 style: AppTextStyles.body14SemiBold.copyWith(color: color),
               ),
             ],
@@ -446,7 +449,7 @@ class _ChoiceRow extends StatelessWidget {
       label: [
         name,
         point.address,
-        if (point.dayNumber != null) 'Day ${point.dayNumber}',
+        if (point.dayNumber != null) AppStrings.dayTab(point.dayNumber!),
         if (distance != null) AppStrings.distanceKm(distance),
       ].join(', '),
       excludeSemantics: true,
@@ -480,7 +483,7 @@ class _ChoiceRow extends StatelessWidget {
                     ),
                     if (distance != null && !mine)
                       Text(
-                        AppStrings.distanceKm(distance),
+                        tr(AppStrings.distanceKm(distance)),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextTertiary,
                         ),
@@ -497,7 +500,7 @@ class _ChoiceRow extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            name,
+                            tr(name),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style:
@@ -513,13 +516,13 @@ class _ChoiceRow extends StatelessWidget {
                         ),
                         if (point.dayNumber != null)
                           AppBadge(
-                            label: 'Day ${point.dayNumber}',
+                            label: AppStrings.dayTab(point.dayNumber!),
                             type: AppBadgeType.brand,
                           ),
                       ],
                     ),
                     Text(
-                      point.address,
+                      tr(point.address),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body14Regular.copyWith(

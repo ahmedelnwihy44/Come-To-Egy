@@ -8,6 +8,7 @@ import '../models/place_model.dart';
 import '../models/search_result_model.dart';
 import 'mock_places_data.dart';
 import 'places_repository.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Fake places API with network-like delays and realistic failures:
 /// * searching for a query that contains "offline" fails like a lost
@@ -138,7 +139,7 @@ class MockPlacesRepository implements PlacesRepository {
   @override
   Future<SearchResultModel> search(String query) async {
     await _request();
-    final q = query.trim().toLowerCase();
+    final q = searchQuery(query);
     if (q.contains(offlineQuery)) {
       throw const PlacesException(PlacesErrorKind.network);
     }
@@ -148,9 +149,9 @@ class MockPlacesRepository implements PlacesRepository {
         _places
             .where(
               (p) =>
-                  p.name.toLowerCase().contains(q) ||
-                  p.area.toLowerCase().contains(q) ||
-                  p.city.toLowerCase().contains(q),
+                  searchText(p.name).contains(q) ||
+                  searchText(p.area).contains(q) ||
+                  searchText(p.city).contains(q),
             )
             .toList()
           ..sort(_byPopularity);
@@ -158,9 +159,9 @@ class MockPlacesRepository implements PlacesRepository {
     final matches = <CategoryMatch>[];
     for (final c in _categories) {
       final byName =
-          c.name.toLowerCase().contains(q) ||
-          c.title.toLowerCase().contains(q) ||
-          c.shortName.toLowerCase().contains(q);
+          searchText(c.name).contains(q) ||
+          searchText(c.title).contains(q) ||
+          searchText(c.shortName).contains(q);
       final count = places.where((p) => p.categoryIds.contains(c.id)).length;
       if (byName || count > 0) {
         matches.add(

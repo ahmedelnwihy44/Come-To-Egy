@@ -116,20 +116,25 @@ class _LoginFormState extends State<LoginForm> {
                     onChanged: auth.setRememberMe,
                   ),
                   const Spacer(),
-                  Semantics(
-                    link: true,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
-                        auth.clearError();
-                        Navigator.of(
-                          context,
-                        ).pushNamed(RoutesManager.forgotPassword);
-                      },
-                      child: Text(
-                        AppStrings.forgotPasswordLink,
-                        style: AppTextStyles.body14SemiBold.copyWith(
-                          color: AppColors.lightTextBrand,
+                  Flexible(
+                    flex: 0,
+                    child: Semantics(
+                      link: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () {
+                          auth.clearError();
+                          Navigator.of(
+                            context,
+                          ).pushNamed(RoutesManager.forgotPassword);
+                        },
+                        child: Text(
+                          AppStrings.forgotPasswordLink,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.body14SemiBold.copyWith(
+                            color: AppColors.lightTextBrand,
+                          ),
                         ),
                       ),
                     ),
@@ -144,7 +149,7 @@ class _LoginFormState extends State<LoginForm> {
         Row(
           spacing: AppSpacing.s12,
           children: [
-            for (final (icon, name) in const [
+            for (final (icon, name) in [
               (AppIcons.google, AppStrings.google),
               (AppIcons.facebook, AppStrings.facebook),
               (AppIcons.apple, AppStrings.apple),

@@ -4,6 +4,7 @@ import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Chip (Figma 4:219): 36 dp pill. Selected = bg/brand with white label,
 /// default = surface with a border/strong outline. [icon] is an optional
@@ -54,7 +55,7 @@ class AppChip extends StatelessWidget {
                   if (icon case final icon?)
                     AppIcon(icon, size: AppSizes.chipIcon, color: foreground),
                   Text(
-                    label,
+                    tr(label),
                     style: AppTextStyles.body14SemiBold.copyWith(
                       color: foreground,
                     ),

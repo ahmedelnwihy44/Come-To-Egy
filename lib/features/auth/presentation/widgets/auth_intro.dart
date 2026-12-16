@@ -4,6 +4,7 @@ import '../../../../core/resources/colors.dart';
 import '../../../../core/resources/dimens.dart';
 import '../../../../core/resources/text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Intro block shared by Forgot password, Verify OTP and New password
 /// (Figma 21:776 / 21:720 / 21:839): 64 dp icon badge (bg/brand-subtle,
@@ -49,7 +50,7 @@ class AuthIntro extends StatelessWidget {
           ),
         ),
         Text(
-          title,
+          tr(title),
           style: AppTextStyles.heading24Bold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
@@ -57,7 +58,7 @@ class AuthIntro extends StatelessWidget {
         if (bodySpan != null)
           Text.rich(bodySpan!, style: bodyStyle)
         else
-          Text(body!, style: bodyStyle),
+          Text(tr(body!), style: bodyStyle),
       ],
     );
   }

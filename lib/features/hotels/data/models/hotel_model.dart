@@ -2,6 +2,7 @@
 library;
 
 import '../../../../core/models/review.dart';
+import '../../../../core/utils/data_text.dart';
 
 export '../../../../core/models/review.dart';
 
@@ -197,10 +198,14 @@ class HotelFilters {
     if (minRating != null && h.rating < minRating!) return false;
     if (!h.amenities.containsAll(amenities)) return false;
     if (!h.locationTags.containsAll(locationTags)) return false;
-    final q = query.trim().toLowerCase();
+    final q = searchQuery(query);
     if (q.isEmpty) return true;
-    final haystack = '${h.name} ${h.city} ${h.area} ${h.tags.join(' ')}'
-        .toLowerCase();
+    final haystack = [
+      h.name,
+      h.city,
+      h.area,
+      ...h.tags,
+    ].map(searchText).join(' ');
     // Every word must match somewhere ("nile view cairo").
     return q
         .split(RegExp(r'\s+'))

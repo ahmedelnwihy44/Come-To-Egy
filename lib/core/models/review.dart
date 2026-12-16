@@ -1,6 +1,8 @@
 /// Community reviews, shared by places (6c, 270:10731) and hotels (83:6546).
 library;
 
+import '../utils/data_text.dart';
+
 /// What is being reviewed.
 enum ReviewSubjectKind { place, hotel }
 
@@ -60,9 +62,9 @@ class Review {
   final int helpfulCount;
   final bool isMine;
 
-  /// "LM" for "Lena M.".
+  /// "LM" for "Lena M." (from the name as shown, so Arabic in Arabic).
   String get initials {
-    final parts = authorName
+    final parts = tr(authorName)
         .replaceAll('.', '')
         .split(RegExp(r'\s+'))
         .where((p) => p.isNotEmpty)
@@ -70,7 +72,9 @@ class Review {
     if (parts.isEmpty) return '?';
     final first = parts.first[0];
     final second = parts.length > 1 ? parts[1][0] : '';
-    return (first + second).toUpperCase();
+    // Arabic initials are spaced, as in the Arabic Figma ("س أ").
+    final arabic = RegExp('[\u0600-\u06FF]').hasMatch(first);
+    return arabic ? '$first $second'.trim() : (first + second).toUpperCase();
   }
 
   bool matches(ReviewFilter filter) => switch (filter) {

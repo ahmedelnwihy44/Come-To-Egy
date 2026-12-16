@@ -6,6 +6,7 @@ import '../resources/images.dart';
 import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// One tab of the bottom nav.
 class AppNavItemData {
@@ -124,7 +125,7 @@ class _NavItem extends StatelessWidget {
             children: [
               AppIcon(data.icon, size: AppSizes.iconLg, color: color),
               Text(
-                data.label,
+                tr(data.label),
                 maxLines: 1,
                 overflow: TextOverflow.visible,
                 softWrap: false,

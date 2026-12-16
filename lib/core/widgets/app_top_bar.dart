@@ -5,6 +5,7 @@ import '../resources/dimens.dart';
 import '../resources/images.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Top Bar, Default (Figma 6:134): 64 dp, back Icon Button on the start side,
 /// centred Heading/20 SemiBold title. The back arrow flips in Arabic.
@@ -39,7 +40,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
               ),
               Expanded(
                 child: Text(
-                  title,
+                  tr(title),
                   textAlign: TextAlign.center,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.heading20SemiBold.copyWith(

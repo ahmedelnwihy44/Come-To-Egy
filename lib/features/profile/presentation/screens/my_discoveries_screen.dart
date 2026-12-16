@@ -22,6 +22,7 @@ import '../../../../core/widgets/state_message.dart';
 import '../../../../providers/profile_provider.dart';
 import '../../data/models/profile_models.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// My Discoveries (Figma 88:7577): Scan photos saved outside any trip.
 class MyDiscoveriesScreen extends StatelessWidget {
@@ -45,7 +46,7 @@ class MyDiscoveriesScreen extends StatelessWidget {
         isNetworkError: provider.isNetworkError,
         onRetry: provider.load,
       ),
-      LoadState.empty => const CenteredState(
+      LoadState.empty => CenteredState(
         child: StateMessage(
           icon: AppIcons.scanLine,
           title: AppStrings.discoveriesEmptyTitle,
@@ -183,7 +184,7 @@ class _Summary extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              AppStrings.discoveriesSummary(photos, places),
+              tr(AppStrings.discoveriesSummary(photos, places)),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
@@ -238,13 +239,13 @@ class _Tile extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(
-              item.name,
+              tr(item.name),
               style: AppTextStyles.body14SemiBold.copyWith(
                 color: AppColors.lightTextPrimary,
               ),
             ),
             Text(
-              AppStrings.discoveryMeta(date, item.city),
+              tr(AppStrings.discoveryMeta(date, item.city)),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextTertiary,
               ),

@@ -13,6 +13,7 @@ import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/reviews/report_sheets.dart';
 import '../../../../core/widgets/reviews/review_labels.dart';
 import '../reviews_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Visitor photo (Figma 272:11124): a review's photos full screen on
 /// bg/inverse, close, "1 / 2", a flag to report the photo (272:11152), and
@@ -83,7 +84,12 @@ class _VisitorPhotoScreenState extends State<VisitorPhotoScreen> {
                           ),
                           excludeSemantics: true,
                           child: Text(
-                            AppStrings.photoCounter(_index + 1, photos.length),
+                            tr(
+                              AppStrings.photoCounter(
+                                _index + 1,
+                                photos.length,
+                              ),
+                            ),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.body14Regular.copyWith(
                               color: AppColors.lightTextInverse,
@@ -124,16 +130,18 @@ class _VisitorPhotoScreenState extends State<VisitorPhotoScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _review.authorName,
+                      tr(_review.authorName),
                       style: AppTextStyles.body16SemiBold.copyWith(
                         color: AppColors.lightTextInverse,
                       ),
                     ),
                     Text(
-                      AppStrings.visitorPhotoMeta(
-                        _review.country,
-                        Formatters.monthYear(_review.date),
-                        _review.title,
+                      tr(
+                        AppStrings.visitorPhotoMeta(
+                          _review.country,
+                          Formatters.monthYear(_review.date),
+                          _review.title,
+                        ),
                       ),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.darkTextSecondary,

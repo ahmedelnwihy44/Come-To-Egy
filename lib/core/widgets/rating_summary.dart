@@ -7,6 +7,7 @@ import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import '../utils/formatters.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Rating Summary: filled star (icon/rating) + "4.9" + "(48.2k reviews)".
 /// [showReviewsWord] false gives the short "(31.5k)" used on vertical cards.
@@ -42,9 +43,11 @@ class RatingSummary extends StatelessWidget {
         ),
         Flexible(
           child: Text(
-            showReviewsWord
-                ? AppStrings.reviewsCount(count)
-                : AppStrings.countInBrackets(count),
+            tr(
+              showReviewsWord
+                  ? AppStrings.reviewsCount(count)
+                  : AppStrings.countInBrackets(count),
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption12Regular.copyWith(

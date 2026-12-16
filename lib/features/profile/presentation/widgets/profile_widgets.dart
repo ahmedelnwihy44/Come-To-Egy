@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/app_image.dart';
 import '../../../../core/widgets/app_toggle.dart';
 import '../../data/models/profile_models.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Profile menu row (Figma 98:8253): icon in a 48 dp circle, label and a
 /// chevron; [destructive] is the red Logout row.
@@ -70,7 +71,7 @@ class ProfileMenuRow extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              label,
+              tr(label),
               style: AppTextStyles.body16SemiBold.copyWith(
                 color: destructive
                     ? AppColors.lightTextError
@@ -131,7 +132,7 @@ class LanguageSwitch extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppRadius.full),
             ),
             child: Text(
-              label,
+              tr(label),
               style: AppTextStyles.caption12SemiBold.copyWith(
                 color: selected
                     ? AppColors.lightTextOnBrand
@@ -190,7 +191,7 @@ class SettingsGroup extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            title,
+            tr(title),
             style: AppTextStyles.caption12SemiBold.copyWith(
               color: AppColors.lightTextTertiary,
             ),
@@ -281,14 +282,14 @@ class SettingsRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  tr(title),
                   style: AppTextStyles.body14SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
                 if (body != null)
                   Text(
-                    body!,
+                    tr(body!),
                     style: AppTextStyles.caption12Regular.copyWith(
                       color: AppColors.lightTextTertiary,
                     ),
@@ -364,7 +365,7 @@ class ProfileInitialsAvatar extends StatelessWidget {
               child: SizedBox.expand(child: AppImage(photo, fit: BoxFit.cover)),
             )
           : Text(
-              profile.initials,
+              tr(profile.initials),
               style: AppTextStyles.display32Bold.copyWith(
                 color: AppColors.lightTextOnBrand,
               ),
@@ -427,7 +428,7 @@ class ProfileNote extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              text,
+              tr(text),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),

@@ -12,6 +12,8 @@ import '../features/interests/data/models/interest_model.dart';
 import '../features/interests/data/repositories/interests_repository.dart';
 import '../features/profile/data/models/profile_models.dart';
 import '../features/profile/data/repositories/profile_repository.dart';
+import '../core/resources/strings.dart';
+import '../core/utils/data_text.dart';
 
 bool _isNetwork(Object e) => switch (e) {
   ProfileException(:final isNetwork) => isNetwork,
@@ -670,14 +672,12 @@ class HelpCenterProvider extends ChangeNotifier {
   /// Questions or answers containing every word of the search.
   List<FaqItem> get faqs {
     final all = _info?.faqs ?? const <FaqItem>[];
-    final words = _query
-        .toLowerCase()
-        .split(RegExp(r'\s+'))
-        .where((w) => w.isNotEmpty)
-        .toList();
+    final words = searchQuery(
+      _query,
+    ).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     if (words.isEmpty) return all;
     return all.where((f) {
-      final text = '${f.question} ${f.answer}'.toLowerCase();
+      final text = searchText('${f.question} ${f.answer}');
       return words.every(text.contains);
     }).toList();
   }
@@ -708,11 +708,15 @@ class HelpCenterProvider extends ChangeNotifier {
   }
 }
 
-/// Delete account (98:8379): the button unlocks when DELETE is typed.
+/// Delete account (98:8379): the button unlocks when DELETE (Arabic: حذف)
+/// is typed.
 class DeleteAccountController extends ValueNotifier<String> {
   DeleteAccountController() : super('');
 
-  static const String confirmWord = 'DELETE';
+  static String get confirmWord => AppStrings.deleteConfirmWord;
 
-  bool get confirmed => value.trim() == confirmWord;
+  bool get confirmed {
+    final typed = value.trim();
+    return typed == confirmWord || typed.toUpperCase() == 'DELETE';
+  }
 }

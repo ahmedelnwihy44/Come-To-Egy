@@ -13,6 +13,7 @@ import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/trip_model.dart';
 import '../smart_trip_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Active trip card (Figma 46:2964): cover with "Active trip" badge, name,
 /// dates · days · ticket, day progress, Budget / Spent / Fund and "Open trip".
@@ -47,7 +48,7 @@ class ActiveTripCard extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 PlaceImage(trip.coverUrl),
-                const PositionedDirectional(
+                PositionedDirectional(
                   top: AppSpacing.s12,
                   start: AppSpacing.s12,
                   child: AppBadge(
@@ -69,7 +70,7 @@ class ActiveTripCard extends StatelessWidget {
                   spacing: AppSpacing.s2,
                   children: [
                     Text(
-                      trip.name,
+                      tr(trip.name),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.heading20SemiBold.copyWith(
@@ -86,7 +87,7 @@ class ActiveTripCard extends StatelessWidget {
                         ),
                         Expanded(
                           child: Text(
-                            meta,
+                            tr(meta),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.caption12Regular.copyWith(
@@ -157,14 +158,14 @@ class _Progress extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                AppStrings.dayOfDays(trip.currentDay, trip.days),
+                tr(AppStrings.dayOfDays(trip.currentDay, trip.days)),
                 style: AppTextStyles.caption12SemiBold.copyWith(
                   color: AppColors.lightTextBrand,
                 ),
               ),
             ),
             Text(
-              AppStrings.placesVisited(trip.visitedCount, trip.placeCount),
+              tr(AppStrings.placesVisited(trip.visitedCount, trip.placeCount)),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
@@ -204,19 +205,24 @@ class _Stat extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.caption12Regular.copyWith(
-                color: AppColors.lightTextSecondary,
+            // Shrinks long labels (Arabic "الرصيد الاحتياطي") instead of
+            // cutting them.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                tr(label),
+                maxLines: 1,
+                style: AppTextStyles.caption12Regular.copyWith(
+                  color: AppColors.lightTextSecondary,
+                ),
               ),
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                value,
+                tr(value),
                 maxLines: 1,
                 style: AppTextStyles.body14SemiBold.copyWith(
                   color: valueColor ?? AppColors.lightTextPrimary,
@@ -306,7 +312,7 @@ class TripRow extends StatelessWidget {
       ),
       children: [
         Text(
-          trip.name,
+          tr(trip.name),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.body16SemiBold.copyWith(
@@ -314,7 +320,7 @@ class TripRow extends StatelessWidget {
           ),
         ),
         Text(
-          '$dates ${AppStrings.dot} ${AppStrings.daysCount(trip.days)}',
+          tr('$dates ${AppStrings.dot} ${AppStrings.daysCount(trip.days)}'),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.caption12Regular.copyWith(
@@ -332,9 +338,11 @@ class TripRow extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                completed
-                    ? AppStrings.memoriesCount(trip.memoriesCount)
-                    : AppStrings.tripNotActive,
+                tr(
+                  completed
+                      ? AppStrings.memoriesCount(trip.memoriesCount)
+                      : AppStrings.tripNotActive,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.caption12Regular.copyWith(
@@ -463,7 +471,7 @@ class TripNote extends StatelessWidget {
           AppIcon(icon, size: AppSizes.iconSave, color: iconColor),
           Expanded(
             child: Text(
-              text,
+              tr(text),
               style: AppTextStyles.caption12Regular.copyWith(color: color),
             ),
           ),

@@ -7,6 +7,7 @@ import '../../../../core/resources/strings.dart';
 import '../../../../core/resources/text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/country_model.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Round 20 dp flag (Figma "Flag / DE" in the phone field).
 class CountryFlag extends StatelessWidget {
@@ -19,7 +20,7 @@ class CountryFlag extends StatelessWidget {
     return ClipOval(
       child: SizedBox.square(
         dimension: AppSizes.flag,
-        child: FittedBox(fit: BoxFit.cover, child: Text(country.flag)),
+        child: FittedBox(fit: BoxFit.cover, child: Text(tr(country.flag))),
       ),
     );
   }
@@ -53,7 +54,7 @@ class CountryCodePrefix extends StatelessWidget {
             children: [
               CountryFlag(country: country),
               Text(
-                country.dialCode,
+                tr(country.dialCode),
                 style: AppTextStyles.body16Regular.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
@@ -129,14 +130,14 @@ Future<CountryModel?> showCountryPicker(
                   ),
                   leading: CountryFlag(country: country),
                   title: Text(
-                    country.name,
+                    tr(country.name),
                     style: AppTextStyles.body16Regular.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
                   ),
                   subtitle: showDialCode
                       ? Text(
-                          country.dialCode,
+                          tr(country.dialCode),
                           style: AppTextStyles.body14Regular.copyWith(
                             color: AppColors.lightTextSecondary,
                           ),

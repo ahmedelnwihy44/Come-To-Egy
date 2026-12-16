@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
+import '../utils/data_text.dart';
 
 enum OtpCellState { empty, focused, filled, error }
 
@@ -54,7 +55,7 @@ class OtpCell extends StatelessWidget {
       child: state == OtpCellState.focused
           ? const _BlinkingCaret()
           : Text(
-              digit,
+              tr(digit),
               style: AppTextStyles.heading24Bold.copyWith(
                 color: AppColors.lightTextPrimary,
               ),

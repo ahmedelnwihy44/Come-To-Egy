@@ -17,6 +17,7 @@ import '../../../home/data/models/place_model.dart';
 import '../../data/models/create_trip_request.dart';
 import 'trip_cards.dart';
 import 'wizard_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Create trip step 2, Interests (Figma 46:3254 categories, 46:3357
 /// specific places): Specific places | Categories | No preference.
@@ -45,7 +46,7 @@ class _InterestsStepState extends State<InterestsStep> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.s20,
       children: [
-        const WizardHeading(
+        WizardHeading(
           title: AppStrings.whatToSee,
           body: AppStrings.whatToSeeBody,
         ),
@@ -80,7 +81,7 @@ class _InterestsStepState extends State<InterestsStep> {
           ],
         ),
         if (mode == InterestMode.specificPlaces)
-          const TripNote(
+          TripNote(
             text: AppStrings.noBudgetStepNote,
             icon: AppIcons.wallet,
             tone: TripNoteTone.brand,
@@ -135,7 +136,7 @@ class _CategoryPicker extends StatelessWidget {
               ],
             ),
             Text(
-              AppStrings.selectedCount(provider.selectedCategoryCount),
+              tr(AppStrings.selectedCount(provider.selectedCategoryCount)),
               style: AppTextStyles.caption12SemiBold.copyWith(
                 color: AppColors.lightTextBrand,
               ),
@@ -203,7 +204,7 @@ class _PlacesPickerState extends State<_PlacesPicker> {
             spacing: AppSpacing.s8,
             children: [
               Text(
-                AppStrings.placesSelected(selected.length),
+                tr(AppStrings.placesSelected(selected.length)),
                 style: AppTextStyles.caption12SemiBold.copyWith(
                   color: AppColors.lightTextBrand,
                 ),
@@ -342,7 +343,7 @@ class _PlaceRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      place.name,
+                      tr(place.name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body14SemiBold.copyWith(
@@ -350,7 +351,7 @@ class _PlaceRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      place.area,
+                      tr(place.area),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(
@@ -396,7 +397,7 @@ class _InlineError extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            message,
+            tr(message),
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.lightTextError,
             ),
@@ -408,7 +409,7 @@ class _InlineError extends StatelessWidget {
             foregroundColor: AppColors.lightTextBrand,
             textStyle: AppTextStyles.body14SemiBold,
           ),
-          child: const Text(AppStrings.tryAgain),
+          child: Text(AppStrings.tryAgain),
         ),
       ],
     );

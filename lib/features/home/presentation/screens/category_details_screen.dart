@@ -21,6 +21,7 @@ import '../../../../providers/category_details_provider.dart';
 import '../../../../providers/saved_places_provider.dart';
 import '../../data/models/category_model.dart';
 import '../widgets/place_cards.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Category details (template 37:1233, used for all 10 categories): photo
 /// hero, description, city chips and the category's places.
@@ -46,7 +47,7 @@ class CategoryDetailsScreen extends StatelessWidget {
                 child: switch (provider.state) {
                   LoadState.error =>
                     provider.isNotFound
-                        ? const CenteredState(
+                        ? CenteredState(
                             child: StateMessage(
                               icon: AppIcons.search,
                               title: AppStrings.errorNotFoundTitle,
@@ -99,7 +100,7 @@ class CategoryDetailsScreen extends StatelessWidget {
           onRetry: provider.load,
         ),
       ),
-      LoadState.empty => const SliverToBoxAdapter(
+      LoadState.empty => SliverToBoxAdapter(
         child: StateMessage(
           icon: AppIcons.search,
           title: AppStrings.categoryEmptyTitle,
@@ -171,7 +172,7 @@ class _Header extends StatelessWidget {
                   spacing: AppSpacing.s2,
                   children: [
                     Text(
-                      category.title,
+                      tr(category.title),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.display32Bold.copyWith(
@@ -179,7 +180,9 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${category.countLabel} ${AppStrings.dot} ${category.areasLabel}',
+                      tr(
+                        '${category.countLabel} ${AppStrings.dot} ${category.areasLabel}',
+                      ),
                       style: AppTextStyles.body14Regular.copyWith(
                         color: AppColors.lightTextOnBrand,
                       ),
@@ -218,7 +221,7 @@ class _Header extends StatelessWidget {
             spacing: AppSpacing.s16,
             children: [
               Text(
-                category.description,
+                tr(category.description),
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),

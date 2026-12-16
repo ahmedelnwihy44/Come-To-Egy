@@ -100,11 +100,11 @@ class _CameraScreenState extends State<CameraScreen>
 
     final Widget? message = switch (scan.cameraState) {
       _ when !live => null,
-      CameraState.denied => const CameraMessage(
+      CameraState.denied => CameraMessage(
         title: AppStrings.cameraDeniedTitle,
         body: AppStrings.cameraDeniedBody,
       ),
-      CameraState.unavailable => const CameraMessage(
+      CameraState.unavailable => CameraMessage(
         title: AppStrings.cameraUnavailableTitle,
         body: AppStrings.cameraUnavailableBody,
       ),

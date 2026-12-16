@@ -35,7 +35,7 @@ class TripFolderScreen extends StatelessWidget {
         isNetworkError: provider.isNetworkError,
         onRetry: provider.load,
       ),
-      LoadState.empty => const CenteredState(
+      LoadState.empty => CenteredState(
         child: StateMessage(
           icon: AppIcons.image,
           title: AppStrings.noPhotosYet,

@@ -15,6 +15,7 @@ import '../../../../providers/create_trip_provider.dart';
 import '../../data/models/exchange_rates.dart';
 import 'trip_cards.dart';
 import 'wizard_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Create trip step 3, Budget (Figma 46:3490): "Set a budget" with the
 /// amount in the user's currency and its live EGP conversion, or
@@ -43,7 +44,7 @@ class _BudgetStepState extends State<BudgetStep> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.s20,
       children: [
-        const WizardHeading(
+        WizardHeading(
           title: AppStrings.setYourBudget,
           body: AppStrings.setYourBudgetBody,
         ),
@@ -66,7 +67,7 @@ class _BudgetStepState extends State<BudgetStep> {
           selected: !provider.setBudget,
           onTap: () => provider.setBudgetMode(setBudget: false),
         ),
-        const TripNote(text: AppStrings.budgetTrackerNote),
+        TripNote(text: AppStrings.budgetTrackerNote),
       ],
     );
   }
@@ -193,7 +194,7 @@ class _Conversion extends StatelessWidget {
               foregroundColor: AppColors.lightTextBrand,
               textStyle: AppTextStyles.body14SemiBold,
             ),
-            child: const Text(AppStrings.tryAgain),
+            child: Text(AppStrings.tryAgain),
           ),
         ],
       );
@@ -226,9 +227,11 @@ class _Conversion extends StatelessWidget {
               ),
               if (!isEgp)
                 Text(
-                  AppStrings.exchangeRate(
-                    provider.currency,
-                    Formatters.rate(rates.rateFor(provider.currency)),
+                  tr(
+                    AppStrings.exchangeRate(
+                      provider.currency,
+                      Formatters.rate(rates.rateFor(provider.currency)),
+                    ),
                   ),
                   style: AppTextStyles.caption12SemiBold.copyWith(
                     color: AppColors.lightTextAccent,
@@ -259,12 +262,12 @@ class _Conversion extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  AppStrings.splitAcrossDays(provider.days),
+                  tr(AppStrings.splitAcrossDays(provider.days)),
                   style: caption,
                 ),
               ),
               Text(
-                AppStrings.perDay(Formatters.egp(perDay)),
+                tr(AppStrings.perDay(Formatters.egp(perDay))),
                 style: AppTextStyles.body14SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
@@ -273,7 +276,7 @@ class _Conversion extends StatelessWidget {
           ),
           if (!isEgp)
             Text(
-              AppStrings.rateUpdated(_updatedLabel(rates.updatedAt)),
+              tr(AppStrings.rateUpdated(_updatedLabel(rates.updatedAt))),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextTertiary,
               ),
@@ -336,7 +339,7 @@ class CurrencyButton extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    currency,
+                    tr(currency),
                     style: AppTextStyles.body16SemiBold.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
@@ -413,7 +416,7 @@ class _CurrencySheet extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          code,
+                          tr(code),
                           style: AppTextStyles.body16SemiBold.copyWith(
                             color: code == selected
                                 ? AppColors.lightTextBrand

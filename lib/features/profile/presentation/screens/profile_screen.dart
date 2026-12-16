@@ -15,6 +15,7 @@ import '../../../../providers/profile_provider.dart';
 import '../profile_navigation.dart';
 import '../widgets/account_sheets.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Profile tab (Figma 87:6854): avatar, name, email, Edit Profile and the
 /// menu. Bottom nav visible.
@@ -202,14 +203,14 @@ class _Header extends StatelessWidget {
         ProfileHeaderAvatar(photoUrl: photoUrl),
         const SizedBox(height: AppSpacing.s4),
         Text(
-          name,
+          tr(name),
           textAlign: TextAlign.center,
           style: AppTextStyles.heading20SemiBold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
         ),
         Text(
-          email,
+          tr(email),
           textAlign: TextAlign.center,
           style: AppTextStyles.body14Regular.copyWith(
             color: AppColors.lightTextSecondary,

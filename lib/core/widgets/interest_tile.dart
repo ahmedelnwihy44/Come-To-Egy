@@ -6,6 +6,7 @@ import '../resources/images.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
 import 'app_image.dart';
+import '../utils/data_text.dart';
 
 /// Interest Tile (Figma 18:431): photo, bottom scrim, label and a check
 /// circle. Selected adds a 3 dp brand border, a 30% brand tint and a filled
@@ -77,7 +78,7 @@ class InterestTile extends StatelessWidget {
                 end: AppSpacing.s10,
                 bottom: AppSpacing.s8,
                 child: Text(
-                  label,
+                  tr(label),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.tileLabel.copyWith(

@@ -6,6 +6,7 @@ import '../resources/images.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
 import 'app_image.dart';
+import '../utils/data_text.dart';
 
 /// Category Mini Tile (Figma 109:11828): 62 dp circular photo with a 2 dp
 /// gold ring and a 4 dp white inner ring, Caption/12 SemiBold label.
@@ -51,7 +52,7 @@ class CategoryMiniTile extends StatelessWidget {
               child: ClipOval(child: AppImage(imageUrl)),
             ),
             Text(
-              label,
+              tr(label),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -110,7 +111,7 @@ class CategoryTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
+                    tr(name),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.body16SemiBold.copyWith(
@@ -126,7 +127,7 @@ class CategoryTile extends StatelessWidget {
                         color: AppColors.overlayWhite90,
                       ),
                       Text(
-                        countLabel,
+                        tr(countLabel),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.overlayWhite90,
                         ),

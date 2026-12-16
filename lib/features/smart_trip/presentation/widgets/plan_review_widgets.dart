@@ -15,6 +15,7 @@ import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/trip_plan.dart';
 import '../smart_trip_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// "EGP 2,200", or "Free entry" for 0.
 String planPrice(int egp) =>
@@ -60,9 +61,11 @@ class PlanSummaryCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          plan.isSpecificPlaces
-              ? AppStrings.totalCostOfPlaces
-              : AppStrings.expectedCost,
+          tr(
+            plan.isSpecificPlaces
+                ? AppStrings.totalCostOfPlaces
+                : AppStrings.expectedCost,
+          ),
           style: AppTextStyles.caption12Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),
@@ -102,7 +105,7 @@ class PlanSummaryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      plan.name,
+                      tr(plan.name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -110,7 +113,7 @@ class PlanSummaryCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      subtitle,
+                      tr(subtitle),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextSecondary,
                       ),
@@ -161,13 +164,15 @@ class PlanSummaryCard extends StatelessWidget {
                 ),
                 Expanded(
                   child: Text(
-                    isOver
-                        ? AppStrings.overYourBudget(
-                            Formatters.egp(cost - budget),
-                          )
-                        : AppStrings.leftInBudget(
-                            Formatters.egp(budget - cost),
-                          ),
+                    tr(
+                      isOver
+                          ? AppStrings.overYourBudget(
+                              Formatters.egp(cost - budget),
+                            )
+                          : AppStrings.leftInBudget(
+                              Formatters.egp(budget - cost),
+                            ),
+                    ),
                     style: AppTextStyles.caption12SemiBold.copyWith(
                       color: isOver
                           ? AppColors.lightTextError
@@ -252,13 +257,13 @@ class LowerCostCard extends StatelessWidget {
             spacing: AppSpacing.s2,
             children: [
               Text(
-                title,
+                tr(title),
                 style: AppTextStyles.body16SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                body,
+                tr(body),
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -354,16 +359,18 @@ class PlanDayHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppStrings.dayTitle(
-                  day.dayNumber,
-                  Formatters.weekdayDayMonth(day.date),
+                tr(
+                  AppStrings.dayTitle(
+                    day.dayNumber,
+                    Formatters.weekdayDayMonth(day.date),
+                  ),
                 ),
                 style: AppTextStyles.heading20SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                planDayDetail(day, namesOnly: false),
+                tr(planDayDetail(day, namesOnly: false)),
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -521,7 +528,7 @@ class _PlanPlaceCardState extends State<PlanPlaceCard> {
             spacing: AppSpacing.s2,
             children: [
               Text(
-                place.name,
+                tr(place.name),
                 style: AppTextStyles.body16SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
@@ -536,8 +543,10 @@ class _PlanPlaceCardState extends State<PlanPlaceCard> {
                   ),
                   Flexible(
                     child: Text(
-                      '${Formatters.time24(place.startMinutes)} · '
-                      '${Formatters.duration(place.durationMinutes)}',
+                      tr(
+                        '${Formatters.time24(place.startMinutes)} · '
+                        '${Formatters.duration(place.durationMinutes)}',
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.caption12Regular.copyWith(
@@ -572,9 +581,11 @@ class _PlanPlaceCardState extends State<PlanPlaceCard> {
                     ],
                   ),
                   Text(
-                    manual == null
-                        ? AppStrings.notInBudget
-                        : Formatters.egp(manual),
+                    tr(
+                      manual == null
+                          ? AppStrings.notInBudget
+                          : Formatters.egp(manual),
+                    ),
                     style: AppTextStyles.caption12Regular.copyWith(
                       color: AppColors.lightTextTertiary,
                     ),
@@ -588,7 +599,7 @@ class _PlanPlaceCardState extends State<PlanPlaceCard> {
                     ),
                   ),
                   Text(
-                    planPrice(place.priceEgp!),
+                    tr(planPrice(place.priceEgp!)),
                     style: AppTextStyles.body14SemiBold.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
@@ -708,7 +719,7 @@ class _TextAction extends StatelessWidget {
             children: [
               AppIcon(icon, size: AppSizes.iconSm, color: color),
               Text(
-                label,
+                tr(label),
                 style: AppTextStyles.caption12SemiBold.copyWith(color: color),
               ),
             ],
@@ -741,7 +752,7 @@ class MostExpensiveHint extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            AppStrings.mostExpensivePlace(name),
+            tr(AppStrings.mostExpensivePlace(name)),
             style: AppTextStyles.caption12SemiBold.copyWith(
               color: AppColors.lightTextAccent,
             ),
@@ -784,16 +795,18 @@ class CollapsedDayCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      AppStrings.dayTitle(
-                        day.dayNumber,
-                        Formatters.weekdayDayMonth(day.date),
+                      tr(
+                        AppStrings.dayTitle(
+                          day.dayNumber,
+                          Formatters.weekdayDayMonth(day.date),
+                        ),
                       ),
                       style: AppTextStyles.body16SemiBold.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
                     ),
                     Text(
-                      planDayDetail(day, namesOnly: namesOnly),
+                      tr(planDayDetail(day, namesOnly: namesOnly)),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextSecondary,
                       ),

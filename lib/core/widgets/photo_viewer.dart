@@ -7,6 +7,7 @@ import '../resources/strings.dart';
 import '../resources/text_styles.dart';
 import 'app_image.dart';
 import 'app_top_bar.dart';
+import '../utils/data_text.dart';
 
 /// Full-screen photo viewer: swipe between [sources], pinch to zoom, close
 /// button and "Photo 2 of 3". [heroTags] match the thumbnails' Hero tags.
@@ -84,7 +85,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.title,
+                          tr(widget.title),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.body16SemiBold.copyWith(
@@ -95,9 +96,11 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                           Semantics(
                             liveRegion: true,
                             child: Text(
-                              AppStrings.photoXofY(
-                                _index + 1,
-                                widget.sources.length,
+                              tr(
+                                AppStrings.photoXofY(
+                                  _index + 1,
+                                  widget.sources.length,
+                                ),
                               ),
                               style: AppTextStyles.caption12Regular.copyWith(
                                 color: AppColors.darkTextSecondary,

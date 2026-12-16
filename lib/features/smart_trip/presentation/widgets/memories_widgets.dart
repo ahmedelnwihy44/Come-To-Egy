@@ -12,6 +12,7 @@ import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/memories.dart';
 import '../../data/models/trip_model.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// My Discoveries entry (50:5422): accent card, scan icon tile, chevron.
 class DiscoveriesCard extends StatelessWidget {
@@ -64,7 +65,7 @@ class DiscoveriesCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        AppStrings.myDiscoveriesBody(count),
+                        tr(AppStrings.myDiscoveriesBody(count)),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
@@ -136,7 +137,7 @@ class FolderCard extends StatelessWidget {
                   else
                     PlaceImage(folder.coverUrl, borderRadius: radius),
                   if (folder.status == TripStatus.active)
-                    const PositionedDirectional(
+                    PositionedDirectional(
                       top: AppSpacing.s8,
                       start: AppSpacing.s8,
                       child: AppBadge(
@@ -148,7 +149,7 @@ class FolderCard extends StatelessWidget {
               ),
             ),
             Text(
-              folder.name,
+              tr(folder.name),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.body14SemiBold.copyWith(
@@ -156,7 +157,7 @@ class FolderCard extends StatelessWidget {
               ),
             ),
             Text(
-              meta,
+              tr(meta),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.caption12Regular.copyWith(
@@ -221,15 +222,17 @@ class MemoryPlaceSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              place.name,
+              tr(place.name),
               style: AppTextStyles.body16SemiBold.copyWith(
                 color: AppColors.lightTextPrimary,
               ),
             ),
             Text(
-              AppStrings.dayTitle(
-                place.dayNumber,
-                Formatters.weekdayDayMonth(place.date),
+              tr(
+                AppStrings.dayTitle(
+                  place.dayNumber,
+                  Formatters.weekdayDayMonth(place.date),
+                ),
               ),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,

@@ -63,7 +63,7 @@ class PlaceDetailsScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.only(top: AppSizes.heroTopBarHeight),
           child: provider.isNotFound
-              ? const CenteredState(
+              ? CenteredState(
                   child: StateMessage(
                     icon: AppIcons.search,
                     title: AppStrings.errorNotFoundTitle,
@@ -226,7 +226,7 @@ class PlaceDetailsContent extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppSpacing.s12,
                       children: [
-                        const SectionHeader(title: AppStrings.overview),
+                        SectionHeader(title: AppStrings.overview),
                         OverviewCard(
                           text: overview,
                           expanded: overviewExpanded,
@@ -242,7 +242,7 @@ class PlaceDetailsContent extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       spacing: AppSpacing.s12,
                       children: [
-                        const SectionHeader(title: AppStrings.timeline),
+                        SectionHeader(title: AppStrings.timeline),
                         TimelineCard(events: details.timeline),
                       ],
                     ),

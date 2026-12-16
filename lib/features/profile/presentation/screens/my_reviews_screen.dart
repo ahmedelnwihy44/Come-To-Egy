@@ -23,6 +23,7 @@ import '../../../../providers/profile_provider.dart';
 import '../../../home/presentation/home_navigation.dart';
 import '../../../hotels/presentation/hotels_navigation.dart';
 import '../../data/models/profile_models.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// My reviews (Figma 88:7304): totals, a filter and the user's reviews
 /// with Edit and Delete.
@@ -63,7 +64,7 @@ class MyReviewsScreen extends StatelessWidget {
         isNetworkError: provider.isNetworkError,
         onRetry: provider.load,
       ),
-      LoadState.empty => const CenteredState(
+      LoadState.empty => CenteredState(
         child: StateMessage(
           icon: AppIcons.star,
           title: AppStrings.myReviewsEmptyTitle,
@@ -130,7 +131,7 @@ class MyReviewsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.myReviewsTitle),
+      appBar: AppTopBar(title: AppStrings.myReviewsTitle),
       body: body,
     );
   }
@@ -171,7 +172,7 @@ class _Stats extends StatelessWidget {
             ),
           ),
           Text(
-            label,
+            tr(label),
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.lightTextTertiary,
             ),
@@ -251,7 +252,7 @@ class _MyReviewCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      review.targetName,
+                      tr(review.targetName),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body14SemiBold.copyWith(
@@ -270,7 +271,7 @@ class _MyReviewCard extends StatelessWidget {
                               : AppBadgeType.accent,
                         ),
                         Text(
-                          dateLabel,
+                          tr(dateLabel),
                           style: AppTextStyles.caption12Regular.copyWith(
                             color: AppColors.lightTextTertiary,
                           ),
@@ -296,13 +297,13 @@ class _MyReviewCard extends StatelessWidget {
                 itemBuilder: (_) => [
                   PopupMenuItem(
                     value: _MenuAction.open,
-                    child: Text(AppStrings.openTarget(review.targetName)),
+                    child: Text(tr(AppStrings.openTarget(review.targetName))),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: _MenuAction.edit,
                     child: Text(AppStrings.edit),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: _MenuAction.delete,
                     child: Text(AppStrings.delete),
                   ),
@@ -319,14 +320,14 @@ class _MyReviewCard extends StatelessWidget {
                 RatingStars(value: review.rating),
                 const SizedBox(height: AppSpacing.s8),
                 Text(
-                  review.title,
+                  tr(review.title),
                   style: AppTextStyles.body16SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s4),
                 Text(
-                  review.text,
+                  tr(review.text),
                   style: AppTextStyles.body14Regular.copyWith(
                     color: AppColors.lightTextSecondary,
                   ),
@@ -383,7 +384,7 @@ class _MyReviewCard extends StatelessWidget {
                     const SizedBox(width: AppSpacing.s6),
                     Expanded(
                       child: Text(
-                        AppStrings.foundHelpful(review.helpfulCount),
+                        tr(AppStrings.foundHelpful(review.helpfulCount)),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
@@ -442,7 +443,7 @@ class _FooterAction extends StatelessWidget {
               children: [
                 AppIcon(icon, size: AppSizes.iconXs, color: color),
                 Text(
-                  label,
+                  tr(label),
                   style: AppTextStyles.caption12SemiBold.copyWith(color: color),
                 ),
               ],

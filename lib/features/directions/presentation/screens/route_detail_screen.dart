@@ -88,24 +88,21 @@ class RouteDetailScreen extends StatelessWidget {
     switch (option.mode) {
       case TravelMode.metro:
         return [
-          const RouteSectionTitle(AppStrings.yourRoute),
+          RouteSectionTitle(AppStrings.yourRoute),
           gap,
           MetroStepsCard(steps: option.metroSteps),
           gap,
-          const TripNote(
+          TripNote(
             text: AppStrings.metroTicketNote,
             icon: AppIcons.ticket,
             tone: TripNoteTone.plain,
           ),
           gap,
-          const TripNote(
-            text: AppStrings.metroWomenNote,
-            tone: TripNoteTone.plain,
-          ),
+          TripNote(text: AppStrings.metroWomenNote, tone: TripNoteTone.plain),
         ];
       case TravelMode.ride:
         return [
-          const RouteSectionTitle(AppStrings.bookYourRide),
+          RouteSectionTitle(AppStrings.bookYourRide),
           gap,
           RideAppCard(
             title: AppStrings.openUber,
@@ -119,10 +116,7 @@ class RouteDetailScreen extends StatelessWidget {
             onTap: () => _openCareem(context),
           ),
           gap,
-          const TripNote(
-            text: AppStrings.rideFareNote,
-            tone: TripNoteTone.plain,
-          ),
+          TripNote(text: AppStrings.rideFareNote, tone: TripNoteTone.plain),
         ];
       case TravelMode.taxi:
         final to = result.to;
@@ -134,9 +128,9 @@ class RouteDetailScreen extends StatelessWidget {
                 : '${pointName(to)}, ${to.area}',
           ),
           gap,
-          const RouteSectionTitle(AppStrings.howToTakeTaxi),
+          RouteSectionTitle(AppStrings.howToTakeTaxi),
           gap,
-          const NumberedStepsCard(
+          NumberedStepsCard(
             steps: [
               AppStrings.taxiStep1,
               AppStrings.taxiStep2,
@@ -172,7 +166,7 @@ class RouteDetailScreen extends StatelessWidget {
         };
         final isFlight = option.mode == TravelMode.flight;
         return [
-          const RouteSectionTitle(AppStrings.tripDetails),
+          RouteSectionTitle(AppStrings.tripDetails),
           gap,
           DetailRowsCard(
             rows: [

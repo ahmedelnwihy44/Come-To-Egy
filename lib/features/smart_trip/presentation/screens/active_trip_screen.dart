@@ -239,13 +239,13 @@ class _TripContent extends StatelessWidget {
           text: AppStrings.overPlanNote(Formatters.egp(-trip.fundEgp)),
         ),
       if (timing == DayTiming.today && hasPending)
-        const TripNote(
+        TripNote(
           icon: AppIcons.moon,
           tone: TripNoteTone.warning,
           text: AppStrings.midnightRule,
         )
       else if (timing != DayTiming.future && !trip.isOverBudget)
-        const TripNote(text: AppStrings.markRule),
+        TripNote(text: AppStrings.markRule),
     ];
 
     return SingleChildScrollView(

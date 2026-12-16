@@ -10,6 +10,7 @@ import '../app_icon.dart';
 import '../app_snackbar.dart';
 import '../radio_dot.dart';
 import 'review_labels.dart';
+import '../../utils/data_text.dart';
 
 Future<T?> _showSheet<T>(BuildContext context, Widget sheet) =>
     showModalBottomSheet<T>(
@@ -101,7 +102,7 @@ class _ReportSheetState<T> extends State<_ReportSheet<T>> {
             Semantics(
               header: true,
               child: Text(
-                widget.title,
+                tr(widget.title),
                 style: AppTextStyles.heading20SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
@@ -109,7 +110,7 @@ class _ReportSheetState<T> extends State<_ReportSheet<T>> {
             ),
             const SizedBox(height: AppSpacing.s4),
             Text(
-              widget.body,
+              tr(widget.body),
               style: AppTextStyles.body14Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
@@ -209,13 +210,13 @@ class _ReasonTile<T> extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        option.title,
+                        tr(option.title),
                         style: AppTextStyles.body14SemiBold.copyWith(
                           color: AppColors.lightTextPrimary,
                         ),
                       ),
                       Text(
-                        option.body,
+                        tr(option.body),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),

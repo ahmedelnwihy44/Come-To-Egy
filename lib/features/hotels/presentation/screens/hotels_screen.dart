@@ -18,6 +18,7 @@ import '../hotel_labels.dart';
 import '../hotels_navigation.dart';
 import '../widgets/hotel_card.dart';
 import '../widgets/hotel_filters_sheet.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Hotels tab, List (Figma 82:6389): "Find your stay / Hotels in Egypt",
 /// search bar + filters, city chips, "128 hotels found" + sort, Hotel Cards.
@@ -113,7 +114,7 @@ class _HotelsScreenState extends State<HotelsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: AppSpacing.s16,
           children: [
-            const StateMessage(
+            StateMessage(
               icon: AppIcons.hotel,
               title: AppStrings.noHotelsTitle,
               message: AppStrings.noHotelsBody,
@@ -271,7 +272,7 @@ class _ResultsRow extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            AppStrings.hotelsFound(count),
+            tr(AppStrings.hotelsFound(count)),
             style: AppTextStyles.body14SemiBold.copyWith(
               color: AppColors.lightTextPrimary,
             ),
@@ -296,7 +297,7 @@ class _ResultsRow extends StatelessWidget {
                     color: AppColors.lightIconBrand,
                   ),
                   Text(
-                    sortLabel,
+                    tr(sortLabel),
                     style: AppTextStyles.body14SemiBold.copyWith(
                       color: AppColors.lightTextBrand,
                     ),

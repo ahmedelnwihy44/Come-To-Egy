@@ -16,7 +16,7 @@ import '../../../../providers/main_nav_provider.dart';
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
-  static const List<AppNavItemData> navItems = [
+  static List<AppNavItemData> get navItems => [
     AppNavItemData(icon: AppIcons.house, label: AppStrings.navHome),
     AppNavItemData(icon: AppIcons.sparkles, label: AppStrings.navSmartTrip),
     AppNavItemData(icon: AppIcons.hotel, label: AppStrings.navHotels),

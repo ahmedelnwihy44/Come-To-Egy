@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/rating_summary.dart';
 import '../../../home/data/models/place_details_model.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Badges, title, Google Maps location link, rating + status badge.
 class PlaceTitleBlock extends StatelessWidget {
@@ -39,7 +40,7 @@ class PlaceTitleBlock extends StatelessWidget {
           ],
         ),
         Text(
-          place.name,
+          tr(place.name),
           style: AppTextStyles.heading24Bold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
@@ -61,7 +62,7 @@ class PlaceTitleBlock extends StatelessWidget {
                 ),
                 Flexible(
                   child: Text(
-                    details.locationLabel,
+                    tr(details.locationLabel),
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextBrand,
                       decoration: TextDecoration.underline,
@@ -144,13 +145,13 @@ class QuickFacts extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.s6),
                     Text(
-                      fact.value,
+                      tr(fact.value),
                       style: AppTextStyles.body14SemiBold.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
                     ),
                     Text(
-                      fact.label,
+                      tr(fact.label),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextTertiary,
                       ),
@@ -209,7 +210,7 @@ class OverviewCard extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final painter = TextPainter(
-            text: TextSpan(text: text, style: style),
+            text: TextSpan(text: tr(text), style: style),
             maxLines: collapsedLines,
             textDirection: Directionality.of(context),
             textScaler: MediaQuery.textScalerOf(context),
@@ -222,7 +223,7 @@ class OverviewCard extends StatelessWidget {
             spacing: AppSpacing.s8,
             children: [
               Text(
-                text,
+                tr(text),
                 style: style,
                 maxLines: expanded ? null : collapsedLines,
                 overflow: expanded ? null : TextOverflow.ellipsis,
@@ -232,7 +233,7 @@ class OverviewCard extends StatelessWidget {
                   onTap: onToggle,
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                   child: Text(
-                    expanded ? AppStrings.readLess : AppStrings.readMore,
+                    tr(expanded ? AppStrings.readLess : AppStrings.readMore),
                     style: AppTextStyles.body14SemiBold.copyWith(
                       color: AppColors.lightTextBrand,
                     ),
@@ -317,7 +318,7 @@ class _TimelineRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    event.year,
+                    tr(event.year),
                     style: AppTextStyles.caption12SemiBold.copyWith(
                       color: isLast
                           ? AppColors.lightTextBrand
@@ -325,7 +326,7 @@ class _TimelineRow extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    event.event,
+                    tr(event.event),
                     style: AppTextStyles.body14Regular.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),

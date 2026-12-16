@@ -13,6 +13,7 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/place_image.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/active_trip.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Fund Tracker (Figma 45:3035): trip budget, On track / Over budget badge,
 /// spent bar, Spent · Left · Day, and the Fund balance. The Fund row turns
@@ -39,11 +40,11 @@ class FundTracker extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: labelStyle),
+          Text(tr(label), style: labelStyle),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
-            child: Text(value, maxLines: 1, style: valueStyle),
+            child: Text(tr(value), maxLines: 1, style: valueStyle),
           ),
         ],
       ),
@@ -70,9 +71,11 @@ class FundTracker extends StatelessWidget {
                   children: [
                     Text(AppStrings.tripBudget, style: labelStyle),
                     Text(
-                      budget == null
-                          ? AppStrings.openBudget
-                          : Formatters.egp(budget),
+                      tr(
+                        budget == null
+                            ? AppStrings.openBudget
+                            : Formatters.egp(budget),
+                      ),
                       style: AppTextStyles.heading24Bold.copyWith(
                         color: AppColors.lightTextOnBrand,
                       ),
@@ -145,9 +148,11 @@ class FundTracker extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        over
-                            ? AppStrings.fundOverBody
-                            : AppStrings.fundSavedBody,
+                        tr(
+                          over
+                              ? AppStrings.fundOverBody
+                              : AppStrings.fundSavedBody,
+                        ),
                         style: AppTextStyles.caption12Regular.copyWith(
                           color: AppColors.lightTextSecondary,
                         ),
@@ -268,15 +273,17 @@ class TrackDayHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isToday
-                  ? AppStrings.todayTitle(day.dayNumber, date)
-                  : AppStrings.dayTitle(day.dayNumber, date),
+              tr(
+                isToday
+                    ? AppStrings.todayTitle(day.dayNumber, date)
+                    : AppStrings.dayTitle(day.dayNumber, date),
+              ),
               style: AppTextStyles.heading20SemiBold.copyWith(
                 color: AppColors.lightTextPrimary,
               ),
             ),
             Text(
-              AppStrings.dayCityLine(day.city, detail),
+              tr(AppStrings.dayCityLine(day.city, detail)),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
@@ -332,13 +339,13 @@ class _DayStat extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              label,
+              tr(label),
               style: AppTextStyles.caption12Regular.copyWith(
                 color: AppColors.lightTextSecondary,
               ),
             ),
             Text(
-              value,
+              tr(value),
               style: AppTextStyles.body14SemiBold.copyWith(color: color),
             ),
           ],
@@ -449,7 +456,7 @@ class _TrackPlaceCardState extends State<TrackPlaceCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      place.name,
+                      tr(place.name),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.body16SemiBold.copyWith(
@@ -459,8 +466,10 @@ class _TrackPlaceCardState extends State<TrackPlaceCard> {
                       ),
                     ),
                     Text(
-                      AppStrings.expectedPrice(
-                        Formatters.egp(place.expectedEgp),
+                      tr(
+                        AppStrings.expectedPrice(
+                          Formatters.egp(place.expectedEgp),
+                        ),
                       ),
                       style: AppTextStyles.caption12Regular.copyWith(
                         color: AppColors.lightTextSecondary,
@@ -470,17 +479,15 @@ class _TrackPlaceCardState extends State<TrackPlaceCard> {
                 ),
               ),
               switch (mode) {
-                TrackPlaceMode.visited => const AppBadge(
+                TrackPlaceMode.visited => AppBadge(
                   label: AppStrings.visited,
                   type: AppBadgeType.success,
                 ),
-                TrackPlaceMode.pending => const AppBadge(
+                TrackPlaceMode.pending => AppBadge(
                   label: AppStrings.pending,
                   type: AppBadgeType.warning,
                 ),
-                TrackPlaceMode.locked => const AppBadge(
-                  label: AppStrings.upcoming,
-                ),
+                TrackPlaceMode.locked => AppBadge(label: AppStrings.upcoming),
               },
             ],
           ),
@@ -571,7 +578,7 @@ class _TrackPlaceCardState extends State<TrackPlaceCard> {
         ),
       ),
       TrackPlaceMode.locked => Text(
-        AppStrings.lockedUntil(Formatters.weekdayDayMonth(widget.dayDate)),
+        tr(AppStrings.lockedUntil(Formatters.weekdayDayMonth(widget.dayDate))),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppTextStyles.body14Regular.copyWith(
@@ -721,7 +728,7 @@ class _FundDiff extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.full),
       ),
       child: Text(
-        label,
+        tr(label),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppTextStyles.caption12SemiBold.copyWith(color: color),
@@ -795,7 +802,7 @@ class _LinkAction extends StatelessWidget {
               ),
               Flexible(
                 child: Text(
-                  label,
+                  tr(label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.caption12SemiBold.copyWith(

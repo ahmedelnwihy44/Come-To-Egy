@@ -1,0 +1,2406 @@
+{
+  "@@locale": "en",
+  "brandPart1": "ComeTo",
+  "brandPart2": "Egy",
+  "tagline": "Your smart travel companion in Egypt",
+  "skip": "Skip",
+  "next": "Next",
+  "back": "Back",
+  "exploreNow": "Explore Now",
+  "onboarding1Title": "Discover Egypt Like Never Before",
+  "onboarding1Body": "Explore 7,000 years of history, from the Pyramids of Giza to the temples of Luxor, all in one app.",
+  "onboarding2Title": "Plan Your Trip with AI",
+  "onboarding2Body": "Tell us your budget, days and interests. We build a day-by-day plan and track every pound you spend.",
+  "onboarding3Title": "Point, Snap, Discover",
+  "onboarding3Body": "Aim your camera at any landmark to learn its name, history and rating in seconds.",
+  "onboarding4Title": "Stay, Rate and Share",
+  "onboarding4Body": "Book trusted hotels, read real reviews from travellers and share your own photos and ratings.",
+  "interestsTitle": "What are you into?",
+  "interestsSubtitle": "Pick at least 3 so we can suggest places and trips you’ll love.",
+  "continueLabel": "Continue",
+  "continueSelected": "Continue · {count} selected",
+  "@continueSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "interestsEmptyTitle": "No interests yet",
+  "interestsEmptyBody": "We couldn’t find any categories right now. Please try again.",
+  "authTitle": "Get Started now",
+  "authSubtitle": "Create an account or log in to explore Egypt",
+  "logIn": "Log In",
+  "signUp": "Sign Up",
+  "email": "Email",
+  "emailHint": "name@example.com",
+  "password": "Password",
+  "passwordHint": "Enter your password",
+  "passwordNewHint": "At least 8 characters",
+  "confirmPassword": "Confirm password",
+  "confirmPasswordHint": "Re-enter your password",
+  "fullName": "Full Name",
+  "fullNameHint": "Your full name",
+  "nationality": "Nationality",
+  "nationalityHint": "Select your nationality",
+  "phoneNumber": "Phone Number",
+  "phoneHint": "1512 3456789",
+  "rememberMe": "Remember me",
+  "forgotPasswordLink": "Forgot password?",
+  "orLoginWith": "Or login with",
+  "socialComingSoon": "Social sign-in is coming soon.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "selectCountry": "Select country",
+  "google": "Google",
+  "facebook": "Facebook",
+  "apple": "Apple",
+  "forgotPasswordTitle": "Forgot password",
+  "forgotPasswordHeading": "Forgot your password?",
+  "forgotPasswordBody": "Enter the email or phone number linked to your account and we will send you a reset code.",
+  "emailOrPhone": "Email or phone",
+  "emailOrPhoneHint": "name@example.com or +20…",
+  "sendCode": "Send code",
+  "backToLogin": "Back to login",
+  "verificationTitle": "Verification",
+  "verifyHeading": "Verify it’s you",
+  "otpSentTo": "Enter the {length}-digit code we sent to ",
+  "@otpSentTo": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "didntGetCode": "Didn’t get a code? ",
+  "resendIn": "Resend in {time}",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "codeResent": "We sent you a new code.",
+  "verify": "Verify",
+  "newPasswordTitle": "New password",
+  "newPasswordHeading": "Set a new password",
+  "newPasswordBody": "Use at least 8 characters with a mix of letters and numbers.",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "savePassword": "Save password",
+  "passwordUpdated": "Password updated. Log in with your new password.",
+  "errorRequired": "This field is required",
+  "errorEmailRequired": "Email is required",
+  "errorEmailInvalid": "Enter a valid email, like name@example.com",
+  "errorEmailOrPhoneInvalid": "Enter a valid email or phone number",
+  "errorPasswordRequired": "Password is required",
+  "errorPasswordShort": "Use at least 8 characters",
+  "errorPasswordWeak": "Use a mix of letters and numbers",
+  "errorPasswordMismatch": "Passwords don’t match",
+  "errorNameRequired": "Full name is required",
+  "errorNameShort": "Enter at least 2 characters",
+  "errorNationalityRequired": "Select your nationality",
+  "errorPhoneRequired": "Phone number is required",
+  "errorPhoneInvalid": "Enter a valid phone number",
+  "errorOtpIncomplete": "Enter all {length} digits",
+  "@errorOtpIncomplete": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "errorWrongPassword": "Incorrect password. Please try again.",
+  "errorUserNotFound": "No account found with this email.",
+  "errorEmailTaken": "An account with this email already exists.",
+  "errorInvalidOtp": "That code isn’t right. Check it and try again.",
+  "errorOtpExpired": "This code has expired. Request a new one.",
+  "errorAccountNotFound": "We couldn’t find an account with this email or phone.",
+  "errorNetwork": "You’re offline",
+  "errorNetworkBody": "Connect to Wi-Fi or mobile data and try again.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "tryAgain": "Try again",
+  "errorLoadTitle": "Couldn’t load this page",
+  "errorNotFoundTitle": "Place not found",
+  "errorNotFoundBody": "This place may have been removed. Go back and pick another one.",
+  "errorOpenLink": "Couldn’t open the link. Please try again.",
+  "comingSoon": "Coming soon",
+  "navHome": "Home",
+  "navSmartTrip": "Smart Trip",
+  "navScan": "Scan",
+  "navHotels": "Hotels",
+  "navProfile": "Profile",
+  "tabComingSoonBody": "This part of the app is coming in the next update.",
+  "welcomeBack": "Welcome back, {name}",
+  "@welcomeBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeGuest": "Welcome to Egypt",
+  "exploreEgypt": "Explore Egypt",
+  "notifications": "Notifications",
+  "profile": "Profile",
+  "searchHint": "Search landmarks or categories",
+  "filters": "Filters",
+  "topRatedTitle": "Top rated in Egypt",
+  "topRatedRank": "#{rank} Top rated in Egypt",
+  "@topRatedRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "viewDetails": "View details",
+  "categories": "Categories",
+  "seeAll": "See all",
+  "mostSearched": "Most searched",
+  "searchesCount": "· {count} searches",
+  "@searchesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewsCount": "({count} reviews)",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "countInBrackets": "({count})",
+  "@countInBrackets": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dot": "·",
+  "save": "Save",
+  "share": "Share",
+  "homeEmptyTitle": "Nothing to explore yet",
+  "homeEmptyBody": "We couldn’t find any places right now. Please try again.",
+  "clearSearch": "Clear search",
+  "showingResultsFor": "Showing results for “{query}”",
+  "@showingResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "showingPlaces": "Showing {count} places",
+  "@showingPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "landmarks": "Landmarks",
+  "searchPromptTitle": "Search Egypt",
+  "searchPromptBody": "Type a landmark, city or category, like “temple”.",
+  "searchEmptyTitle": "No results found",
+  "searchEmptyBody": "We couldn’t find anything for “{query}”. Check the spelling or try another word.",
+  "@searchEmptyBody": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filterEmptyBody": "No places match these filters. Try removing some.",
+  "close": "Close",
+  "reset": "Reset",
+  "sortBy": "Sort by",
+  "sortRecommended": "Recommended",
+  "sortTopRated": "Top rated",
+  "sortNearest": "Nearest to me",
+  "sortMostSearched": "Most searched",
+  "category": "Category",
+  "all": "All",
+  "rating": "Rating",
+  "ratingAny": "Any",
+  "ratingAtLeast": "{value}+",
+  "@ratingAtLeast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "city": "City",
+  "goodToKnow": "Good to know",
+  "featureOpenNow": "Open now",
+  "featureFreeEntry": "Free entry",
+  "featureFamilyFriendly": "Family friendly",
+  "featureWheelchair": "Wheelchair access",
+  "allCategories": "All categories",
+  "allCategoriesIntro": "{count} categories to explore across Egypt. Pick one to see its landmarks.",
+  "@allCategoriesIntro": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryEmptyTitle": "No places here yet",
+  "categoryEmptyBody": "Try another city or check back soon.",
+  "overview": "Overview",
+  "readMore": "Read more",
+  "readLess": "Read less",
+  "timeline": "Timeline",
+  "relatedPlaces": "Related places",
+  "bookTickets": "Book tickets",
+  "ticketsUnavailable": "Tickets unavailable",
+  "ticketsUnavailableNote": "No tickets found for this place on egymonuments.com right now",
+  "openInMaps": "Open in Google Maps",
+  "markAllAsRead": "Mark all as read",
+  "today": "Today",
+  "earlier": "Earlier",
+  "justNow": "Now",
+  "minutesAgo": "{n} min",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yesterday": "Yesterday",
+  "daysAgo": "{n} days",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsEmptyBody": "Trip updates, bookings and tips will show up here.",
+  "smartTrip": "Smart Trip",
+  "myTrips": "My Trips",
+  "activeTrip": "Active trip",
+  "dayOfDays": "Day {day} of {days}",
+  "@dayOfDays": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "placesVisited": "{visited} of {total} places visited",
+  "@placesVisited": {
+    "placeholders": {
+      "visited": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budget": "Budget",
+  "spent": "Spent",
+  "fund": "Fund",
+  "openBudgetValue": "Open",
+  "openTrip": "Open trip",
+  "planNewTrip": "Plan a new trip",
+  "otherTrips": "Other trips",
+  "tripUpcoming": "Upcoming",
+  "tripCompleted": "Completed",
+  "tripNotActive": "Not active",
+  "oneActiveTripNote": "Only one trip can be active at a time. Activating another trip pauses this one.",
+  "memories": "Memories",
+  "memoriesSubtitle": "Trip photos and My Discoveries",
+  "ticketLabel": "{category} ticket",
+  "@ticketLabel": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "tripsEmptyTitle": "No trips yet",
+  "tripsEmptyBody": "Tell us your days, interests and budget, and our AI will plan your trip day by day.",
+  "newTrip": "New trip",
+  "wizardStep": "Step {step} of {total} · {name}",
+  "@wizardStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepTripDetails": "Trip details",
+  "stepInterests": "Interests",
+  "stepPickPlaces": "Pick places",
+  "stepBudget": "Budget",
+  "planYourTrip": "Plan your trip",
+  "planYourTripBody": "Tell us the basics and our AI will build a day-by-day plan for you.",
+  "tripName": "Trip name",
+  "tripNameHint": "e.g. Cairo & Luxor Highlights",
+  "tripNameError": "Give your trip a name",
+  "startDate": "Start date",
+  "numberOfDays": "Number of days",
+  "fewerDays": "Fewer days",
+  "moreDays": "More days",
+  "egyptian": "Egyptian",
+  "foreign": "Foreign",
+  "ticketCategory": "Ticket category",
+  "ticketCategoryBody": "Pick the one that matches you, so we get the right ticket prices.",
+  "ticketTourist": "Tourist",
+  "ticketTouristBody": "Standard prices for foreign visitors",
+  "ticketForeignStudent": "Foreign Student",
+  "ticketForeignStudentBody": "Reduced prices with an international student card",
+  "ticketEgyptianAdult": "Egyptian Adult",
+  "ticketEgyptianAdultBody": "Egyptian prices with your national ID",
+  "ticketEgyptianStudent": "Egyptian Student",
+  "ticketEgyptianStudentBody": "Reduced prices with an Egyptian student ID",
+  "whatToSee": "What do you want to see?",
+  "whatToSeeBody": "Choose how the AI should pick places for you.",
+  "specificPlaces": "Specific places",
+  "specificPlacesBody": "Pick landmarks by name",
+  "categoriesBody": "Choose the kinds of places you like",
+  "noPreference": "No preference",
+  "noPreferenceBody": "Let the AI choose the best places for you",
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchPlaces": "Search places",
+  "searchPlacesHint": "Search landmarks by name",
+  "removePlace": "Remove place",
+  "addPlace": "Add place",
+  "noPlacesFound": "No landmarks found. Try another name.",
+  "searchFailed": "Couldn’t search right now.",
+  "noBudgetStepNote": "No budget step here. The cost is worked out from the places you picked. If the total is too high, you can replace or remove places in the plan.",
+  "generateMyPlan": "Generate my plan",
+  "setYourBudget": "Set your budget",
+  "setYourBudgetBody": "Optional. Enter it in your own currency and we’ll convert it to Egyptian pounds.",
+  "setABudget": "Set a budget",
+  "setABudgetBody": "The AI keeps the plan within it",
+  "openBudget": "Open budget",
+  "openBudgetBody": "No limit. Places aren’t filtered by price, and the plan’s expected prices become your baseline.",
+  "currency": "Currency",
+  "budgetAmount": "Budget amount",
+  "inEgyptianPounds": "In Egyptian pounds",
+  "exchangeRate": "1 {code} = {rate} EGP",
+  "@exchangeRate": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "perDay": "{amount} / day",
+  "@perDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rateUpdated": "Rate updated {when}",
+  "@rateUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAt": "today, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesError": "Couldn’t load today’s exchange rate.",
+  "budgetTrackerNote": "The budget tracker works either way: it compares what you actually pay with the expected price of each place.",
+  "buildingTrip": "Building your trip…",
+  "buildingTripBody": "Our AI is choosing places and checking today’s ticket prices for {ticket} tickets.",
+  "@buildingTripBody": {
+    "placeholders": {
+      "ticket": {
+        "type": "String"
+      }
+    }
+  },
+  "pickingPlacesFor": "Picking places for {interests}",
+  "@pickingPlacesFor": {
+    "placeholders": {
+      "interests": {
+        "type": "String"
+      }
+    }
+  },
+  "pickedPlacesFor": "Picked {count} places for {interests}",
+  "@pickedPlacesFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "interests": {
+        "type": "String"
+      }
+    }
+  },
+  "pickingBestPlaces": "Picking the best places for you",
+  "pickedBestPlaces": "Picked {count} places for you",
+  "@pickedBestPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "findingPrices": "Finding today’s ticket prices",
+  "foundPrices": "Found prices for {priced} of {total} places",
+  "@foundPrices": {
+    "placeholders": {
+      "priced": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkingBudget": "Checking the plan against your budget",
+  "checkedBudget": "Checked the plan against your budget",
+  "addingUpCost": "Adding up the expected cost",
+  "addedUpCost": "Added up the expected cost",
+  "cancel": "Cancel",
+  "generateErrorTitle": "Couldn’t build your trip",
+  "yourPlan": "Your plan",
+  "moreOptions": "More options",
+  "withinBudget": "Within budget",
+  "overBudget": "Over budget",
+  "noBudget": "No budget",
+  "openBudgetBadge": "Open budget",
+  "expectedCost": "Expected cost",
+  "totalCostOfPlaces": "Total cost of your places",
+  "leftInBudget": "{amount} left in your budget",
+  "@leftInBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overYourBudget": "{amount} over your budget",
+  "@overYourBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lowerTheCost": "Lower the cost",
+  "lowerTheCostBody": "Replace an expensive place with a cheaper AI suggestion, or remove a place you don’t need.",
+  "happyWithTotal": "Happy with this total?",
+  "happyWithTotalBody": "If it’s too much, replace an expensive place or remove one to bring the total down.",
+  "replaceAPlace": "Replace a place",
+  "removeAPlace": "Remove a place",
+  "dayTab": "Day {day}",
+  "@dayTab": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dayTitle": "Day {day} · {date}",
+  "@dayTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTotal": "Day total",
+  "noPlacesThisDay": "No places on this day yet.",
+  "expected": "Expected",
+  "unavailable": "Unavailable",
+  "notInBudget": "Not in budget",
+  "unavailableBody": "We couldn’t find a price for this place, so it isn’t counted in your budget. Add it yourself if you know it.",
+  "enterPriceManually": "Enter price manually",
+  "amount": "Amount",
+  "egpCode": "EGP",
+  "replace": "Replace",
+  "remove": "Remove",
+  "mostExpensivePlace": "{name} is the most expensive place in your plan",
+  "@mostExpensivePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savePlan": "Save plan",
+  "savePlanAnyway": "Save plan anyway",
+  "planSaved": "Plan saved",
+  "planSavedBody": "{name} is in My trips.",
+  "@planSavedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRemoved": "{name} removed from your plan",
+  "@placeRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "savePlanError": "Couldn’t save your plan. Please try again.",
+  "replacePlaceTitle": "Replace {name}",
+  "@replacePlaceTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceBodyPriced": "It costs {price}. Pick a cheaper place suggested by AI for the same {partOfDay}.",
+  "@replaceBodyPriced": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "partOfDay": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceBodyUnpriced": "Pick another place suggested by AI for the same {partOfDay}.",
+  "@replaceBodyUnpriced": {
+    "placeholders": {
+      "partOfDay": {
+        "type": "String"
+      }
+    }
+  },
+  "morning": "morning",
+  "afternoon": "afternoon",
+  "evening": "evening",
+  "searchYourself": "Or search for a place yourself",
+  "searchAnyPlaceHint": "Search any place, e.g. Khan el-Khalili",
+  "aiSuggestions": "AI suggestions",
+  "noResultsFor": "No places found for “{query}”",
+  "@noResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noSuggestions": "No cheaper places found. Try searching for one.",
+  "suggestionsError": "Couldn’t load suggestions.",
+  "saves": "Saves {amount}",
+  "@saves": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsMore": "{amount} more",
+  "@costsMore": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newCostWithin": "New expected cost: {amount} · within your budget",
+  "@newCostWithin": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "newCostOver": "New expected cost: {amount} · still {over} over your budget",
+  "@newCostOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "newTotal": "New total: {amount}",
+  "@newTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "editTrip": "Edit trip",
+  "tripBudget": "Trip budget",
+  "onTrack": "On track",
+  "left": "Left",
+  "day": "Day",
+  "dayXofY": "{day} of {days}",
+  "@dayXofY": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notStarted": "—",
+  "fundSavedBody": "Saved when you pay less. Used for your next days.",
+  "fundOverBody": "You paid more than planned. This is the extra you need.",
+  "todayTab": "Day {day} · Today",
+  "@todayTab": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTitle": "Day {day} · Today, {date}",
+  "@todayTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitedOfPlaces": "{visited} of {total} places visited",
+  "@visitedOfPlaces": {
+    "placeholders": {
+      "visited": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planned": "Planned",
+  "paid": "Paid",
+  "noAmount": "—",
+  "expectedPrice": "Expected {price}",
+  "@expectedPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "visited": "Visited",
+  "pending": "Pending",
+  "upcoming": "Upcoming",
+  "enterAmount": "Enter amount",
+  "lockedUntil": "Locked until {date}",
+  "@lockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "toFund": "+{amount} to fund",
+  "@toFund": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overPlan": "−{amount} over plan",
+  "@overPlan": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "noChange": "No change",
+  "editAmount": "Edit amount",
+  "addMemoryPhoto": "Add a memory photo",
+  "getDirections": "Get directions",
+  "markRule": "You can mark places for today and past days only. Tap the pencil to edit or undo an amount.",
+  "midnightRule": "Places you don’t mark by midnight (Cairo time) will be skipped or moved to another day. We’ll ask you first.",
+  "overPlanNote": "You’re {amount} over your plan. Spend a little less on the next days, or raise the budget from Edit trip.",
+  "@overPlanNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lockedDayNote": "This day hasn’t started yet. You can mark places as visited from {date}.",
+  "@lockedDayNote": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noPlacesLeft": "No places on this day.",
+  "trackSaveError": "Couldn’t save that. Please try again.",
+  "visitedOn": "Visited {when} · Expected {expected}",
+  "@visitedOn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLower": "today",
+  "amountYouPaid": "Amount you paid",
+  "paidLessNote": "You paid {amount} less than expected, so {amount} goes to your fund.",
+  "@paidLessNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidMoreNote": "You paid {amount} more than expected, so {amount} comes out of your fund.",
+  "@paidMoreNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidSameNote": "You paid the expected price, so your fund doesn’t change.",
+  "saveAmount": "Save amount",
+  "undoVisit": "Undo visit",
+  "undoVisitNote": "Undo clears the amount and marks the place as not visited.",
+  "midnightCairo": "12:00 AM · Cairo time",
+  "dayIsOver": "Day {day} is over",
+  "@dayIsOver": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "didntVisit": "You didn’t visit {name} (expected {expected}). What should we do with it?",
+  "@didntVisit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "placeXofY": "Place {index} of {total}",
+  "@placeXofY": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "skipIt": "Skip it",
+  "skipItBody": "{expected} goes to your fund for the next days. Your total budget drops to {newBudget}.",
+  "@skipItBody": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      },
+      "newBudget": {
+        "type": "String"
+      }
+    }
+  },
+  "skipItBodyOpen": "{expected} goes to your fund for the next days.",
+  "@skipItBodyOpen": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "moveToAnotherDay": "Move to another day",
+  "moveBody": "Pick a day for it. That day’s budget goes up, and your total stays {budget}.",
+  "@moveBody": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "moveBodyOpen": "Pick a day for it. That day’s budget goes up.",
+  "confirm": "Confirm",
+  "movePlaceTitle": "Move {name}",
+  "@movePlaceTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movePlaceBody": "Choose the day you want to visit it. Expected cost {expected}.",
+  "@movePlaceBody": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "dayBudget": "Day budget",
+  "totalStays": "Your total budget stays {budget}.",
+  "@totalStays": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "moveToDay": "Move to Day {day}",
+  "@moveToDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "editNoteNotStarted": "Your trip hasn’t started yet, so you can change anything. The AI will update the plan to match.",
+  "editNoteNoDaysLeft": "Changes only affect days that haven’t happened yet. Add a day and the AI will plan it.",
+  "editNoteFinished": "This trip is over, so only its name can change.",
+  "startDateLocked": "Can’t be changed after the trip starts",
+  "budgetWas": "Was {amount}",
+  "@budgetWas": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWasConverted": "Was {amount} ({egp})",
+  "@budgetWasConverted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "egp": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWasOpen": "Was an open budget",
+  "budgetOpenHint": "Open budget",
+  "budgetRaiseNote": "{change} will be added to your fund, ready for any day.",
+  "@budgetRaiseNote": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLowerNote": "{change}. Choose which day to reduce.",
+  "@budgetLowerNote": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLowerFromFund": "{change} comes out of the extra budget in your fund.",
+  "@budgetLowerFromFund": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetBelowSpent": "The budget can’t go below what you’ve spent so far ({spent}).",
+  "@budgetBelowSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCutTooBig": "That’s more than an upcoming day costs. You can lower the budget by up to {max}.",
+  "@budgetCutTooBig": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOpenedNote": "With an open budget the AI plans without a limit. Your fund still tracks what you saved.",
+  "budgetSetNote": "The AI will keep the days it updates within {egp} in total.",
+  "@budgetSetNote": {
+    "placeholders": {
+      "egp": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutEgp": "{change} (about {egp})",
+  "@aboutEgp": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      },
+      "egp": {
+        "type": "String"
+      }
+    }
+  },
+  "interests": "Interests",
+  "change": "Change",
+  "interestsSheetBody": "The AI uses them for the days it updates.",
+  "done": "Done",
+  "saveChanges": "Save changes",
+  "tripUpdated": "Trip updated",
+  "whichDayToReduce": "Which day should we reduce?",
+  "whichDayToReduceBody": "You lowered the budget by {cut}. Pick an upcoming day and the AI will re-plan it to fit.",
+  "@whichDayToReduceBody": {
+    "placeholders": {
+      "cut": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetFloorNote": "You’ve spent {spent} so far, so the budget can’t go below that.",
+  "@budgetFloorNote": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
+  "reduceDay": "Reduce Day {day}",
+  "@reduceDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "myDiscoveries": "My Discoveries",
+  "noPhotosYet": "No photos yet",
+  "noPhotosYetStatus": "No photos yet · {status}",
+  "@noPhotosYetStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "tripMemories": "Trip memories",
+  "activeBadge": "Active",
+  "memoriesNote": "After you mark a place as visited, you can add photos or a souvenir picture to that trip’s memories.",
+  "allDays": "All days",
+  "add": "Add",
+  "addPhotos": "Add photos",
+  "scanTag": "Scan",
+  "addPhotosTo": "Add photos to…",
+  "addPhotosToBody": "Pick the place these photos are from.",
+  "choosePhotos": "Choose photos",
+  "view": "View",
+  "addPhotosError": "Couldn’t add your photos. Check your connection and try again.",
+  "photoXofY": "Photo {index} of {total}",
+  "@photoXofY": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryPhotoLabel": "{place}, photo {index}",
+  "@memoryPhotoLabel": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "fromLabel": "From",
+  "toLabel": "To",
+  "myLocation": "My location",
+  "pointDay": "{area} · Day {day}",
+  "@pointDay": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "pointInCity": "{name} · {city}",
+  "@pointInCity": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "swapPoints": "Swap start and destination",
+  "withinCity": "Within {city} · times change with traffic",
+  "@withinCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "betweenCities": "{from} → {to} · about {km} km",
+  "@betweenCities": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendedBadge": "Recommended",
+  "modeMetro": "Metro",
+  "modeRide": "Uber / Careem",
+  "modeTaxi": "Taxi",
+  "modeFlight": "Flight",
+  "modeTrain": "Train",
+  "modeSleeper": "Sleeper train",
+  "lineLabel": "Line {line}",
+  "@lineLabel": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "rideOptionLine": "Opens the Uber or Careem app",
+  "taxiOptionLine": "White taxi · ask for the meter",
+  "flightOptionLine": "{airline} · {from} → {to}",
+  "@flightOptionLine": {
+    "placeholders": {
+      "airline": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "trainOptionLine": "{hub} → {city}",
+  "@trainOptionLine": {
+    "placeholders": {
+      "hub": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "sleeperOptionLine": "Overnight from {city} · beds included",
+  "@sleeperOptionLine": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{n} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutHours": "About {h} h",
+  "@aboutHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "metroRecommendedSlower": "Metro is recommended: it is the cheapest way and only {n} min slower than a car.",
+  "@metroRecommendedSlower": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "metroRecommendedFaster": "Metro is recommended: it is the cheapest way, and as fast as a car.",
+  "rideRecommendedNoMetro": "Uber / Careem is recommended: there is no metro station close by, and you see the fare before you ride.",
+  "rideRecommendedFaster": "Uber / Careem is recommended: it is about {n} min faster than the metro.",
+  "@rideRecommendedFaster": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "taxiRecommended": "A white taxi is the easiest way to get around {city}. Ask for the meter before you go.",
+  "@taxiRecommended": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "flightRecommended": "Flight is recommended: the train is cheaper, but it takes much longer.",
+  "trainRecommended": "Train is recommended: there are no direct flights between these cities.",
+  "flightTimeOnly": "Flight time only. Plan about 2 hours at the airport before you fly.",
+  "openInGoogleMaps": "Open in Google Maps",
+  "locationOff": "Location is off",
+  "locationOffHint": "Turn it on or choose a start point",
+  "turnOnLocation": "Turn on location",
+  "turnOnLocationBody": "We need your location to find ways to get there. You can also choose a start point yourself.",
+  "chooseAStartPoint": "Choose a start point",
+  "noWaysTitle": "No ways found",
+  "noWaysBody": "We couldn’t find a metro, ride, taxi, train or flight for this trip. Try another start point, or check the route in Google Maps.",
+  "changeStartPoint": "Change start point",
+  "offlineBody": "Connect to Wi-Fi or mobile data to see ways to get there.",
+  "routesErrorTitle": "Couldn’t load routes",
+  "routesErrorBody": "The maps service isn’t responding right now. Please try again in a moment.",
+  "samePlaceNote": "Start and destination are the same place. Change one of them to see ways to get there.",
+  "chooseStartPoint": "Choose start point",
+  "whereTo": "Where to?",
+  "searchStartPoint": "Search start point",
+  "searchAnyCity": "Search any city",
+  "myHotel": "My hotel",
+  "airportShortcut": "Airport",
+  "savedShortcut": "Saved",
+  "useMyLocation": "Use my current location",
+  "searchDifferentCity": "Search in a different city",
+  "noPointsFound": "No places found",
+  "noPointsFoundBody": "Try another name, or search in a different city.",
+  "noHotelYet": "No hotel saved for this city yet.",
+  "yourRoute": "Your route",
+  "walkToStation": "Walk to {station} station",
+  "@walkToStation": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "getOffAndWalk": "Get off at {station} and walk",
+  "@getOffAndWalk": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      }
+    }
+  },
+  "walkDetail": "{minutes} min · {distance}",
+  "@walkDetail": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "takeLine": "Take Line {line} towards {towards}",
+  "@takeLine": {
+    "placeholders": {
+      "line": {
+        "type": "int"
+      },
+      "towards": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAt": "Change at {station} to Line {line}",
+  "@changeAt": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "line": {
+        "type": "int"
+      }
+    }
+  },
+  "changeDetail": "Follow the {color} Line {line} signs · {minutes} min",
+  "@changeDetail": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      },
+      "line": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "youHaveArrived": "You have arrived",
+  "metroTicketNote": "Buy a ticket at the station window and keep it. You need it to exit.",
+  "metroWomenNote": "The middle cars of each train are for women only.",
+  "byCar": "By car · depends on traffic",
+  "bookYourRide": "Book your ride",
+  "openUber": "Open Uber",
+  "openCareem": "Open Careem",
+  "openUberBody": "Opens the Uber app with your destination",
+  "openCareemBody": "Opens the Careem app with your destination",
+  "rideFareNote": "You see the fare inside Uber or Careem before you confirm the ride.",
+  "showDriver": "Show this to the driver",
+  "howToTakeTaxi": "How to take a taxi",
+  "taxiStep1": "Stop a white taxi on the street.",
+  "taxiStep2": "Show the driver the address above.",
+  "taxiStep3": "Ask the driver to turn on the meter before you go.",
+  "tripDetails": "Trip details",
+  "flightSubtitle": "Flight time · several flights a day",
+  "trainSubtitle": "Daytime trains · several a day",
+  "sleeperSubtitle": "Overnight · leaves in the evening",
+  "airlineLabel": "Airline",
+  "ticketsLabel": "Tickets",
+  "cabinLabel": "Cabin",
+  "thenLabel": "Then",
+  "trainTickets": "At the station window or the Egyptian National Railways app",
+  "sleeperCabin": "Private cabin with beds, dinner and breakfast",
+  "onwardTaxi": "Taxi to {place}, about {minutes} min",
+  "@onwardTaxi": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onwardRide": "Taxi or Uber/Careem to {place}, about {minutes} min",
+  "@onwardRide": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "flightNote": "Be at the airport about 2 hours before your flight.",
+  "trainNote": "Bring your passport. You need it to buy a ticket.",
+  "sleeperNote": "Book a few days early. Cabins sell out in the high season.",
+  "scanTitle": "Scan a landmark",
+  "scanning": "Scanning…",
+  "scanHint": "Point at a landmark, statue or artifact",
+  "galleryLabel": "Gallery",
+  "recentLabel": "Recent",
+  "tapToScan": "Tap to scan",
+  "closeScan": "Close scan",
+  "flashOn": "Turn on the flash",
+  "flashOff": "Turn off the flash",
+  "identifyingTitle": "Identifying landmark…",
+  "identifyingBody": "Matching your photo with thousands of Egyptian landmarks and artifacts",
+  "notRecognizedTitle": "We couldn’t recognize this",
+  "notRecognizedBody": "No landmark matched this photo. Try again with these tips:",
+  "scanTip1": "Fit the whole landmark or statue inside the frame",
+  "scanTip2": "Move closer and avoid glare from glass cases",
+  "scanTip3": "Use daylight, or turn on the flash indoors",
+  "searchByName": "Search by name",
+  "cameraUnavailableTitle": "Camera not available",
+  "cameraUnavailableBody": "You can still pick a photo of a landmark from your gallery.",
+  "cameraDeniedTitle": "Allow camera access",
+  "cameraDeniedBody": "Turn on camera access for ComeToEgy in your phone settings, or pick a photo from your gallery.",
+  "identifyOffline": "You’re offline. Connect to the internet and try again.",
+  "identifyFailed": "Couldn’t identify this photo. Please try again.",
+  "recognizedMatch": "Recognized · {percent}% match",
+  "@recognizedMatch": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "inActiveTrip": "In your active trip",
+  "inUpcomingTrip": "In your upcoming trip",
+  "inPastTrip": "In a trip you went on",
+  "tripStopLine": "Day {day} · {date} · {stop}",
+  "@tripStopLine": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "keepWithTrip": "Keep the photo you just scanned with this trip’s memories.",
+  "addToTripMemories": "Add to trip memories",
+  "saveToDiscoveriesInstead": "Save to My Discoveries instead",
+  "notInTrips": "Not in any of your trips",
+  "saveItToDiscoveries": "Save it to My Discoveries",
+  "personalCollection": "Your personal collection in Profile",
+  "notInTripBody": "This place isn’t in a trip you’re on, went on or planned, so the photo can go to My Discoveries.",
+  "saveToDiscoveries": "Save to My Discoveries",
+  "planTripWithPlace": "Plan a trip with this place",
+  "savedToDayMemories": "Saved to Day {day} memories",
+  "@savedToDayMemories": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "savedToDiscoveries": "Saved to My Discoveries",
+  "photoAddedToTrip": "Photo added to {trip}",
+  "@photoAddedToTrip": {
+    "placeholders": {
+      "trip": {
+        "type": "String"
+      }
+    }
+  },
+  "photoSavedToDiscoveries": "Photo saved to My Discoveries",
+  "addToTripSheetBody": "This landmark is part of a trip you’re on, went on or planned. Where should we save the photo?",
+  "recognizedName": "Recognized · {name}",
+  "@recognizedName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripOptionLine": "{status} · {stop}, Day {day}",
+  "@tripOptionLine": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "activeTripLabel": "Active trip",
+  "upcomingTripLabel": "Upcoming trip",
+  "pastTripLabel": "Past trip",
+  "discoveriesOptionLine": "For photos that aren’t part of a trip",
+  "saveToTripMemories": "Save to trip memories",
+  "discoveriesSheetBody": "{name} isn’t part of any of your trips. We’ll keep this photo in My Discoveries in your Profile.",
+  "@discoveriesSheetBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planTripOption": "Plan a new trip with this place",
+  "planNewTripLine": "Start a Smart Trip and save the photo there",
+  "saveScanFailed": "Couldn’t save your photo. Please try again.",
+  "scanAgain": "Scan again",
+  "recentScans": "Recent scans",
+  "filterSavedToTrips": "Saved to trips",
+  "filterDiscoveries": "Discoveries",
+  "filterNotSaved": "Not saved",
+  "badgeSavedToTrip": "Saved to trip",
+  "badgeInDiscoveries": "In Discoveries",
+  "badgeNotSaved": "Not saved",
+  "recentScansNote": "Scans stay here for 30 days. Photos you saved stay in your trip Memories or My Discoveries.",
+  "clearRecentScans": "Clear recent scans",
+  "clearRecentTitle": "Clear recent scans?",
+  "clearRecentBody": "Your scans will be removed from this list. Photos you saved stay in your trip Memories or My Discoveries.",
+  "clear": "Clear",
+  "clearRecentFailed": "Couldn’t clear your scans. Please try again.",
+  "noScansTitle": "No scans yet",
+  "noScansBody": "Point your camera at a landmark, statue or artifact to learn about it.",
+  "noScansInFilter": "No scans here",
+  "noScansInFilterBody": "Try another filter.",
+  "scanRowLine": "{location} · {when}",
+  "@scanRowLine": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "findYourStay": "Find your stay",
+  "hotelsInEgypt": "Hotels in Egypt",
+  "hotelSearchHint": "Search hotels, cities or areas",
+  "sortNearestCentre": "Nearest to centre",
+  "sortMostReviewed": "Most reviewed",
+  "hotelClass": "Hotel class",
+  "starsLabel": "{stars} stars",
+  "@starsLabel": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "guestRating": "Guest rating",
+  "ratingPlus": "{rating}+",
+  "@ratingPlus": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "amenities": "Amenities",
+  "location": "Location",
+  "amenityWifi": "Free Wi-Fi",
+  "amenityPool": "Pool",
+  "amenityRestaurant": "Restaurant",
+  "amenityAirportShuttle": "Airport shuttle",
+  "amenityParking": "Parking",
+  "locationNileView": "Nile view",
+  "locationNearLandmarks": "Near landmarks",
+  "locationBeachfront": "Beachfront",
+  "locationCityCentre": "City centre",
+  "noHotelsTitle": "No hotels found",
+  "noHotelsBody": "Try another city, another search or fewer filters.",
+  "clearFilters": "Clear filters",
+  "recentSearches": "Recent searches",
+  "clearAll": "Clear all",
+  "popularCities": "Popular cities",
+  "recentlyViewed": "Recently viewed",
+  "removeRecentSearch": "Remove {query}",
+  "@removeRecentSearch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noRecentSearches": "Hotels and places you search for show here.",
+  "hotelClassBadge": "{stars}-star hotel",
+  "@hotelClassBadge": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "photosCounter": "{index} / {total} photos",
+  "@photosCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutThisHotel": "About this hotel",
+  "seeAllCount": "See all {count}",
+  "@seeAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Show less",
+  "nearbyLandmarks": "Nearby landmarks",
+  "ratingsAndReviews": "Ratings & reviews",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "writeReview": "Write a review",
+  "filterWithPhotos": "With photos",
+  "filterCouples": "Couples",
+  "filterFamilies": "Families",
+  "helpfulCount": "Helpful ({count})",
+  "@helpfulCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markHelpful": "Mark as helpful",
+  "reviewMeta": "{country} · {travelType} · {date}",
+  "@reviewMeta": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "travelType": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "yourReviewTag": "Your review",
+  "noReviewsTitle": "No reviews yet",
+  "noReviewsInFilter": "No reviews match this filter.",
+  "bookOnBooking": "Book on Booking.com",
+  "ratingExcellent": "Excellent",
+  "ratingVeryGood": "Very good",
+  "ratingGood": "Good",
+  "ratingFair": "Fair",
+  "ratingPoor": "Poor",
+  "starsOutOfFive": "{stars} out of 5 stars",
+  "@starsOutOfFive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "travelSolo": "Solo",
+  "travelCouple": "Couple",
+  "travelFamily": "Family",
+  "travelFriends": "Friends",
+  "travelBusiness": "Business",
+  "howWasYourStay": "How was your stay?",
+  "tapToRate": "Tap a star to rate",
+  "rateTheDetails": "Rate the details",
+  "detailCleanliness": "Cleanliness",
+  "detailLocation": "Location",
+  "detailStaff": "Staff",
+  "detailValue": "Value for money",
+  "youTravelledAs": "You travelled as",
+  "reviewTitleLabel": "Title",
+  "reviewTitleHint": "Sum up your stay",
+  "yourReview": "Your review",
+  "reviewTextHint": "What did you like? What could be better?",
+  "reviewTextHelper": "Tell other travellers what you liked and what could be better.",
+  "charCount": "{used} / {max}",
+  "@charCount": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "removePhoto": "Remove photo",
+  "photosLimitReached": "You can add up to {max} photos.",
+  "@photosLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "postReview": "Post review",
+  "postReviewFailed": "Couldn’t post your review. Please try again.",
+  "thanksForReview": "Thanks for your review!",
+  "reviewIsLive": "Your {stars}-star review of {name} is now live. Other travellers can read it and see your photos.",
+  "@reviewIsLive": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToHotel": "Back to hotel",
+  "seeMyReviews": "See my reviews",
+  "howWasYourVisit": "How was your visit?",
+  "youVisitedAs": "You visited as",
+  "reviewTitleHintVisit": "Sum up your visit",
+  "backToPlace": "Back to place",
+  "whatVisitorsSay": "{place} · what visitors say",
+  "@whatVisitorsSay": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "whatGuestsSay": "{hotel} · what guests say",
+  "@whatGuestsSay": {
+    "placeholders": {
+      "hotel": {
+        "type": "String"
+      }
+    }
+  },
+  "report": "Report",
+  "reportReview": "Report this review",
+  "reportReviewBody": "Tell us what’s wrong. Our team checks every report, and the reviewer won’t see who sent it.",
+  "reportPhoto": "Report this photo",
+  "reportPhotoBody": "Why should we check this photo? The person who posted it won’t see who reported it.",
+  "reasonOffensive": "Offensive or abusive",
+  "reasonOffensiveBody": "Insults, hate speech or harassment",
+  "reasonSpamReview": "Spam or fake review",
+  "reasonSpamReviewBody": "Ads, links or a review that isn’t real",
+  "reasonWrongPhoto": "Wrong or inappropriate photo",
+  "reasonWrongPhotoBody": "Not of this place, or not suitable to show",
+  "reasonNotThisPlace": "Not of this place",
+  "reasonNotThisPlaceBody": "The photo shows somewhere else",
+  "reasonInappropriate": "Inappropriate or offensive",
+  "reasonInappropriateBody": "Nudity, violence or hateful content",
+  "reasonSpamPhoto": "Spam or advertising",
+  "reasonSpamPhotoBody": "Watermarks, ads or contact details",
+  "reasonOther": "Something else",
+  "reasonOtherBody": "Tell us in a few words",
+  "submitReport": "Submit report",
+  "reportFailed": "Couldn’t send your report. Please try again.",
+  "thanksForReporting": "Thanks for reporting",
+  "reportSentBody": "Our team will check it within 24 hours and remove it if it breaks the community rules. You’ll get a notification when it’s done.",
+  "photoCounter": "{index} / {total}",
+  "@photoCounter": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "visitorPhotoMeta": "{country} · {date} · from the review “{title}”",
+  "@visitorPhotoMeta": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "visitorPhotoHint": "Photo looks wrong? Tap the flag to report it.",
+  "relatedPlacesIntro": "Places near {place} and similar spots you may like.",
+  "@relatedPlacesIntro": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mostSearchedIntro": "The places travelers search for most in ComeToEgy.",
+  "periodWeek": "This week",
+  "periodMonth": "This month",
+  "periodAllTime": "All time",
+  "rankLabel": "Number {rank}",
+  "@rankLabel": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "noPlacesListBody": "Check back soon for new places.",
+  "profileEditButton": "Edit Profile",
+  "menuSaved": "Saved",
+  "menuMyReviews": "My Reviews",
+  "menuMyInterests": "My Interests",
+  "menuLanguage": "Language",
+  "languageEnglish": "EN",
+  "languageArabic": "عربي",
+  "languageEnglishLabel": "English",
+  "languageArabicLabel": "Arabic",
+  "menuChangePassword": "Change Password",
+  "menuPrivacy": "Privacy",
+  "menuHelpCenter": "Help Center",
+  "menuAbout": "About ComeToEgy",
+  "menuTerms": "Terms & Policies",
+  "menuDeleteAccount": "Delete Account",
+  "menuLogout": "Logout",
+  "profileLoadFailed": "Couldn’t load your profile",
+  "editProfileTitle": "Edit profile",
+  "changePhoto": "Change photo",
+  "fullNameLabel": "Full name",
+  "phoneLabel": "Phone",
+  "profilePhoneHint": "Add a phone number",
+  "countryLabel": "Country",
+  "countryHint": "Choose your country",
+  "dateOfBirthLabel": "Date of birth",
+  "dateOfBirthHint": "DD / MM / YYYY",
+  "profilePrivacyNote": "Your name and country show on the reviews you write. Your email and phone stay private.",
+  "profileSaved": "Profile updated",
+  "profileSaveFailed": "Couldn’t save your profile. Please try again.",
+  "savedTitle": "Saved",
+  "savedPlacesTab": "Places ({n})",
+  "@savedPlacesTab": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "savedHotelsTab": "Hotels ({n})",
+  "@savedHotelsTab": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removeFromSaved": "Remove from saved",
+  "removedFromSaved": "Removed from Saved",
+  "savedPlacesEmptyTitle": "No saved places yet",
+  "savedPlacesEmptyBody": "Tap the heart on a landmark to keep it here.",
+  "savedHotelsEmptyTitle": "No saved hotels yet",
+  "savedHotelsEmptyBody": "Tap the heart on a hotel to keep it here.",
+  "myReviewsTitle": "My reviews",
+  "statReviews": "Reviews",
+  "statPhotos": "Photos",
+  "statHelpfulVotes": "Helpful votes",
+  "filterLandmarks": "Landmarks",
+  "filterHotels": "Hotels",
+  "tagHotel": "Hotel",
+  "tagLandmark": "Landmark",
+  "foundHelpful": "{n} found it helpful",
+  "@foundHelpful": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "edit": "Edit",
+  "delete": "Delete",
+  "reviewOptions": "Review options",
+  "openTarget": "Open {name}",
+  "@openTarget": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDeleted": "Review deleted",
+  "reviewDeleteFailed": "Couldn’t delete your review. Please try again.",
+  "myReviewsEmptyTitle": "No reviews yet",
+  "myReviewsEmptyBody": "Reviews you write for landmarks and hotels show here.",
+  "myReviewsFilterEmpty": "No reviews in this filter.",
+  "myInterestsTitle": "My interests",
+  "myInterestsIntro": "Pick what you love. We use it to suggest places on Home and to plan your Smart Trips.",
+  "interestsSelectedNote": "{n} selected · your Home suggestions update when you save",
+  "@interestsSelectedNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "interestsMinNote": "Pick at least 3 interests",
+  "saveInterests": "Save interests",
+  "interestsSaved": "Interests saved",
+  "interestsSaveFailed": "Couldn’t save your interests. Please try again.",
+  "sortNewest": "Newest",
+  "sortByPlace": "By place",
+  "sortByCity": "By city",
+  "discoveryMeta": "{date} · {city}",
+  "@discoveryMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "scanNewPlace": "Scan a new place",
+  "discoveriesEmptyTitle": "No discoveries yet",
+  "discoveriesEmptyBody": "Scan a landmark outside your trips and save it here.",
+  "notificationsTitle": "Notifications",
+  "groupSmartTrip": "SMART TRIP",
+  "groupCommunity": "COMMUNITY",
+  "groupOther": "OTHER",
+  "setTripReminders": "Trip reminders",
+  "setTripRemindersBody": "Next place and start time for each day",
+  "setBudgetAlerts": "Budget alerts",
+  "setBudgetAlertsBody": "When you spend more than the day’s budget",
+  "setMidnightSummary": "Midnight day summary",
+  "setMidnightSummaryBody": "Asks about unvisited places at 12:00 AM",
+  "setReviewReplies": "Replies to my reviews",
+  "setReviewRepliesBody": "Helpful votes and comments",
+  "setSavedPlaces": "Saved places",
+  "setSavedPlacesBody": "New photos and reviews on places I saved",
+  "setHotelDeals": "Hotel deals",
+  "setHotelDealsBody": "Price drops on hotels I saved",
+  "setEmailUpdates": "Email updates",
+  "setEmailUpdatesBody": "News and tips about travelling in Egypt",
+  "settingSaveFailed": "Couldn’t save this setting. Please try again.",
+  "changePasswordTitle": "Change password",
+  "changePasswordIntro": "Use at least 8 characters with a number and a symbol.",
+  "currentPassword": "Current password",
+  "currentPasswordHint": "Enter your current password",
+  "newPasswordHint": "Enter a new password",
+  "retypeNewPassword": "Re-type new password",
+  "ruleMinLength": "At least 8 characters",
+  "ruleNumber": "Contains a number",
+  "ruleSymbol": "Contains a symbol (! @ # …)",
+  "wrongCurrentPassword": "Your current password is incorrect",
+  "forgotCurrentPassword": "Forgot your current password?",
+  "updatePassword": "Update password",
+  "passwordChanged": "Password updated",
+  "passwordChangeFailed": "Couldn’t update your password. Please try again.",
+  "privacyTitle": "Privacy",
+  "groupMyProfile": "MY PROFILE",
+  "groupDataPermissions": "DATA & PERMISSIONS",
+  "groupYourData": "YOUR DATA",
+  "setShowName": "Show my name on reviews",
+  "setShowNameBody": "Off shows you as “ComeToEgy traveller”",
+  "setShowCountry": "Show my country",
+  "setPublicPhotos": "Public review photos",
+  "setPublicPhotosBody": "Others can see photos you add to reviews",
+  "setLocation": "Location access",
+  "setLocationBody": "Used for navigation and nearby places",
+  "setCamera": "Camera access",
+  "setCameraBody": "Needed for landmark recognition",
+  "setScanHistory": "Keep scan history",
+  "setScanHistoryBody": "Shows in Recent scans",
+  "downloadMyData": "Download my data",
+  "downloadMyDataBody": "Trips, reviews and photos as a file",
+  "privacyPolicy": "Privacy policy",
+  "helpCenterTitle": "Help center",
+  "helpSearchHint": "Search help articles",
+  "groupFaq": "FREQUENT QUESTIONS",
+  "groupContact": "CONTACT US",
+  "groupAbout": "ABOUT",
+  "emailSupport": "Email support",
+  "emailSupportBody": "{email} · reply within 24 h",
+  "@emailSupportBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "touristHotline": "Tourist police hotline",
+  "touristHotlineBody": "{number} · free, 24 hours",
+  "@touristHotlineBody": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "termsOfUse": "Terms of use",
+  "noHelpResults": "No answers match your search.",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This removes your trips, memories, saved places and reviews for good. You can’t undo this.",
+  "typeDeleteToConfirm": "Type DELETE to confirm",
+  "deleteAccountButton": "Delete account",
+  "deleteAccountFailed": "Couldn’t delete your account. Please try again.",
+  "logoutTitle": "Log out of ComeToEgy?",
+  "logoutBody": "Your trips, memories and reviews stay saved. Log in again any time to pick up where you left off.",
+  "logoutButton": "Log out",
+  "logoutFailed": "Couldn’t log out. Please try again.",
+  "resultsCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchesInCategory": "{count, plural, =1{1 match in this category} other{{count} matches in this category}}",
+  "@matchesInCategory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showPlaces": "{count, plural, =1{Show 1 place} other{Show {count} places}}",
+  "@showPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placesCount": "{count, plural, =1{1 place} other{{count} places}}",
+  "@placesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memoriesCount": "{count, plural, =1{1 memory} other{{count} memories}}",
+  "@memoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{days, plural, =1{1 day} other{{days} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "placesSelected": "{count, plural, =1{1 place selected} other{{count} places selected}}",
+  "@placesSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitAcrossDays": "{days, plural, =1{For 1 day} other{Split across {days} days}}",
+  "@splitAcrossDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "checkingYourPlaces": "{count, plural, =1{Checking your place} other{Checking your {count} places}}",
+  "@checkingYourPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checkedYourPlaces": "{count, plural, =1{Checked your place} other{Checked your {count} places}}",
+  "@checkedYourPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "arrangingDays": "{days, plural, =1{Arranging places across 1 day} other{Arranging places across {days} days}}",
+  "@arrangingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "arrangedDays": "{days, plural, =1{Arranged places across 1 day} other{Arranged places across {days} days}}",
+  "@arrangedDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "placesYouPicked": "{count, plural, =1{1 place you picked} other{{count} places you picked}}",
+  "@placesYouPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unpricedNote": "{count, plural, =1{1 place has no price, so it isn’t counted in {where}. Review it before you save the plan.} other{{count} places have no price, so they aren’t counted in {where}. Review them before you save the plan.}}",
+  "@unpricedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "unpricedWhereBudget": "your budget",
+  "unpricedWhereTotal": "your total",
+  "dayCityLine": "{city} · {detail}",
+  "@dayCityLine": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsFor": "{count, plural, =1{1 result for “{query}”} other{{count} results for “{query}”}}",
+  "@resultsFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "editNoteDay": "Changes only affect days that haven’t happened yet. The AI will update Day {day} and keep what you already visited.",
+  "@editNoteDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "editNoteDays": "Changes only affect days that haven’t happened yet. The AI will update Days {from}–{to} and keep what you already visited.",
+  "@editNoteDays": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "myDiscoveriesBody": "Photos you took with Scan that aren’t part of a trip · {photos}",
+  "@myDiscoveriesBody": {
+    "placeholders": {
+      "photos": {
+        "type": "String"
+      }
+    }
+  },
+  "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosAdded": "{count, plural, =1{Photo added to Day {day} memories} other{{count} photos added to Day {day} memories}}",
+  "@photosAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "waysCount": "{n, plural, =1{1 way to get there} other{{n} ways to get there}}",
+  "@waysCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stopsCount": "{n, plural, =1{1 stop} other{{n} stops}}",
+  "@stopsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{h} h",
+  "@durationHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{h} h {m} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "kilometers": "{value} km",
+  "@kilometers": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "metersValue": "{m} m",
+  "@metersValue": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "stopsList": "Stops: {stops}",
+  "@stopsList": {
+    "placeholders": {
+      "stops": {
+        "type": "String"
+      }
+    }
+  },
+  "colorRed": "red",
+  "colorYellow": "yellow",
+  "colorGreen": "green",
+  "changesCount": "{n, plural, =0{no changes} =1{1 change} other{{n} changes}}",
+  "@changesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hotelsFound": "{count, plural, =1{1 hotel found} other{{count} hotels found}}",
+  "@hotelsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sharmShort": "Sharm",
+  "showHotels": "{count, plural, =1{Show 1 hotel} other{Show {count} hotels}}",
+  "@showHotels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewsTotal": "{count, plural, =1{1 review} other{{total} reviews}}",
+  "@reviewsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "noReviewsBodyHotel": "Be the first to review this hotel.",
+  "noReviewsBodyPlace": "Be the first to review this place.",
+  "rateStars": "{stars, plural, =1{Rate 1 star} other{Rate {stars} stars}}",
+  "@rateStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewVisibilityNoteHotel": "Your review shows with your name and country on this hotel and in Profile › My Reviews.",
+  "reviewVisibilityNotePlace": "Your review shows with your name and country on this place and in Profile › My Reviews.",
+  "reviewDaysAgo": "{days, plural, =1{1 day ago} other{{days} days ago}}",
+  "@reviewDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "discoveriesSummary": "Photos you scanned at places that aren’t in any of your trips. {photos} · {places}",
+  "@discoveriesSummary": {
+    "placeholders": {
+      "photos": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "monthJan": "Jan",
+  "monthFeb": "Feb",
+  "monthMar": "Mar",
+  "monthApr": "Apr",
+  "monthMay": "May",
+  "monthJun": "Jun",
+  "monthJul": "Jul",
+  "monthAug": "Aug",
+  "monthSep": "Sep",
+  "monthOct": "Oct",
+  "monthNov": "Nov",
+  "monthDec": "Dec",
+  "dateFull": "{weekday}, {day} {month} {year}",
+  "@dateFull": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "dateWeekdayDayMonth": "{weekday} {day} {month}",
+  "@dateWeekdayDayMonth": {
+    "placeholders": {
+      "weekday": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAm": "AM",
+  "timePm": "PM",
+  "compactThousands": "{value}k",
+  "@compactThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "egpAmount": "EGP {amount}",
+  "@egpAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "shortHours": "{h}h",
+  "@shortHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "shortMinutes": "{m}m",
+  "@shortMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "shortHoursMinutes": "{h}h {m}m",
+  "@shortHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "routeArrow": "→",
+  "deleteConfirmWord": "DELETE"
+}

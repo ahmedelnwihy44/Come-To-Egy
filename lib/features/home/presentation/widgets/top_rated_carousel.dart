@@ -14,6 +14,7 @@ import '../../../../core/widgets/page_dots.dart';
 import '../../../../core/widgets/place_image.dart';
 import '../../data/models/place_model.dart';
 import '../home_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// "Top rated in Egypt" slider (Top Rated Banner 35:903): auto-advances
 /// every 3 s, pauses while the user swipes; View details opens the place.
@@ -153,7 +154,7 @@ class _Banner extends StatelessWidget {
               children: [
                 _RankTag(rank: rank),
                 Text(
-                  place.name,
+                  tr(place.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.bannerTitle.copyWith(
@@ -183,8 +184,10 @@ class _Banner extends StatelessWidget {
                     ),
                     Flexible(
                       child: Text(
-                        AppStrings.reviewsCount(
-                          Formatters.compactCount(place.reviewCount),
+                        tr(
+                          AppStrings.reviewsCount(
+                            Formatters.compactCount(place.reviewCount),
+                          ),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -200,7 +203,7 @@ class _Banner extends StatelessWidget {
                       size: AppSizes.iconXs,
                       color: AppColors.lightIconOnBrand,
                     ),
-                    Text(place.city, style: white),
+                    Text(tr(place.city), style: white),
                   ],
                 ),
                 // Figma spacer (6) between the meta row and the button.
@@ -252,10 +255,14 @@ class _RankTag extends StatelessWidget {
                   size: AppSizes.iconXs,
                   color: AppColors.overlayStarGold,
                 ),
-                Text(
-                  AppStrings.topRatedRank(rank),
-                  style: AppTextStyles.caption12SemiBold.copyWith(
-                    color: AppColors.lightTextOnBrand,
+                Flexible(
+                  child: Text(
+                    tr(AppStrings.topRatedRank(rank)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.caption12SemiBold.copyWith(
+                      color: AppColors.lightTextOnBrand,
+                    ),
                   ),
                 ),
               ],

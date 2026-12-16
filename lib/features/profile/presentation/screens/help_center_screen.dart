@@ -18,6 +18,7 @@ import '../../../../core/widgets/skeleton_box.dart';
 import '../../../../providers/profile_provider.dart';
 import '../../data/models/profile_models.dart';
 import '../widgets/profile_widgets.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Help centre (Figma 89:7918): search, FAQ accordion, contacts, about.
 class HelpCenterScreen extends StatelessWidget {
@@ -37,7 +38,7 @@ class HelpCenterScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.helpCenterTitle),
+      appBar: AppTopBar(title: AppStrings.helpCenterTitle),
       body: switch (provider.state) {
         LoadState.error => ErrorStateView(
           isNetworkError: provider.isNetworkError,
@@ -227,7 +228,7 @@ class _FaqRow extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      item.question,
+                      tr(item.question),
                       style: AppTextStyles.body14SemiBold.copyWith(
                         color: AppColors.lightTextPrimary,
                       ),
@@ -250,7 +251,7 @@ class _FaqRow extends StatelessWidget {
                     ? Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.s8),
                         child: Text(
-                          item.answer,
+                          tr(item.answer),
                           style: AppTextStyles.body14Regular.copyWith(
                             color: AppColors.lightTextSecondary,
                           ),

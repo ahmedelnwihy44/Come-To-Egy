@@ -73,7 +73,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       case LoadState.empty:
         body = Padding(
           padding: EdgeInsets.only(bottom: bottom),
-          child: const CenteredState(
+          child: CenteredState(
             child: StateMessage(
               icon: AppIcons.bell,
               title: AppStrings.notificationsEmptyTitle,
@@ -125,7 +125,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       backgroundColor: AppColors.lightBgSurface,
       body: Column(
         children: [
-          const AppTopBar(title: AppStrings.notifications),
+          AppTopBar(title: AppStrings.notifications),
           Expanded(child: body),
         ],
       ),

@@ -70,6 +70,7 @@ import '../../providers/place_lists_provider.dart';
 import '../../features/home/presentation/screens/most_searched_screen.dart';
 import '../../features/home/presentation/screens/related_places_screen.dart';
 import '../models/review.dart';
+import '../resources/strings.dart';
 import '../../features/interests/data/repositories/interests_repository.dart';
 import '../../features/profile/data/repositories/profile_repository.dart';
 import '../../features/profile/presentation/screens/change_password_screen.dart';
@@ -607,12 +608,12 @@ class RoutesManager {
           ),
         );
       case aboutApp:
-        return _placeholder(settings, 'About ComeToEgy');
+        return _placeholder(settings, AppStrings.menuAbout);
       case termsAndPolicies:
-        return _placeholder(settings, 'Terms & Policies');
+        return _placeholder(settings, AppStrings.menuTerms);
 
       default:
-        return _placeholder(settings, 'Route not found');
+        return _placeholder(settings, AppStrings.comingSoon);
     }
   }
 

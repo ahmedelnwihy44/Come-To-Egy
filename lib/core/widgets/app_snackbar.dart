@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../resources/colors.dart';
 import '../resources/dimens.dart';
 import '../resources/text_styles.dart';
+import '../utils/data_text.dart';
 
 /// Floating message (bg/inverse, radius md) for confirmations and errors that
 /// don't belong to a single field (e.g. offline). [actionLabel] adds a
@@ -38,13 +39,13 @@ void showAppSnackBar(
         children: [
           if (title != null)
             Text(
-              title,
+              tr(title),
               style: AppTextStyles.body14SemiBold.copyWith(
                 color: AppColors.lightTextInverse,
               ),
             ),
           Text(
-            message,
+            tr(message),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextInverse,
             ),

@@ -5,6 +5,7 @@ import '../resources/dimens.dart';
 import '../resources/images.dart';
 import '../resources/text_styles.dart';
 import 'app_icon.dart';
+import '../utils/data_text.dart';
 
 /// Checkbox (Figma 18:403): 20 dp, radius 5. Unchecked: white with 1.5 dp
 /// border/strong. Checked: bg/brand with a white check. Includes its label,
@@ -60,7 +61,7 @@ class AppCheckbox extends StatelessWidget {
             ),
             ExcludeSemantics(
               child: Text(
-                label,
+                tr(label),
                 style: AppTextStyles.body14Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),

@@ -64,7 +64,7 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s24,
             children: [
-              const StateMessage(
+              StateMessage(
                 icon: AppIcons.sparkles,
                 title: AppStrings.tripsEmptyTitle,
                 message: AppStrings.tripsEmptyBody,
@@ -100,7 +100,7 @@ class _MyTripsScreenState extends State<MyTripsScreen> {
         bottom: false,
         child: Column(
           children: [
-            const LargeTopBar(
+            LargeTopBar(
               subtitle: AppStrings.smartTrip,
               title: AppStrings.myTrips,
               backgroundColor: AppColors.lightBgCanvas,
@@ -142,7 +142,7 @@ class _TripsContent extends StatelessWidget {
           onPressed: () => openCreateTrip(context),
         ),
         if (others.isNotEmpty) ...[
-          const SectionHeader(title: AppStrings.otherTrips),
+          SectionHeader(title: AppStrings.otherTrips),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.s12,
@@ -152,7 +152,7 @@ class _TripsContent extends StatelessWidget {
             ],
           ),
         ],
-        const TripNote(text: AppStrings.oneActiveTripNote),
+        TripNote(text: AppStrings.oneActiveTripNote),
         MemoriesRow(onTap: () => openMemories(context)),
       ],
     );

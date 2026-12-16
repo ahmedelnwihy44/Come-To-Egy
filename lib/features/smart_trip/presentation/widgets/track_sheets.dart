@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../data/models/active_trip.dart';
 import '../../data/models/memories.dart';
 import 'trip_cards.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// What the Edit or undo amount sheet returns.
 sealed class AmountSheetResult {
@@ -161,13 +162,13 @@ class _SheetHeader extends StatelessWidget {
       spacing: AppSpacing.s4,
       children: [
         Text(
-          title,
+          tr(title),
           style: AppTextStyles.heading20SemiBold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
         ),
         Text(
-          body,
+          tr(body),
           style: AppTextStyles.body14Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),
@@ -393,14 +394,14 @@ class _MidnightDialogState extends State<_MidnightDialog> {
                   ),
                 ),
                 Text(
-                  AppStrings.dayIsOver(widget.dayNumber),
+                  tr(AppStrings.dayIsOver(widget.dayNumber)),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.heading20SemiBold.copyWith(
                     color: AppColors.lightTextPrimary,
                   ),
                 ),
                 Text(
-                  AppStrings.didntVisit(place.name, expected),
+                  tr(AppStrings.didntVisit(place.name, expected)),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.body14Regular.copyWith(
                     color: AppColors.lightTextSecondary,
@@ -410,7 +411,7 @@ class _MidnightDialogState extends State<_MidnightDialog> {
             ),
             if (widget.total > 1)
               Text(
-                AppStrings.placeXofY(widget.index, widget.total),
+                tr(AppStrings.placeXofY(widget.index, widget.total)),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextTertiary,
@@ -494,13 +495,13 @@ class _ChoiceCard extends StatelessWidget {
             spacing: AppSpacing.s2,
             children: [
               Text(
-                title,
+                tr(title),
                 style: AppTextStyles.body14SemiBold.copyWith(
                   color: AppColors.lightTextPrimary,
                 ),
               ),
               Text(
-                body,
+                tr(body),
                 style: AppTextStyles.caption12Regular.copyWith(
                   color: AppColors.lightTextSecondary,
                 ),
@@ -651,9 +652,11 @@ class _DayOption extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                AppStrings.dayTitle(
-                  day.dayNumber,
-                  Formatters.weekdayDayMonth(day.date),
+                tr(
+                  AppStrings.dayTitle(
+                    day.dayNumber,
+                    Formatters.weekdayDayMonth(day.date),
+                  ),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -662,9 +665,11 @@ class _DayOption extends StatelessWidget {
                 ),
               ),
               Text(
-                AppStrings.dayCityLine(
-                  day.city,
-                  AppStrings.placesCount(day.placeCount),
+                tr(
+                  AppStrings.dayCityLine(
+                    day.city,
+                    AppStrings.placesCount(day.placeCount),
+                  ),
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -774,7 +779,7 @@ class _ChoosePlaceSheetState extends State<_ChoosePlaceSheet> {
   Widget build(BuildContext context) {
     return _SheetBody(
       children: [
-        const _SheetHeader(
+        _SheetHeader(
           title: AppStrings.addPhotosTo,
           body: AppStrings.addPhotosToBody,
         ),

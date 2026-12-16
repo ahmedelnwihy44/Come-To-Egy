@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/rating_stars.dart';
 import '../reviews_navigation.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Review posted (hotel 85:6865, place 271:11074): success icon, thanks, a
 /// preview of the review, Back to hotel / place and See my reviews.
@@ -66,9 +67,11 @@ class ReviewPostedScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          AppStrings.reviewIsLive(
-                            review.rating,
-                            args.subject.name,
+                          tr(
+                            AppStrings.reviewIsLive(
+                              review.rating,
+                              args.subject.name,
+                            ),
                           ),
                           textAlign: TextAlign.center,
                           style: AppTextStyles.body14Regular.copyWith(
@@ -94,7 +97,7 @@ class ReviewPostedScreen extends StatelessWidget {
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      review.title,
+                                      tr(review.title),
                                       style: AppTextStyles.body16SemiBold
                                           .copyWith(
                                             color: AppColors.lightTextPrimary,
@@ -105,7 +108,7 @@ class ReviewPostedScreen extends StatelessWidget {
                                 ],
                               ),
                               Text(
-                                review.text,
+                                tr(review.text),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.body14Regular.copyWith(

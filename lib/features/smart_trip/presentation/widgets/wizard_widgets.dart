@@ -8,6 +8,7 @@ import '../../../../core/resources/images.dart';
 import '../../../../core/resources/strings.dart';
 import '../../../../core/resources/text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Wizard progress (46:3164): one 4 dp bar per step (done = bg/brand,
 /// to do = bg/disabled) and "Step x of y · Name".
@@ -48,7 +49,7 @@ class WizardProgress extends StatelessWidget {
           ],
         ),
         Text(
-          AppStrings.wizardStep(step, total, name),
+          tr(AppStrings.wizardStep(step, total, name)),
           style: AppTextStyles.caption12SemiBold.copyWith(
             color: AppColors.lightTextBrand,
           ),
@@ -72,13 +73,13 @@ class WizardHeading extends StatelessWidget {
       spacing: AppSpacing.s4,
       children: [
         Text(
-          title,
+          tr(title),
           style: AppTextStyles.heading24Bold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
         ),
         Text(
-          body,
+          tr(body),
           style: AppTextStyles.body14Regular.copyWith(
             color: AppColors.lightTextSecondary,
           ),
@@ -101,14 +102,14 @@ class WizardLabel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          tr(label),
           style: AppTextStyles.body14SemiBold.copyWith(
             color: AppColors.lightTextPrimary,
           ),
         ),
         if (hint != null)
           Text(
-            hint!,
+            tr(hint!),
             style: AppTextStyles.caption12Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),
@@ -177,13 +178,13 @@ class OptionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    tr(title),
                     style: AppTextStyles.body16SemiBold.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
                   ),
                   Text(
-                    description,
+                    tr(description),
                     style: AppTextStyles.caption12Regular.copyWith(
                       color: AppColors.lightTextSecondary,
                     ),
@@ -272,13 +273,13 @@ class DaysStepper extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    AppStrings.daysCount(days),
+                    tr(AppStrings.daysCount(days)),
                     style: AppTextStyles.heading20SemiBold.copyWith(
                       color: AppColors.lightTextPrimary,
                     ),
                   ),
                   Text(
-                    rangeLabel,
+                    tr(rangeLabel),
                     style: AppTextStyles.caption12Regular.copyWith(
                       color: AppColors.lightTextSecondary,
                     ),

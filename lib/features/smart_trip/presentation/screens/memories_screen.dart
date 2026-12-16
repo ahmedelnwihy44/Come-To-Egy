@@ -49,7 +49,7 @@ class MemoriesScreen extends StatelessWidget {
               ).pushNamed(RoutesManager.myDiscoveries),
             ),
             const SizedBox(height: AppSpacing.s20),
-            const SectionHeader(title: AppStrings.tripMemories),
+            SectionHeader(title: AppStrings.tripMemories),
             const SizedBox(height: AppSpacing.s20),
             TwoColumnGrid(
               children: [
@@ -66,7 +66,7 @@ class MemoriesScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.s20),
-            const TripNote(text: AppStrings.memoriesNote),
+            TripNote(text: AppStrings.memoriesNote),
           ],
         ),
       ),
@@ -76,7 +76,7 @@ class MemoriesScreen extends StatelessWidget {
       backgroundColor: AppColors.lightBgSurface,
       body: Column(
         children: [
-          const SafeArea(
+          SafeArea(
             bottom: false,
             child: ColoredBox(
               color: AppColors.lightBgCanvas,

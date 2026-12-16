@@ -22,7 +22,7 @@ typedef _Toggle = ({SettingKey key, String icon, String title, String? body});
 class NotificationSettingsScreen extends StatelessWidget {
   const NotificationSettingsScreen({super.key});
 
-  static const List<(String, List<_Toggle>)> _groups = [
+  static List<(String, List<_Toggle>)> get _groups => [
     (
       AppStrings.groupSmartTrip,
       [
@@ -98,7 +98,7 @@ class NotificationSettingsScreen extends StatelessWidget {
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
 
-  static const List<(String, List<_Toggle>)> _groups = [
+  static List<(String, List<_Toggle>)> get _groups => [
     (
       AppStrings.groupMyProfile,
       [

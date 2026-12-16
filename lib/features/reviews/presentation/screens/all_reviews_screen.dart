@@ -8,6 +8,7 @@ import '../../../../core/resources/text_styles.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../providers/reviews_provider.dart';
 import '../widgets/reviews_section.dart';
+import '../../../../core/utils/data_text.dart';
 
 /// Ratings & reviews, all of them: place (345:11407) and hotel (351:11882).
 /// "Pyramids of Giza · what visitors say", the summary card, Write a
@@ -20,7 +21,7 @@ class AllReviewsScreen extends StatelessWidget {
     final reviews = context.read<ReviewsController>();
     return Scaffold(
       backgroundColor: AppColors.lightBgCanvas,
-      appBar: const AppTopBar(title: AppStrings.ratingsAndReviews),
+      appBar: AppTopBar(title: AppStrings.ratingsAndReviews),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.s16,
@@ -30,7 +31,7 @@ class AllReviewsScreen extends StatelessWidget {
         ),
         children: [
           Text(
-            reviewsSubtitle(reviews.subject),
+            tr(reviewsSubtitle(reviews.subject)),
             style: AppTextStyles.body14Regular.copyWith(
               color: AppColors.lightTextSecondary,
             ),

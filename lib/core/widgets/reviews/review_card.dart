@@ -1,38 +1,47 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/resources/colors.dart';
-import '../../../../core/resources/dimens.dart';
-import '../../../../core/resources/images.dart';
-import '../../../../core/resources/strings.dart';
-import '../../../../core/resources/text_styles.dart';
-import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/app_badge.dart';
-import '../../../../core/widgets/app_icon.dart';
-import '../../../../core/widgets/photo_viewer.dart';
-import '../../../../core/widgets/place_image.dart';
-import '../../../../core/widgets/rating_stars.dart';
-import '../../data/models/hotel_model.dart';
-import '../hotel_labels.dart';
+import '../../models/review.dart';
+import '../../resources/colors.dart';
+import '../../resources/dimens.dart';
+import '../../resources/images.dart';
+import '../../resources/strings.dart';
+import '../../resources/text_styles.dart';
+import '../../utils/formatters.dart';
+import '../app_badge.dart';
+import '../app_icon.dart';
+import '../photo_viewer.dart';
+import '../place_image.dart';
+import '../rating_stars.dart';
+import 'review_labels.dart';
 
-/// Review card (83:6786): initials avatar, name, "Country · Couple · Nov
-/// 2026", stars, title, text, photos and "Helpful (24)".
-class HotelReviewCard extends StatelessWidget {
-  const HotelReviewCard({
+/// Review card (hotel 83:6786, place 270:10771): initials avatar, name,
+/// "Country · Couple · Nov 2026", stars, title, text, photos, "Helpful (24)"
+/// and, for places, a Report link.
+class ReviewCard extends StatelessWidget {
+  const ReviewCard({
     super.key,
     required this.review,
     required this.index,
     required this.helpfulCount,
     required this.isHelpful,
     required this.onHelpful,
+    this.onReport,
+    this.onPhotoTap,
   });
 
-  final HotelReview review;
+  final Review review;
 
   /// Position in the list; picks the avatar colours like the design.
   final int index;
   final int helpfulCount;
   final bool isHelpful;
   final VoidCallback onHelpful;
+
+  /// Shows the Report link (places, 270:10857).
+  final VoidCallback? onReport;
+
+  /// Opens a photo; the default is the full-screen photo viewer.
+  final ValueChanged<int>? onPhotoTap;
 
   static const List<(Color, Color)> _avatarColors = [
     (AppColors.lightBgBrandSubtle, AppColors.lightTextBrand),
@@ -45,7 +54,7 @@ class HotelReviewCard extends StatelessWidget {
     final (avatarBg, avatarFg) = _avatarColors[index % _avatarColors.length];
     final meta = AppStrings.reviewMeta(
       review.country,
-      HotelLabels.travelType(review.travelType),
+      ReviewLabels.travelType(review.travelType),
       Formatters.monthYear(review.date),
     );
 
@@ -137,12 +146,14 @@ class HotelReviewCard extends StatelessWidget {
                     label: AppStrings.photoXofY(i + 1, review.photos.length),
                     excludeSemantics: true,
                     child: GestureDetector(
-                      onTap: () => showPhotoViewer(
-                        context,
-                        sources: review.photos,
-                        initialIndex: i,
-                        title: review.title,
-                      ),
+                      onTap: () => onPhotoTap != null
+                          ? onPhotoTap!(i)
+                          : showPhotoViewer(
+                              context,
+                              sources: review.photos,
+                              initialIndex: i,
+                              title: review.title,
+                            ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(AppRadius.thumb),
                         child: SizedBox.square(
@@ -154,39 +165,78 @@ class HotelReviewCard extends StatelessWidget {
                   ),
               ],
             ),
-          Semantics(
-            button: true,
-            selected: isHelpful,
-            label:
-                '${AppStrings.markHelpful}, '
-                '${AppStrings.helpfulCount(helpfulCount)}',
-            excludeSemantics: true,
-            child: InkWell(
-              onTap: onHelpful,
-              borderRadius: BorderRadius.circular(AppRadius.sm),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: AppSpacing.s6,
-                  children: [
-                    AppIcon(
-                      isHelpful ? AppIcons.heartFilled : AppIcons.heart,
-                      size: AppSizes.iconSm,
-                      color: isHelpful
-                          ? AppColors.lightIconError
-                          : AppColors.lightIconSecondary,
+          Row(
+            children: [
+              Semantics(
+                button: true,
+                selected: isHelpful,
+                label:
+                    '${AppStrings.markHelpful}, '
+                    '${AppStrings.helpfulCount(helpfulCount)}',
+                excludeSemantics: true,
+                child: InkWell(
+                  onTap: onHelpful,
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: AppSpacing.s4,
                     ),
-                    Text(
-                      AppStrings.helpfulCount(helpfulCount),
-                      style: AppTextStyles.caption12SemiBold.copyWith(
-                        color: AppColors.lightTextSecondary,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.s6,
+                      children: [
+                        AppIcon(
+                          isHelpful ? AppIcons.heartFilled : AppIcons.heart,
+                          size: AppSizes.iconSm,
+                          color: isHelpful
+                              ? AppColors.lightIconError
+                              : AppColors.lightIconSecondary,
+                        ),
+                        Text(
+                          AppStrings.helpfulCount(helpfulCount),
+                          style: AppTextStyles.caption12SemiBold.copyWith(
+                            color: AppColors.lightTextSecondary,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+              const Spacer(),
+              if (onReport != null)
+                Semantics(
+                  button: true,
+                  label: AppStrings.reportReview,
+                  excludeSemantics: true,
+                  child: InkWell(
+                    onTap: onReport,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: AppSpacing.s4,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: AppSpacing.s4,
+                        children: [
+                          const AppIcon(
+                            AppIcons.flag,
+                            size: AppSizes.iconXs,
+                            color: AppColors.lightIconSecondary,
+                          ),
+                          Text(
+                            AppStrings.report,
+                            style: AppTextStyles.caption12SemiBold.copyWith(
+                              color: AppColors.lightTextSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../../../../core/models/review.dart';
 import '../../../../core/resources/images.dart';
 import '../models/category_model.dart';
 import '../models/notification_model.dart';
@@ -996,6 +997,82 @@ class MockPlacesData {
       isRead: true,
     ),
   ];
+}
+
+/// Ratings & reviews on Place details (270:10731) and All reviews
+/// (345:11407). Mock only.
+class MockPlaceReviews {
+  MockPlaceReviews._();
+
+  /// Percent per star, 5 first.
+  static List<int> shares(String placeId, double rating) => switch (placeId) {
+    'pyramids_of_giza' => const [86, 9, 3, 1, 1],
+    _ when rating >= 4.8 => const [80, 13, 4, 2, 1],
+    _ when rating >= 4.5 => const [68, 21, 7, 2, 2],
+    _ => const [55, 25, 12, 5, 3],
+  };
+
+  static List<Review> reviews(String placeId) => switch (placeId) {
+    'pyramids_of_giza' => [
+      Review(
+        id: 'pr_giza_1',
+        authorName: 'Sara A.',
+        country: 'Canada',
+        travelType: TravelType.couple,
+        date: DateTime(2026, 11, 8),
+        rating: 5,
+        title: 'Worth the early start',
+        text:
+            'We got there at 8 AM before the tour buses. Going inside the '
+            'Great Pyramid is tight but unforgettable, and the panorama '
+            'point at sunset was the highlight.',
+        photos: const [AppImages.placePyramids, AppImages.placeSphinx],
+        helpfulCount: 132,
+      ),
+      Review(
+        id: 'pr_giza_2',
+        authorName: 'Marco R.',
+        country: 'Italy',
+        travelType: TravelType.family,
+        date: DateTime(2026, 10, 21),
+        rating: 4,
+        title: 'Amazing, but bring water',
+        text:
+            'The site is huge, so plan for a lot of walking or take the bus '
+            'between stops. Some camel touts are pushy, a firm “no thanks” '
+            'works.',
+        helpfulCount: 57,
+      ),
+      Review(
+        id: 'pr_giza_3',
+        authorName: 'Hana M.',
+        country: 'Japan',
+        travelType: TravelType.solo,
+        date: DateTime(2026, 9, 14),
+        rating: 5,
+        title: 'Go with a licensed guide',
+        text:
+            'A guide made the history come alive and kept the touts away. '
+            'The sound and light show in the evening is worth staying for.',
+        photos: const [AppImages.placePyramids, AppImages.placeSphinx],
+        helpfulCount: 41,
+      ),
+      Review(
+        id: 'pr_giza_4',
+        authorName: 'Omar K.',
+        country: 'Egypt',
+        travelType: TravelType.friends,
+        date: DateTime(2026, 8, 3),
+        rating: 4,
+        title: 'Great value with a student card',
+        text:
+            'We paid the student price and walked down to the Sphinx after. '
+            'Go early in summer, it gets very hot by noon.',
+        helpfulCount: 23,
+      ),
+    ],
+    _ => const [],
+  };
 }
 
 /// Hand-written detail fields for a place (mock only).

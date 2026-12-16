@@ -954,7 +954,8 @@ class AppStrings {
       '$country · $travelType · $date';
   static const String yourReviewTag = 'Your review';
   static const String noReviewsTitle = 'No reviews yet';
-  static const String noReviewsBody = 'Be the first to review this hotel.';
+  static String noReviewsBody({required bool hotel}) =>
+      'Be the first to review this ${hotel ? 'hotel' : 'place'}.';
   static const String noReviewsInFilter = 'No reviews match this filter.';
   static const String bookOnBooking = 'Book on Booking.com';
   static const String ratingExcellent = 'Excellent';
@@ -990,16 +991,79 @@ class AppStrings {
   static String charCount(int used, int max) => '$used / $max';
   static const String removePhoto = 'Remove photo';
   static String photosLimitReached(int max) => 'You can add up to $max photos.';
-  static const String reviewVisibilityNote =
-      'Your review shows with your name and country on this hotel and in Profile › My Reviews.';
+  static String reviewVisibilityNote({required bool hotel}) =>
+      'Your review shows with your name and country on this ${hotel ? 'hotel' : 'place'} and in Profile › My Reviews.';
   static const String postReview = 'Post review';
   static const String postReviewFailed =
       'Couldn’t post your review. Please try again.';
   static const String thanksForReview = 'Thanks for your review!';
-  static String reviewIsLive(int stars, String hotel) =>
-      'Your $stars-star review of $hotel is now live. Other travellers can read it and see your photos.';
+  static String reviewIsLive(int stars, String name) =>
+      'Your $stars-star review of $name is now live. Other travellers can read it and see your photos.';
   static const String backToHotel = 'Back to hotel';
   static const String seeMyReviews = 'See my reviews';
+
+  // Place reviews (6c): Write a review (271:10909), Review posted
+  // (271:11074), All reviews (345:11407 / 351:11882)
+  static const String howWasYourVisit = 'How was your visit?';
+  static const String youVisitedAs = 'You visited as';
+  static const String reviewTitleHintVisit = 'Sum up your visit';
+  static const String backToPlace = 'Back to place';
+  static String whatVisitorsSay(String place) => '$place · what visitors say';
+  static String whatGuestsSay(String hotel) => '$hotel · what guests say';
+
+  // Report a review (272:10861), a photo (272:11152), Report sent (272:11256)
+  static const String report = 'Report';
+  static const String reportReview = 'Report this review';
+  static const String reportReviewBody =
+      'Tell us what’s wrong. Our team checks every report, and the reviewer won’t see who sent it.';
+  static const String reportPhoto = 'Report this photo';
+  static const String reportPhotoBody =
+      'Why should we check this photo? The person who posted it won’t see who reported it.';
+  static const String reasonOffensive = 'Offensive or abusive';
+  static const String reasonOffensiveBody =
+      'Insults, hate speech or harassment';
+  static const String reasonSpamReview = 'Spam or fake review';
+  static const String reasonSpamReviewBody =
+      'Ads, links or a review that isn’t real';
+  static const String reasonWrongPhoto = 'Wrong or inappropriate photo';
+  static const String reasonWrongPhotoBody =
+      'Not of this place, or not suitable to show';
+  static const String reasonNotThisPlace = 'Not of this place';
+  static const String reasonNotThisPlaceBody = 'The photo shows somewhere else';
+  static const String reasonInappropriate = 'Inappropriate or offensive';
+  static const String reasonInappropriateBody =
+      'Nudity, violence or hateful content';
+  static const String reasonSpamPhoto = 'Spam or advertising';
+  static const String reasonSpamPhotoBody =
+      'Watermarks, ads or contact details';
+  static const String reasonOther = 'Something else';
+  static const String reasonOtherBody = 'Tell us in a few words';
+  static const String submitReport = 'Submit report';
+  static const String reportFailed =
+      'Couldn’t send your report. Please try again.';
+  static const String thanksForReporting = 'Thanks for reporting';
+  static const String reportSentBody =
+      'Our team will check it within 24 hours and remove it if it breaks the community rules. You’ll get a notification when it’s done.';
+
+  // Visitor photo (272:11124)
+  static String photoCounter(int index, int total) => '$index / $total';
+  static String visitorPhotoMeta(String country, String date, String title) =>
+      '$country · $date · from the review “$title”';
+  static const String visitorPhotoHint =
+      'Photo looks wrong? Tap the flag to report it.';
+
+  // Related places (345:11550)
+  static String relatedPlacesIntro(String place) =>
+      'Places near $place and similar spots you may like.';
+
+  // Most searched (220:10481)
+  static const String mostSearchedIntro =
+      'The places travelers search for most in ComeToEgy.';
+  static const String periodWeek = 'This week';
+  static const String periodMonth = 'This month';
+  static const String periodAllTime = 'All time';
+  static String rankLabel(int rank) => 'Number $rank';
+  static const String noPlacesListBody = 'Check back soon for new places.';
 
   // Profile (section 13)
   static const String profileEditButton = 'Edit Profile';

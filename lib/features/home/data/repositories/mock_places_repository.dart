@@ -1,6 +1,7 @@
 import '../models/category_model.dart';
 import '../models/home_data.dart';
 import '../models/notification_model.dart';
+import '../../../../core/models/review.dart';
 import '../models/place_details_model.dart';
 import '../models/place_filters.dart';
 import '../models/place_model.dart';
@@ -34,6 +35,19 @@ class MockPlacesRepository implements PlacesRepository {
 
   final Set<String> _savedIds;
   final Set<String> _readNotificationIds = {};
+  final Map<String, List<Review>> _postedReviews = {};
+  final Map<String, int> _helpful = {};
+  int _reviewCounter = 0;
+
+  /// Related places page size (345:11550).
+  static const int relatedPageCount = 6;
+
+  /// Most searched page size (220:10481).
+  static const int mostSearchedPageCount = 10;
+
+  /// The signed-in user, as a review author (mock).
+  static const String authorName = 'Sara A.';
+  static const String authorCountry = 'Canada';
   List<NotificationModel>? _notifications;
 
   List<PlaceModel> get _places => MockPlacesData.places;
@@ -248,8 +262,100 @@ class MockPlacesRepository implements PlacesRepository {
       overview: extras?.overview ?? category?.description,
       timeline: extras?.timeline ?? const [],
       related: related,
+      ratingShares: MockPlaceReviews.shares(placeId, place.rating),
+      reviews: [
+        ...?_postedReviews[placeId],
+        for (final r in MockPlaceReviews.reviews(placeId))
+          _helpful.containsKey(r.id)
+              ? Review.fromJson({
+                  ...r.toJson(),
+                  'helpful_count': _helpful[r.id],
+                })
+              : r,
+      ],
     );
     return PlaceDetailsModel.fromJson(details.toJson());
+  }
+
+  @override
+  Future<List<PlaceModel>> getRelatedPlaces(String placeId) async {
+    await _request();
+    final place = _placeById(placeId);
+    if (place == null) throw const PlacesException(PlacesErrorKind.notFound);
+    final ids = <String>{
+      for (final r
+          in MockPlacesData.detailsExtras[placeId]?.related ??
+              const <RelatedRef>[])
+        r.placeId,
+      // Same city first, then the same category, best rated first.
+      for (final p in [..._places]..sort(_byRating))
+        if (p.city == place.city) p.id,
+      for (final p in [..._places]..sort(_byRating))
+        if (p.categoryIds.contains(place.mainCategoryId)) p.id,
+    }..remove(placeId);
+    return [
+      for (final id in ids.take(relatedPageCount)) _copyPlace(_placeById(id)!),
+    ];
+  }
+
+  @override
+  Future<List<PlaceModel>> getMostSearched(SearchPeriod period) async {
+    await _request();
+    // Mock: the same order for every period, with bigger totals.
+    final factor = switch (period) {
+      SearchPeriod.week => 1,
+      SearchPeriod.month => 4,
+      SearchPeriod.allTime => 48,
+    };
+    final sorted = [..._places]..sort(_byPopularity);
+    return [
+      for (final p in sorted.take(mostSearchedPageCount))
+        PlaceModel.fromJson({
+          ...p.toJson(),
+          'search_count': p.searchCount * factor,
+        }),
+    ];
+  }
+
+  @override
+  Future<Review> postPlaceReview(String placeId, ReviewDraft draft) async {
+    await _request();
+    if (_placeById(placeId) == null) {
+      throw const PlacesException(PlacesErrorKind.notFound);
+    }
+    final review = Review(
+      id: 'my_place_review_${++_reviewCounter}',
+      authorName: authorName,
+      country: authorCountry,
+      travelType: draft.travelType,
+      date: _clock(),
+      rating: draft.rating,
+      title: draft.title.trim(),
+      text: draft.text.trim(),
+      photos: draft.photos,
+      isMine: true,
+    );
+    (_postedReviews[placeId] ??= []).insert(0, review);
+    return Review.fromJson(review.toJson());
+  }
+
+  @override
+  Future<int> setPlaceReviewHelpful(
+    String reviewId, {
+    required bool helpful,
+  }) async {
+    await _request();
+    var current = _helpful[reviewId];
+    if (current == null) {
+      for (final p in _places) {
+        for (final r in MockPlaceReviews.reviews(p.id)) {
+          if (r.id == reviewId) current = r.helpfulCount;
+        }
+      }
+    }
+    final next = ((current ?? 0) + (helpful ? 1 : -1)).clamp(0, 1 << 30);
+    _helpful[reviewId] = next;
+    return next;
   }
 
   List<NotificationModel> get _notificationList =>

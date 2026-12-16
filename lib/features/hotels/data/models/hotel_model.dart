@@ -1,6 +1,10 @@
 /// Hotels (section 12) data: list cards, details, reviews and filters.
 library;
 
+import '../../../../core/models/review.dart';
+
+export '../../../../core/models/review.dart';
+
 /// Card badge style (Figma 82:6389): Top rated (accent), Historic (neutral),
 /// Guest favourite (success).
 enum HotelBadgeTone { accent, neutral, success }
@@ -27,9 +31,6 @@ enum HotelLocationTag { nileView, nearLandmarks, beachfront, cityCentre }
 
 /// Sort by (filters sheet and the list's sort link).
 enum HotelSort { recommended, topRated, nearestCentre, mostReviewed }
-
-/// Who the reviewer travelled with (Write a review, 85:6694).
-enum TravelType { solo, couple, family, friends, business }
 
 /// One hotel as shown on a Hotel Card.
 class HotelModel {
@@ -260,78 +261,6 @@ class NearbyLandmark {
   };
 }
 
-/// One community review of a hotel.
-class HotelReview {
-  const HotelReview({
-    required this.id,
-    required this.authorName,
-    required this.country,
-    required this.travelType,
-    required this.date,
-    required this.rating,
-    required this.title,
-    required this.text,
-    this.photos = const [],
-    this.helpfulCount = 0,
-    this.isMine = false,
-  });
-
-  final String id;
-  final String authorName;
-  final String country;
-  final TravelType travelType;
-  final DateTime date;
-
-  /// Overall stars, 1 to 5.
-  final int rating;
-  final String title;
-  final String text;
-  final List<String> photos;
-  final int helpfulCount;
-  final bool isMine;
-
-  /// "LM" for "Lena M.".
-  String get initials {
-    final parts = authorName
-        .replaceAll('.', '')
-        .split(RegExp(r'\s+'))
-        .where((p) => p.isNotEmpty)
-        .toList();
-    if (parts.isEmpty) return '?';
-    final first = parts.first[0];
-    final second = parts.length > 1 ? parts[1][0] : '';
-    return (first + second).toUpperCase();
-  }
-
-  factory HotelReview.fromJson(Map<String, dynamic> json) => HotelReview(
-    id: json['id'] as String,
-    authorName: json['author_name'] as String,
-    country: json['country'] as String,
-    travelType: TravelType.values.byName(json['travel_type'] as String),
-    date: DateTime.parse(json['date'] as String),
-    rating: json['rating'] as int,
-    title: json['title'] as String,
-    text: json['text'] as String,
-    photos: [for (final p in json['photos'] as List? ?? const []) p as String],
-    helpfulCount: json['helpful_count'] as int? ?? 0,
-    isMine: json['is_mine'] as bool? ?? false,
-  );
-
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'author_name': authorName,
-    'country': country,
-    'travel_type': travelType.name,
-    'date': date.toIso8601String(),
-    'rating': rating,
-    'title': title,
-    'text': text,
-    'photos': photos,
-    'helpful_count': helpfulCount,
-    'is_mine': isMine,
-  };
-}
-
 /// Hotel details page (83:6546).
 class HotelDetailsModel {
   const HotelDetailsModel({
@@ -360,7 +289,7 @@ class HotelDetailsModel {
 
   /// Percent of reviews per star, index 0 = 5 stars … 4 = 1 star.
   final List<int> ratingShares;
-  final List<HotelReview> reviews;
+  final List<Review> reviews;
 
   /// The hotel's Booking.com page (opened in the browser).
   final String bookingUrl;
@@ -387,7 +316,7 @@ class HotelDetailsModel {
         ratingShares: [for (final s in json['rating_shares'] as List) s as int],
         reviews: [
           for (final r in json['reviews'] as List)
-            HotelReview.fromJson(r as Map<String, dynamic>),
+            Review.fromJson(r as Map<String, dynamic>),
         ],
         bookingUrl: json['booking_url'] as String,
         highlightTag: json['highlight_tag'] as String?,
@@ -405,27 +334,4 @@ class HotelDetailsModel {
     'booking_url': bookingUrl,
     'highlight_tag': highlightTag,
   };
-}
-
-/// What Write a review sends (85:6694).
-class ReviewDraft {
-  const ReviewDraft({
-    required this.rating,
-    required this.detailRatings,
-    required this.travelType,
-    required this.title,
-    required this.text,
-    this.photos = const [],
-  });
-
-  final int rating;
-
-  /// Cleanliness, Location, Staff, Value for money (0 = not rated).
-  final Map<String, int> detailRatings;
-  final TravelType travelType;
-  final String title;
-  final String text;
-
-  /// Photo URLs (data: URIs until the upload API exists).
-  final List<String> photos;
 }

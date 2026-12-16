@@ -50,9 +50,16 @@ class PlaceCompactCard extends StatelessWidget {
 
 /// List row card (search results, category lists).
 class PlaceListCard extends StatelessWidget {
-  const PlaceListCard({super.key, required this.place});
+  const PlaceListCard({
+    super.key,
+    required this.place,
+    this.showSearches = false,
+  });
 
   final PlaceModel place;
+
+  /// Most searched rows show "12.4k searches" (220:10481).
+  final bool showSearches;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +68,7 @@ class PlaceListCard extends StatelessWidget {
     );
     return LandmarkCardHorizontal(
       data: _data(place, cityOnly: false),
+      showSearches: showSearches,
       isSaved: saved,
       onTap: () => openPlaceDetails(context, place.id),
       onSaveTap: () => toggleSaved(context, place.id),

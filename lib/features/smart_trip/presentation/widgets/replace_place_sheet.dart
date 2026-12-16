@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../../core/widgets/radio_dot.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/models/load_state.dart';
@@ -17,7 +19,6 @@ import '../../data/models/trip_plan.dart';
 import '../../data/repositories/trips_repository.dart';
 import 'plan_review_widgets.dart';
 import 'trip_cards.dart';
-import 'wizard_widgets.dart';
 
 /// Opens the Replace place sheet (47:3909) for [place]. Returns the picked
 /// place, or null if the sheet was closed.

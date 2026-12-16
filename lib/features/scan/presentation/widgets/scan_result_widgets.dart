@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/radio_dot.dart';
+
 import '../../../../core/resources/colors.dart';
 import '../../../../core/resources/dimens.dart';
 import '../../../../core/resources/images.dart';
@@ -12,7 +14,6 @@ import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/app_image.dart';
 import '../../../../providers/scan_provider.dart';
 import '../../../smart_trip/data/models/trip_model.dart';
-import '../../../smart_trip/presentation/widgets/wizard_widgets.dart';
 
 /// "Recognized · 98% match" pill on the hero (67:5577).
 class RecognizedPill extends StatelessWidget {

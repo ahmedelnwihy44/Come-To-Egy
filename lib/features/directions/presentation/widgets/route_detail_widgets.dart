@@ -405,7 +405,7 @@ class DriverAddressCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.lightBgBrandSubtle,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.turquoise100),
+        border: Border.all(color: AppColors.routeTipBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

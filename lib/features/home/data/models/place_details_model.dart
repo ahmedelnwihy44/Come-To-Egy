@@ -1,3 +1,4 @@
+import '../../../../core/models/review.dart';
 import 'place_model.dart';
 
 /// Icon shown in a quick fact card.
@@ -87,6 +88,8 @@ class PlaceDetailsModel {
     this.overview,
     this.timeline = const [],
     this.related = const [],
+    this.ratingShares = const [],
+    this.reviews = const [],
   });
 
   final PlaceModel place;
@@ -110,6 +113,12 @@ class PlaceDetailsModel {
   final List<TimelineEvent> timeline;
   final List<RelatedPlace> related;
 
+  /// Ratings & reviews (270:10731): percent per star, 5 first.
+  final List<int> ratingShares;
+
+  /// Newest first.
+  final List<Review> reviews;
+
   bool get hasTickets => ticketsUrl != null && ticketsUrl!.isNotEmpty;
 
   factory PlaceDetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -130,6 +139,13 @@ class PlaceDetailsModel {
         related: ((json['related'] as List?) ?? const [])
             .map((r) => RelatedPlace.fromJson(r as Map<String, dynamic>))
             .toList(),
+        ratingShares: [
+          for (final s in (json['rating_shares'] as List?) ?? const [])
+            s as int,
+        ],
+        reviews: ((json['reviews'] as List?) ?? const [])
+            .map((r) => Review.fromJson(r as Map<String, dynamic>))
+            .toList(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -143,5 +159,7 @@ class PlaceDetailsModel {
     'overview': overview,
     'timeline': timeline.map((e) => e.toJson()).toList(),
     'related': related.map((r) => r.toJson()).toList(),
+    'rating_shares': ratingShares,
+    'reviews': reviews.map((r) => r.toJson()).toList(),
   };
 }

@@ -7,10 +7,7 @@ import '../../../../core/resources/colors.dart';
 import '../../../../core/resources/dimens.dart';
 import '../../../../core/resources/images.dart';
 import '../../../../core/resources/strings.dart';
-import '../../../../core/resources/text_styles.dart';
 import '../../../../core/utils/external_links.dart';
-import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_chip.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/error_state_view.dart';
 import '../../../../core/widgets/over_image_top_bar.dart';
@@ -23,9 +20,8 @@ import '../../../details_screen/presentation/widgets/place_details_sections.dart
 import '../../../home/presentation/home_navigation.dart';
 import '../../../home/presentation/widgets/place_cards.dart';
 import '../../data/models/hotel_model.dart';
-import '../hotels_navigation.dart';
 import '../widgets/hotel_details_sections.dart';
-import '../widgets/hotel_review_card.dart';
+import '../../../reviews/presentation/widgets/reviews_section.dart';
 
 /// Hotel details (Figma 83:6546): photo gallery, badges, name, address,
 /// rating, About, Amenities, Nearby landmarks, Ratings & reviews and a
@@ -123,18 +119,6 @@ class _Content extends StatelessWidget {
   final HotelDetailsProvider provider;
   final VoidCallback onAddressTap;
 
-  Future<void> _writeReview(BuildContext context) async {
-    final posted = await openWriteReview(context, details.hotel);
-    if (posted) await provider.refresh();
-  }
-
-  Future<void> _helpful(BuildContext context, HotelReview review) async {
-    final ok = await provider.toggleHelpful(review);
-    if (!ok && context.mounted) {
-      showAppSnackBar(context, AppStrings.errorGeneric);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     const sheetTop = AppSizes.hotelHero - AppSizes.heroSheetOverlap;
@@ -146,8 +130,6 @@ class _Content extends StatelessWidget {
               .toList();
     final hasMoreAmenities =
         details.amenities.length > HotelDetailsProvider.amenitiesPreview;
-    final reviews = provider.visibleReviews;
-    final canToggleReviews = provider.hasMoreReviews || provider.showAllReviews;
 
     return SingleChildScrollView(
       child: Stack(
@@ -211,64 +193,9 @@ class _Content extends StatelessWidget {
                       onTap: (n) => openPlaceDetails(context, n.placeId!),
                     ),
                   ),
-                _Section(
-                  header: SectionHeader(
-                    title: AppStrings.ratingsAndReviews,
-                    action: !canToggleReviews
-                        ? null
-                        : provider.showAllReviews
-                        ? AppStrings.showLess
-                        : AppStrings.seeAll,
-                    onAction: canToggleReviews
-                        ? provider.toggleAllReviews
-                        : null,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    spacing: AppSpacing.s12,
-                    children: [
-                      RatingSummaryCard(
-                        rating: hotel.rating,
-                        reviewCount: hotel.reviewCount,
-                        shares: details.ratingShares,
-                      ),
-                      AppButton(
-                        label: AppStrings.writeReview,
-                        type: AppButtonType.secondary,
-                        leadingIcon: AppIcons.pencil,
-                        onPressed: () => _writeReview(context),
-                      ),
-                      if (details.reviews.isNotEmpty)
-                        _ReviewFilters(provider: provider),
-                      if (details.reviews.isEmpty)
-                        const StateMessage(
-                          icon: AppIcons.star,
-                          title: AppStrings.noReviewsTitle,
-                          message: AppStrings.noReviewsBody,
-                        )
-                      else if (reviews.isEmpty)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: AppSpacing.s16,
-                          ),
-                          child: Text(
-                            AppStrings.noReviewsInFilter,
-                            textAlign: TextAlign.center,
-                            style: AppTextStyles.body14Regular.copyWith(
-                              color: AppColors.lightTextTertiary,
-                            ),
-                          ),
-                        ),
-                      for (var i = 0; i < reviews.length; i++)
-                        HotelReviewCard(
-                          review: reviews[i],
-                          index: i,
-                          helpfulCount: provider.helpfulCount(reviews[i]),
-                          isHelpful: provider.isHelpful(reviews[i].id),
-                          onHelpful: () => _helpful(context, reviews[i]),
-                        ),
-                    ],
-                  ),
+                ReviewsSection(
+                  controller: provider.reviews,
+                  limit: HotelDetailsProvider.reviewsPreview,
                 ),
               ],
             ),
@@ -292,39 +219,6 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.s12,
       children: [header, child],
-    );
-  }
-}
-
-/// All · With photos · Couples · Families.
-class _ReviewFilters extends StatelessWidget {
-  const _ReviewFilters({required this.provider});
-
-  final HotelDetailsProvider provider;
-
-  static String _label(ReviewFilter f) => switch (f) {
-    ReviewFilter.all => AppStrings.all,
-    ReviewFilter.withPhotos => AppStrings.filterWithPhotos,
-    ReviewFilter.couples => AppStrings.filterCouples,
-    ReviewFilter.families => AppStrings.filterFamilies,
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      clipBehavior: Clip.none,
-      child: Row(
-        spacing: AppSpacing.s8,
-        children: [
-          for (final f in ReviewFilter.values)
-            AppChip(
-              label: _label(f),
-              selected: provider.reviewFilter == f,
-              onTap: () => provider.setReviewFilter(f),
-            ),
-        ],
-      ),
     );
   }
 }

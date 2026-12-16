@@ -20,6 +20,7 @@ import '../../../../providers/saved_places_provider.dart';
 import '../../../home/data/models/place_details_model.dart';
 import '../../../home/presentation/home_navigation.dart';
 import '../../../home/presentation/widgets/place_cards.dart';
+import '../../../reviews/presentation/widgets/reviews_section.dart';
 import '../widgets/place_details_sections.dart';
 
 /// Place details (Figma 126:9827; tickets unavailable 126:10063): hero photo,
@@ -53,6 +54,10 @@ class PlaceDetailsScreen extends StatelessWidget {
         onToggleOverview: provider.toggleOverview,
         onLocationTap: () =>
             _open(context, () => ExternalLinks.openMaps(details.mapsQuery)),
+        reviews: ReviewsSection(
+          controller: provider.reviews,
+          limit: PlaceDetailsProvider.reviewsPreview,
+        ),
       ),
       LoadState.error => SafeArea(
         child: Padding(
@@ -122,6 +127,7 @@ class PlaceDetailsContent extends StatelessWidget {
     this.heroImageUrl,
     this.heroBadge,
     this.afterFacts,
+    this.reviews,
   });
 
   final PlaceDetailsModel details;
@@ -137,6 +143,9 @@ class PlaceDetailsContent extends StatelessWidget {
 
   /// A card between the quick facts and the overview.
   final Widget? afterFacts;
+
+  /// Ratings & reviews (270:10731), between the timeline and related places.
+  final Widget? reviews;
 
   @override
   Widget build(BuildContext context) {
@@ -238,6 +247,7 @@ class PlaceDetailsContent extends StatelessWidget {
                       ],
                     ),
                   ),
+                if (reviews != null) Padding(padding: side, child: reviews),
                 if (details.related.isNotEmpty)
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -248,9 +258,10 @@ class PlaceDetailsContent extends StatelessWidget {
                         child: SectionHeader(
                           title: AppStrings.relatedPlaces,
                           action: AppStrings.seeAll,
-                          onAction: () => openCategory(
+                          onAction: () => openRelatedPlaces(
                             context,
-                            details.place.mainCategoryId,
+                            placeId: details.place.id,
+                            placeName: details.place.name,
                           ),
                         ),
                       ),

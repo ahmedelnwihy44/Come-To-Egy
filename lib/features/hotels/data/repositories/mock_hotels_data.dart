@@ -208,9 +208,9 @@ class MockHotelsData {
     HotelAmenityItem(icon: AmenityIcon.pool, label: 'Private beach'),
   ];
 
-  static List<HotelReview> _reviews(String hotelId) => switch (hotelId) {
+  static List<Review> _reviews(String hotelId) => switch (hotelId) {
     'nile_corniche' => [
-      HotelReview(
+      Review(
         id: 'r_nc_1',
         authorName: 'Lena M.',
         country: 'Germany',
@@ -223,7 +223,7 @@ class MockHotelsData {
         photos: const [AppImages.hotelNileCorniche, AppImages.hotelPoolTerrace],
         helpfulCount: 24,
       ),
-      HotelReview(
+      Review(
         id: 'r_nc_2',
         authorName: 'Omar K.',
         country: 'Jordan',
@@ -235,7 +235,7 @@ class MockHotelsData {
             'Perfect for seeing Cairo with kids. Rooms are big and clean. The lobby gets crowded in the evening and Wi-Fi was slow on our floor.',
         helpfulCount: 9,
       ),
-      HotelReview(
+      Review(
         id: 'r_nc_3',
         authorName: 'Yuki T.',
         country: 'Japan',
@@ -248,7 +248,7 @@ class MockHotelsData {
         photos: const [AppImages.hotelPyramidsView],
         helpfulCount: 15,
       ),
-      HotelReview(
+      Review(
         id: 'r_nc_4',
         authorName: 'Sofia R.',
         country: 'Spain',
@@ -260,7 +260,7 @@ class MockHotelsData {
             'We walked to Tahrir and took taxis everywhere else. The rooftop bar is lovely at night. Breakfast gets busy after 9.',
         helpfulCount: 4,
       ),
-      HotelReview(
+      Review(
         id: 'r_nc_5',
         authorName: 'David L.',
         country: 'United Kingdom',
@@ -274,7 +274,7 @@ class MockHotelsData {
       ),
     ],
     _ => [
-      HotelReview(
+      Review(
         id: 'r_${hotelId}_1',
         authorName: 'Anna P.',
         country: 'Italy',
@@ -287,7 +287,7 @@ class MockHotelsData {
         photos: [hotel(hotelId).imageUrl],
         helpfulCount: 11,
       ),
-      HotelReview(
+      Review(
         id: 'r_${hotelId}_2',
         authorName: 'Karim H.',
         country: 'Egypt',

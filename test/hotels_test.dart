@@ -11,7 +11,9 @@ import 'package:come_to_egy/features/hotels/data/repositories/hotels_repository.
 import 'package:come_to_egy/features/hotels/data/repositories/mock_hotels_repository.dart';
 import 'package:come_to_egy/features/hotels/presentation/screens/hotels_screen.dart';
 import 'package:come_to_egy/features/hotels/presentation/widgets/hotel_card.dart';
+import 'package:come_to_egy/features/reviews/data/repositories/reports_repository.dart';
 import 'package:come_to_egy/providers/hotels_provider.dart';
+import 'package:come_to_egy/providers/reviews_provider.dart';
 import 'package:come_to_egy/providers/saved_places_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,6 +34,9 @@ Widget _app(MockHotelsRepository hotels, {PhotoPicker? picker}) {
       ChangeNotifierProvider(create: (_) => SavedPlacesProvider(places)),
       Provider<HotelsRepository>.value(value: hotels),
       Provider<PhotoPicker>.value(value: picker ?? FakePhotoPicker()),
+      Provider<ReportsRepository>.value(
+        value: MockReportsRepository(delay: Duration.zero),
+      ),
       ChangeNotifierProvider(create: (_) => HotelsListProvider(hotels)),
     ],
     child: MaterialApp(
@@ -148,28 +153,34 @@ void main() {
 
     test('details: error then retry, review filters, helpful', () async {
       final repo = _repo()..failNextRequests = 1;
-      final provider = HotelDetailsProvider(repo, 'nile_corniche');
+      final provider = HotelDetailsProvider(
+        repo,
+        'nile_corniche',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
       await provider.load();
       expect(provider.state, LoadState.error);
       expect(provider.isNetworkError, isTrue);
 
       await provider.load();
       expect(provider.state, LoadState.loaded);
-      expect(provider.visibleReviews, hasLength(3));
-      expect(provider.hasMoreReviews, isTrue);
-
-      provider.setReviewFilter(ReviewFilter.withPhotos);
+      final reviews = provider.reviews;
+      expect(reviews.subject.isHotel, isTrue);
       expect(
-        provider.filteredReviews.every((r) => r.photos.isNotEmpty),
-        isTrue,
+        reviews.preview(HotelDetailsProvider.reviewsPreview),
+        hasLength(3),
       );
-      provider.setReviewFilter(ReviewFilter.couples);
-      expect(provider.filteredReviews.map((r) => r.authorName), ['Lena M.']);
+      expect(reviews.filtered.length, greaterThan(3));
 
-      final lena = provider.filteredReviews.first;
-      expect(await provider.toggleHelpful(lena), isTrue);
-      expect(provider.helpfulCount(lena), 25);
-      expect(provider.isHelpful(lena.id), isTrue);
+      reviews.setFilter(ReviewFilter.withPhotos);
+      expect(reviews.filtered.every((r) => r.photos.isNotEmpty), isTrue);
+      reviews.setFilter(ReviewFilter.couples);
+      expect(reviews.filtered.map((r) => r.authorName), ['Lena M.']);
+
+      final lena = reviews.filtered.first;
+      expect(await reviews.toggleHelpful(lena), isTrue);
+      expect(reviews.helpfulCount(lena), 25);
+      expect(reviews.isHelpful(lena.id), isTrue);
     });
 
     test(
@@ -178,7 +189,19 @@ void main() {
         final picker = FakePhotoPicker(count: 12);
         final repo = _repo();
         final hotel = (await repo.getHotels(const HotelFilters())).first;
-        final provider = WriteReviewProvider(repo, picker, hotel);
+        final subject = ReviewSubject(
+          kind: ReviewSubjectKind.hotel,
+          id: hotel.id,
+          name: hotel.name,
+          subtitle: hotel.city,
+          imageUrl: hotel.imageUrl,
+        );
+        final provider = WriteReviewProvider(
+          picker,
+          subject,
+          (draft) => repo.postReview(hotel.id, draft),
+        );
+        expect(provider.hasDetailRatings, isTrue);
         expect(provider.canPost, isFalse);
 
         provider

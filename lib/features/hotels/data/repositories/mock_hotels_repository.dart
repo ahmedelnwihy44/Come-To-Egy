@@ -27,7 +27,7 @@ class MockHotelsRepository implements HotelsRepository {
   final List<String> _viewed = [...MockHotelsData.recentlyViewed];
 
   /// Reviews the user posted, per hotel, newest first.
-  final Map<String, List<HotelReview>> _posted = {};
+  final Map<String, List<Review>> _posted = {};
   final Map<String, int> _helpful = {};
   int _counter = 0;
 
@@ -107,7 +107,7 @@ class MockHotelsRepository implements HotelsRepository {
     final reviews = [
       ...posted,
       for (final r in base.reviews)
-        HotelReview(
+        Review(
           id: r.id,
           authorName: r.authorName,
           country: r.country,
@@ -180,9 +180,9 @@ class MockHotelsRepository implements HotelsRepository {
   }
 
   @override
-  Future<HotelReview> postReview(String hotelId, ReviewDraft draft) async {
+  Future<Review> postReview(String hotelId, ReviewDraft draft) async {
     await _request();
-    final review = HotelReview(
+    final review = Review(
       id: 'mine_${++_counter}',
       authorName: authorName,
       country: authorCountry,
@@ -195,7 +195,7 @@ class MockHotelsRepository implements HotelsRepository {
       isMine: true,
     );
     (_posted[hotelId] ??= []).insert(0, review);
-    return HotelReview.fromJson(review.toJson());
+    return Review.fromJson(review.toJson());
   }
 
   @override

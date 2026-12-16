@@ -7,7 +7,6 @@ import '../../../../core/widgets/category_tiles.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../data/models/category_model.dart';
-import '../../data/models/place_filters.dart';
 import '../../data/models/place_model.dart';
 import '../home_navigation.dart';
 import 'place_cards.dart';
@@ -98,10 +97,7 @@ class MostSearchedSection extends StatelessWidget {
           child: SectionHeader(
             title: AppStrings.mostSearched,
             action: AppStrings.seeAll,
-            onAction: () => openSearch(
-              context,
-              filters: const PlaceFilters(sort: PlaceSort.mostSearched),
-            ),
+            onAction: () => openMostSearched(context),
           ),
         ),
         SizedBox(

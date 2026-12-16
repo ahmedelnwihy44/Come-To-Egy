@@ -12,6 +12,9 @@ import 'package:come_to_egy/providers/notifications_provider.dart';
 import 'package:come_to_egy/providers/place_details_provider.dart';
 import 'package:come_to_egy/providers/saved_places_provider.dart';
 import 'package:come_to_egy/providers/search_provider.dart';
+import 'package:come_to_egy/core/models/review.dart';
+import 'package:come_to_egy/features/home/data/repositories/places_repository.dart';
+import 'package:come_to_egy/features/reviews/data/repositories/reports_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 MockPlacesRepository _repo({int fail = 0, DateTime Function()? clock}) =>
@@ -141,7 +144,11 @@ void main() {
 
   group('PlaceDetailsProvider', () {
     test('Pyramids has tickets and the full Figma content', () async {
-      final provider = PlaceDetailsProvider(_repo(), 'pyramids_of_giza');
+      final provider = PlaceDetailsProvider(
+        _repo(),
+        'pyramids_of_giza',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
       await provider.load();
 
       final d = provider.details!;
@@ -155,7 +162,11 @@ void main() {
     });
 
     test('Al-Muizz Street has no tickets link', () async {
-      final provider = PlaceDetailsProvider(_repo(), 'al_muizz_street');
+      final provider = PlaceDetailsProvider(
+        _repo(),
+        'al_muizz_street',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
       await provider.load();
       expect(provider.details!.hasTickets, isFalse);
       expect(provider.details!.categoryBadge, 'Historic street · Islamic');
@@ -163,14 +174,82 @@ void main() {
 
     test('every place opens with its own data', () async {
       final repo = _repo();
-      final provider = PlaceDetailsProvider(repo, 'philae_temple');
+      final provider = PlaceDetailsProvider(
+        repo,
+        'philae_temple',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
       await provider.load();
       expect(provider.details!.place.name, 'Philae Temple');
       expect(provider.details!.related, isNotEmpty);
     });
 
+    test('Pyramids reviews: filter, helpful and report', () async {
+      final provider = PlaceDetailsProvider(
+        _repo(),
+        'pyramids_of_giza',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
+      await provider.load();
+      final reviews = provider.reviews;
+      expect(reviews.subject.isHotel, isFalse);
+      expect(reviews.reviews, hasLength(4));
+      expect(reviews.shares, [86, 9, 3, 1, 1]);
+      expect(
+        reviews.preview(PlaceDetailsProvider.reviewsPreview),
+        hasLength(2),
+      );
+
+      reviews.setFilter(ReviewFilter.withPhotos);
+      expect(reviews.filtered.every((r) => r.photos.isNotEmpty), isTrue);
+
+      final first = reviews.filtered.first;
+      final before = reviews.helpfulCount(first);
+      expect(await reviews.toggleHelpful(first), isTrue);
+      expect(reviews.helpfulCount(first), before + 1);
+      expect(reviews.isHelpful(first.id), isTrue);
+
+      expect(
+        await reviews.reportReview(first, ReviewReportReason.spam),
+        isTrue,
+      );
+    });
+
+    test('posting a place review puts it first', () async {
+      final repo = _repo();
+      final review = await repo.postPlaceReview(
+        'pyramids_of_giza',
+        const ReviewDraft(
+          rating: 5,
+          travelType: TravelType.solo,
+          title: 'Amazing',
+          text: 'Go early.',
+        ),
+      );
+      final d = await repo.getPlaceDetails('pyramids_of_giza');
+      expect(d.reviews.first.id, review.id);
+      expect(d.reviews.first.isMine, isTrue);
+    });
+
+    test('related places and most searched', () async {
+      final repo = _repo();
+      final related = await repo.getRelatedPlaces('pyramids_of_giza');
+      expect(related, isNotEmpty);
+      expect(related.any((p) => p.id == 'pyramids_of_giza'), isFalse);
+      expect(related.first.name, 'Great Sphinx');
+
+      final week = await repo.getMostSearched(SearchPeriod.week);
+      final all = await repo.getMostSearched(SearchPeriod.allTime);
+      expect(week, hasLength(10));
+      expect(all.first.searchCount, greaterThan(week.first.searchCount));
+    });
+
     test('unknown place is "not found"; overview toggles', () async {
-      final provider = PlaceDetailsProvider(_repo(), 'nope');
+      final provider = PlaceDetailsProvider(
+        _repo(),
+        'nope',
+        reports: MockReportsRepository(delay: Duration.zero),
+      );
       await provider.load();
       expect(provider.isNotFound, isTrue);
 

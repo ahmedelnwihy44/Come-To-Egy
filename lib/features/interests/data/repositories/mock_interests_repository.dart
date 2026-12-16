@@ -1,4 +1,5 @@
 import '../../../../core/resources/images.dart';
+import '../../../../core/storage/app_preferences.dart';
 import '../models/interest_model.dart';
 import 'interests_repository.dart';
 
@@ -8,9 +9,13 @@ class MockInterestsRepository implements InterestsRepository {
   MockInterestsRepository({
     this.delay = const Duration(milliseconds: 900),
     this.failFirstLoad = false,
-  });
+    AppPreferences? prefs,
+  }) : _prefs = prefs;
 
   final Duration delay;
+
+  /// Keeps the picks on the device, so Profile › My interests shows them.
+  final AppPreferences? _prefs;
   bool failFirstLoad;
 
   /// Saved selections per user (inspect in tests).
@@ -77,5 +82,6 @@ class MockInterestsRepository implements InterestsRepository {
   }) async {
     await Future<void>.delayed(delay);
     savedInterests[userId] = List.unmodifiable(interestIds);
+    await _prefs?.setInterestIds(interestIds.toSet());
   }
 }

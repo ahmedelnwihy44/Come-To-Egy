@@ -1,4 +1,37 @@
-# Handoff: Arabic version
+# Handoff: Local storage
+
+## Current task
+Keep the user's data on the device. Branch `local-storage`, made from `main` at `faab359` (the merge of `arabic`). Nothing is committed yet. The admin dashboard comes later.
+
+## Done
+- **Two stores, opened in `main()` before `runApp`:**
+  - `core/storage/app_preferences.dart` (`AppPreferences`, shared_preferences) holds the small things: language, onboarding seen, the remembered session, settings toggles, interests, saved place ids, hotel recent searches and recently viewed hotels.
+  - `core/storage/local_database.dart` (`LocalDatabase`, Hive CE) holds the large things in two boxes:
+    - `trips`: plans, saved trips, tracker amounts and memory photos;
+    - `scans`: recent scans with their photos, kept 30 days.
+  - Values are JSON made by the models' own `toJson`/`fromJson`, so there are no Hive adapters or code generation. Unreadable data is skipped instead of crashing.
+  - `hive_ce` is the maintained community edition of Hive, with the same API.
+- **What the user sees:**
+  - The language comes back after a restart; English is the default on first launch.
+  - Splash opens Home when a session is saved, Log in when onboarding was already seen, and Onboarding on the first launch. Onboarding counts as seen once Pick interests continues or is skipped.
+  - "Remember me" on Log in, or a verified sign up, keeps the user signed in. Log out forgets only the session; the account's data stays, as it would on the server.
+  - Delete account clears all of the user's data from both stores. The language and onboarding stay.
+  - Trips, paid amounts, memory photos, scans, saved places, settings, interests and hotel history survive a restart.
+- **How it is wired:** the mock repositories and `AuthProvider` / `ProfileProvider` take an optional `prefs`, `store` or `db`. Without them (tests) nothing is saved, so the existing tests run unchanged.
+- **Checks:**
+  - `flutter analyze` is clean.
+  - All 171 tests pass, including the new `test/local_storage_test.dart` (8 restart tests).
+  - Checked on a web build: the saved language and onboarding open Log in in Arabic, and the Hive boxes `trips` and `scans` are created.
+
+## What's left
+- When the real API arrives, the server keeps trips, saved places, settings, interests and reviews. Hive and the saved ids then act as an offline cache, and the session should store the API token too (it has none yet).
+- Not stored yet: the user's own reviews, Edit profile changes, and My Discoveries (they still come from the profile mock).
+- Not checked on a real Android or iOS device yet.
+- Unchanged from before: the Scan "Choose a photo" sheet (351:11614, needs `photo_manager`) and CLAUDE.md §3 color tables.
+
+---
+
+# Previous: Arabic version
 
 ## Current task
 Make the app work in Arabic (RTL) as in the Figma page "Screens / Arabic · عربي (RTL)" (`233:10731`). Branch `arabic`, made from `main` at `6c5f510` (the merge of `figma-updates`). Nothing is committed yet. Local storage and the admin dashboard come later.
@@ -41,7 +74,6 @@ Edit `lib/l10n/app_en.arb` and `lib/l10n/app_ar.arb`, run `flutter gen-l10n` (or
 
 ## What's left
 - **Data translation is a mock-layer dictionary.** When the real API arrives, the backend should send names and texts in the user's language (`Accept-Language`). New mock data needs an entry in `data_ar.dart`, or it shows in English (the audit test catches it).
-- **The language is not saved yet.** It resets to English on restart. This will be the first item of the local-storage work (`shared_preferences`).
 - The launch screen color is not yet checked on a real device.
 - Screens the audit test does not open: OTP, set new password, the camera and scan states, route details, and some sheets. Their texts come from the ARB, which was compared with Figma.
 - Unchanged from before: the Scan "Choose a photo" sheet (351:11614, needs `photo_manager`), the real API, and CLAUDE.md §3 color tables.

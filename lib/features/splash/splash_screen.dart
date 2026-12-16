@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/resources/colors.dart';
 import '../../core/resources/images.dart';
 import '../../core/resources/strings.dart';
 import '../../core/resources/text_styles.dart';
 import '../../core/routes/routes_manager.dart';
+import '../../providers/auth_provider.dart';
 import '../../core/widgets/brand_mark.dart';
 
 /// Animated splash (Figma section 1: 20:341 Start → 20:368 Reveal → 20:395 Brand).
@@ -77,10 +79,18 @@ class _SplashScreenState extends State<SplashScreen>
     precacheImage(const AssetImage(AppImages.onboarding1), context);
   }
 
+  /// Signed in (saved session) → Home; onboarding already seen → Log in;
+  /// first launch → Onboarding.
   void _goNext() {
     if (!mounted) return;
-    if (!kReleaseMode) debugPrint('[Splash] done -> onboarding');
-    Navigator.of(context).pushReplacementNamed(RoutesManager.onboarding);
+    final auth = context.read<AuthProvider>();
+    final route = auth.isSignedIn
+        ? RoutesManager.main
+        : auth.onboardingDone
+        ? RoutesManager.login
+        : RoutesManager.onboarding;
+    if (!kReleaseMode) debugPrint('[Splash] done -> $route');
+    Navigator.of(context).pushReplacementNamed(route);
   }
 
   @override

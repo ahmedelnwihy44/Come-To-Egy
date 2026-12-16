@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/page_dots.dart';
 import '../../../../core/widgets/photo_overlays.dart';
 import '../../../../core/widgets/state_message.dart';
+import '../../../../providers/auth_provider.dart';
 import '../../../../providers/interests_provider.dart';
 import '../widgets/interests_grid.dart';
 
@@ -40,12 +41,18 @@ class _InterestsScreenState extends State<InterestsScreen> {
     );
   }
 
-  void _goToAuth() => Navigator.of(context).pushNamed(RoutesManager.login);
+  void _goToAuth() {
+    context.read<AuthProvider>().markOnboardingDone();
+    Navigator.of(context).pushNamed(RoutesManager.login);
+  }
 
   /// Skip: browse the app as a guest, straight to the main screen.
-  void _skip() => Navigator.of(
-    context,
-  ).pushNamedAndRemoveUntil(RoutesManager.main, (_) => false);
+  void _skip() {
+    context.read<AuthProvider>().markOnboardingDone();
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(RoutesManager.main, (_) => false);
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,3 +1,4 @@
+import '../../../../core/storage/app_preferences.dart';
 import '../models/category_model.dart';
 import '../models/home_data.dart';
 import '../models/notification_model.dart';
@@ -22,8 +23,13 @@ class MockPlacesRepository implements PlacesRepository {
     this.failNextRequests = 0,
     DateTime Function()? clock,
     Set<String> savedIds = const {},
+    AppPreferences? prefs,
   }) : _clock = clock ?? DateTime.now,
-       _savedIds = {...savedIds};
+       _prefs = prefs,
+       _savedIds = {...prefs?.savedPlaceIds ?? savedIds};
+
+  /// Keeps the saved (heart) places on the device across launches.
+  final AppPreferences? _prefs;
 
   static const int topRatedCount = 5;
   static const int mostSearchedCount = 5;
@@ -397,5 +403,6 @@ class MockPlacesRepository implements PlacesRepository {
   Future<void> setSaved(String id, {required bool saved}) async {
     await _request();
     saved ? _savedIds.add(id) : _savedIds.remove(id);
+    await _prefs?.setSavedPlaceIds(_savedIds);
   }
 }

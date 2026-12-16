@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/resources/strings.dart';
+import '../core/storage/app_preferences.dart';
 import '../features/auth/data/models/auth_exception.dart';
 import '../features/auth/data/models/countries.dart';
 import '../features/auth/data/models/country_model.dart';
@@ -14,10 +15,16 @@ enum AuthErrorTarget { email, password, otp, emailOrPhone, general }
 
 /// Auth state for Log In, Sign Up, Forgot password, OTP and New password.
 /// Screens call these methods and read the state; they never see the repository.
+///
+/// With "Remember me" (or after a verified sign up) the user is saved on the
+/// device ([AppPreferences]), so the next launch opens Home directly.
 class AuthProvider extends ChangeNotifier {
-  AuthProvider(this._repository);
+  AuthProvider(this._repository, {AppPreferences? prefs})
+    : _prefs = prefs,
+      _user = prefs?.sessionUser;
 
   final AuthRepository _repository;
+  final AppPreferences? _prefs;
 
   static const int otpLength = 6;
   static const Duration resendCooldown = Duration(seconds: 45);
@@ -32,6 +39,16 @@ class AuthProvider extends ChangeNotifier {
 
   bool get isLoading => _isLoading;
   UserModel? get user => _user;
+
+  /// True when a signed-in user is kept (from this launch or a saved one).
+  bool get isSignedIn => _user != null;
+
+  /// True once onboarding and Pick interests were passed on this device.
+  bool get onboardingDone => _prefs?.onboardingDone ?? false;
+
+  /// Called when Pick interests continues or is skipped, so the next
+  /// launch opens Log in instead of onboarding.
+  void markOnboardingDone() => _prefs?.setOnboardingDone();
   bool get rememberMe => _rememberMe;
   String? get otpDestination => _otpDestination;
   OtpPurpose? get otpPurpose => _otpPurpose;
@@ -78,6 +95,7 @@ class AuthProvider extends ChangeNotifier {
   /// Forgets the signed-in user (Profile › Log out / Delete account).
   void logout() {
     _user = null;
+    _prefs?.clearSession();
     _error = null;
     notifyListeners();
   }
@@ -116,6 +134,12 @@ class AuthProvider extends ChangeNotifier {
           password: password,
           rememberMe: _rememberMe,
         );
+        final user = _user;
+        if (_rememberMe && user != null) {
+          await _prefs?.saveSession(user);
+        } else {
+          await _prefs?.clearSession();
+        }
       });
 
   /// Creates the account, then sends the sign-up code to its phone.
@@ -153,7 +177,12 @@ class AuthProvider extends ChangeNotifier {
       code: code,
       purpose: _otpPurpose!,
     );
-    if (result.user != null) _user = result.user;
+    final user = result.user;
+    if (user != null) {
+      _user = user;
+      // A new account stays signed in after its code is verified.
+      if (_otpPurpose == OtpPurpose.signUp) await _prefs?.saveSession(user);
+    }
     _resetToken = result.resetToken;
   });
 

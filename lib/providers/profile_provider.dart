@@ -13,6 +13,8 @@ import '../features/interests/data/repositories/interests_repository.dart';
 import '../features/profile/data/models/profile_models.dart';
 import '../features/profile/data/repositories/profile_repository.dart';
 import '../core/resources/strings.dart';
+import '../core/storage/app_preferences.dart';
+import '../core/storage/local_database.dart';
 import '../core/utils/data_text.dart';
 
 bool _isNetwork(Object e) => switch (e) {
@@ -24,14 +26,24 @@ bool _isNetwork(Object e) => switch (e) {
 
 /// The signed-in user's profile and app language, shared app-wide
 /// (Profile header, Edit profile, the language toggle).
+///
+/// The language is saved on the device ([AppPreferences]) and comes back on
+/// the next launch; English is the default on first launch.
 class ProfileProvider extends ChangeNotifier {
-  ProfileProvider(this._repository);
+  ProfileProvider(this._repository, {AppPreferences? prefs, LocalDatabase? db})
+    : _prefs = prefs,
+      _db = db,
+      _language = prefs?.languageCode == 'ar'
+          ? AppLanguage.arabic
+          : AppLanguage.english;
 
   final ProfileRepository _repository;
+  final AppPreferences? _prefs;
+  final LocalDatabase? _db;
 
   LoadState _state = LoadState.initial;
   UserProfile? _profile;
-  AppLanguage _language = AppLanguage.english;
+  AppLanguage _language;
   bool _isNetworkError = false;
 
   LoadState get state => _state;
@@ -67,6 +79,7 @@ class ProfileProvider extends ChangeNotifier {
   void setLanguage(AppLanguage language) {
     if (_language == language) return;
     _language = language;
+    _prefs?.setLanguageCode(locale.languageCode);
     notifyListeners();
   }
 
@@ -81,6 +94,9 @@ class ProfileProvider extends ChangeNotifier {
   Future<bool> logout() async {
     try {
       await _repository.logout();
+      // The account's data stays (it lives on the server); only the
+      // remembered session is forgotten.
+      await _prefs?.clearSession();
       _clear();
       return true;
     } catch (_) {
@@ -91,6 +107,9 @@ class ProfileProvider extends ChangeNotifier {
   Future<bool> deleteAccount() async {
     try {
       await _repository.deleteAccount();
+      // Nothing of the account is kept on the device.
+      await _prefs?.clearUserData();
+      await _db?.clear();
       _clear();
       return true;
     } catch (_) {

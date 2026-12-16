@@ -1,18 +1,34 @@
 import '../../../../core/services/photo_picker.dart';
+import '../../../../core/storage/app_preferences.dart';
 import '../models/profile_models.dart';
 import 'mock_profile_data.dart';
 import 'profile_repository.dart';
 
 /// In-memory [ProfileRepository] with the Figma sample data. Every answer
 /// goes through JSON like a real API response.
+///
+/// With [prefs], the settings toggles and interests are kept on the device
+/// across launches (until the real API stores them).
 class MockProfileRepository implements ProfileRepository {
   MockProfileRepository({
     this.delay = const Duration(milliseconds: 300),
     this.failNextRequests = 0,
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now {
+    AppPreferences? prefs,
+  }) : _clock = clock ?? DateTime.now,
+       _prefs = prefs {
     _reviews = MockProfileData.reviews(_clock());
+    final saved = prefs?.settings;
+    if (saved != null) {
+      for (final key in SettingKey.values) {
+        final value = saved[key.name];
+        if (value != null) _settings[key] = value;
+      }
+    }
+    _interestIds = prefs?.interestIds ?? _interestIds;
   }
+
+  final AppPreferences? _prefs;
 
   final Duration delay;
   int failNextRequests;
@@ -79,6 +95,9 @@ class MockProfileRepository implements ProfileRepository {
   Future<void> setSetting(SettingKey key, bool value) async {
     await _request();
     _settings[key] = value;
+    await _prefs?.setSettings({
+      for (final e in _settings.entries) e.key.name: e.value,
+    });
   }
 
   @override
@@ -91,6 +110,7 @@ class MockProfileRepository implements ProfileRepository {
   Future<void> saveInterestIds(Set<String> ids) async {
     await _request();
     _interestIds = {...ids};
+    await _prefs?.setInterestIds(_interestIds);
   }
 
   @override
